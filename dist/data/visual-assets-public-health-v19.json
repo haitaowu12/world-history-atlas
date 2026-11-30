@@ -1,0 +1,1245 @@
+{
+  "items": [
+    {
+      "id": "v19-snow-cholera-map",
+      "recordIds": [
+        "london-cholera-water-evidence"
+      ],
+      "kind": "map",
+      "representation": "historical-map",
+      "file": "assets/history-media/v19-snow-cholera-map.jpg",
+      "width": 1601,
+      "height": 1486,
+      "bytes": 333543,
+      "sha256": "0ecf74a0b6d0fd3df1ae22b8ba7c04db95ad3e1e8a6c344e618d02ff9faf08e9",
+      "title": {
+        "en": "Snow’s map in the parish cholera inquiry, 1855",
+        "zh": "1855年教区霍乱调查报告中的斯诺地图"
+      },
+      "alt": {
+        "en": "A printed street map with clustered black bars around Broad Street, labelled water pumps and a scale along the lower edge.",
+        "zh": "印刷街道图：布罗德街附近密集排列黑色短线，标出水泵，底部有比例尺。"
+      },
+      "caption": {
+        "en": "This map accompanied John Snow’s contribution to the inquiry into the 1854 cholera outbreak in the parish of St James, Westminster. The report was presented to the vestry in July 1855. The bars record deaths; the map’s publication followed the September 1854 pump closure.",
+        "zh": "这幅地图随约翰·斯诺的调查文字，收入威斯敏斯特圣詹姆斯教区1854年霍乱疫情报告。报告于1855年7月提交教区管理委员会。短线表示死亡记录；地图刊印晚于1854年9月关闭水泵。"
+      },
+      "interpretation": {
+        "en": "Read the spatial pattern alongside the interviews and water-company comparison in the story. This is a historical presentation of evidence, with a publication date distinct from the investigation and intervention.",
+        "zh": "请把空间分布与条目中的访谈及供水公司比较结合起来阅读。这是历史上的证据表达，刊印日期与调查、干预日期各不相同。"
+      },
+      "creator": "John Snow",
+      "date": "1855; reporting the 1854 outbreak",
+      "institution": "Wellcome Collection",
+      "metadataI18n": {
+        "creator": {
+          "en": "John Snow",
+          "zh": "约翰·斯诺"
+        },
+        "date": {
+          "en": "1855; reporting the 1854 outbreak",
+          "zh": "1855年；报告1854年疫情"
+        },
+        "institution": {
+          "en": "Wellcome Collection",
+          "zh": "惠康收藏馆"
+        }
+      },
+      "historicalPeriod": {
+        "en": "The outbreak and pump closure occurred in 1854; this parish-report map was published in 1855.",
+        "zh": "疫情与关闭水泵发生于1854年；这幅教区报告地图刊印于1855年。"
+      },
+      "sourceUrl": "https://wellcomecollection.org/works/uxgfjt62",
+      "imageUrl": "https://iiif.wellcomecollection.org/image/L0072917/full/1600,/0/default.jpg",
+      "downloadedFrom": "https://iiif.wellcomecollection.org/image/L0072917/full/1600,/0/default.jpg",
+      "rightsSourceUrl": "https://wellcomecollection.org/works/uxgfjt62",
+      "rights": {
+        "label": "Public Domain Mark 1.0",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "note": {
+          "en": "Wellcome Collection identifies this image as public domain. Credit: Wellcome Collection, map from John Snow’s contribution to the 1855 parish cholera report; image L0072917.",
+          "zh": "惠康收藏馆将此图像标为公有领域。署名：惠康收藏馆，约翰·斯诺在1855年教区霍乱报告中所附地图；图像编号L0072917。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Map chronology and historical interpretation",
+            "zh": "地图年代与历史解读"
+          },
+          "url": "https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_f.html"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Official collection record, catalogue API and IIIF information opened; downloaded bytes decoded, hashed and visually inspected.",
+      "transformation": {
+        "en": "Wellcome’s IIIF JPEG rendition is stored unchanged. No cropping, retouching or generated reconstruction was applied.",
+        "zh": "原样保存惠康提供的IIIF JPEG版本，未裁切、修饰或生成重建。"
+      }
+    },
+    {
+      "id": "v19-smallpox-nigeria-1967",
+      "recordIds": [
+        "smallpox-eradication-1967-1980"
+      ],
+      "kind": "photograph",
+      "representation": "historical-photograph",
+      "file": "assets/history-media/v19-smallpox-nigeria-1967.jpg",
+      "width": 700,
+      "height": 512,
+      "bytes": 48930,
+      "sha256": "f8421c231ee3ad3c38315474630bb4f5481dbd7a05c830b1a104723b86bf2910",
+      "title": {
+        "en": "A smallpox vaccination line in Nigeria, 1967",
+        "zh": "1967年尼日利亚天花接种队伍"
+      },
+      "alt": {
+        "en": "Men wait in a line while a health worker uses a vaccination injector on the upper arm of the man at the front.",
+        "zh": "男子排队等候，一名卫生人员正在为队首男子的上臂接种。"
+      },
+      "caption": {
+        "en": "The CDC collection identifies this 1967 photograph as a group of Nigerian men receiving smallpox vaccination. It records one vaccination activity during the intensified eradication programme. The technician uses a pneumatic Ped-O-Jet injector.",
+        "zh": "CDC馆藏说明将这张1967年照片识别为尼日利亚男子接种天花疫苗的场景，记录强化根除计划期间的一次接种活动。技术人员使用Ped-O-Jet气动注射器。"
+      },
+      "interpretation": {
+        "en": "The line of people and the health worker show one part of the programme’s practical organization. The photograph does not depict surveillance work or the 1977 case in Somalia marked on the atlas map.",
+        "zh": "排队的人群与卫生人员呈现计划实际组织工作的一部分。照片未展示病例监测，也不是地图标出的1977年索马里病例。"
+      },
+      "creator": "CDC / Dr. William Foege",
+      "date": "1967",
+      "institution": "CDC Public Health Image Library",
+      "metadataI18n": {
+        "creator": {
+          "en": "CDC / Dr. William Foege",
+          "zh": "CDC／威廉·福奇医生"
+        },
+        "date": {
+          "en": "1967",
+          "zh": "1967年"
+        },
+        "institution": {
+          "en": "CDC Public Health Image Library",
+          "zh": "CDC公共卫生图像库"
+        }
+      },
+      "historicalPeriod": {
+        "en": "Nigeria, 1967: one country’s vaccination activity within an international eradication programme.",
+        "zh": "尼日利亚，1967年：国际根除计划中一国的接种活动。"
+      },
+      "sourceUrl": "https://wwwn.cdc.gov/phil/Details.aspx?pid=13244",
+      "imageUrl": "https://wwwn.cdc.gov/phil/PHIL_Images/13244/13244_lores.jpg",
+      "downloadedFrom": "https://wwwn.cdc.gov/phil/PHIL_Images/13244/13244_lores.jpg",
+      "rightsSourceUrl": "https://wwwn.cdc.gov/phil/Details.aspx?pid=13244",
+      "rights": {
+        "label": "Public domain (CDC)",
+        "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=13244",
+        "note": {
+          "en": "The CDC image record identifies this photograph as public domain. Credit: CDC / Dr. William Foege, Public Health Image Library, image 13244. The image is available free of charge from CDC.",
+          "zh": "CDC图像记录将此照片标为公有领域。署名：CDC／威廉·福奇医生，公共卫生图像库，图像编号13244。该图可从CDC免费获取。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "CDC history of smallpox eradication",
+            "zh": "CDC天花根除史"
+          },
+          "url": "https://www.cdc.gov/smallpox/about/history.html"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Official CDC image record and its rights statement opened; downloaded bytes decoded, hashed and visually inspected.",
+      "transformation": {
+        "en": "CDC’s supplied JPEG is stored unchanged. No cropping, retouching or generated reconstruction was applied.",
+        "zh": "原样保存CDC提供的JPEG，未裁切、修饰或生成重建。"
+      }
+    },
+    {
+      "id": "v19-aral-sea-2018",
+      "recordIds": [
+        "aral-water-diversion"
+      ],
+      "kind": "photograph",
+      "representation": "historical-photograph",
+      "file": "assets/history-media/v19-aral-sea-2018.jpg",
+      "width": 720,
+      "height": 720,
+      "bytes": 96401,
+      "sha256": "f1d975ce71f92ea2cfaad6eaea9807ba6213f6c7e7f386c1f279f9be55455ff7",
+      "title": {
+        "en": "The Aral Sea observed from orbit, 2018",
+        "zh": "2018年从轨道观测咸海"
+      },
+      "alt": {
+        "en": "Satellite view of separated blue-green water bodies and a broad dry basin, with a yellow former shoreline, north arrow and 50-kilometre scale.",
+        "zh": "卫星图显示分离的蓝绿色水体与大片干涸湖盆，附黄色旧岸线、指北标志及50公里比例尺。"
+      },
+      "caption": {
+        "en": "NASA Earth Observatory’s 2018 image comes from its Terra MODIS series tracing the Aral Sea. The yellow line marks the approximate shoreline in 1960, before large diversions of water for irrigation. The coloured patches show water and exposed land in a later observation.",
+        "zh": "NASA地球观测站这幅2018年图像出自Terra卫星MODIS记录咸海变化的系列。黄线标出约1960年、大规模引水灌溉之前的岸线；彩色区域显示较晚一次观测中的水体与裸露地面。"
+      },
+      "interpretation": {
+        "en": "Compare the remaining water bodies with the historical outline to examine the environmental consequences of irrigation. This is an observed landscape with a reference overlay, not a political boundary or a photograph taken in 1960.",
+        "zh": "可将剩余水体与历史轮廓比较，考察灌溉的环境后果。这是附有参考线的观测景观，不是政治边界，也不是1960年的照片。"
+      },
+      "creator": "NASA Earth Observatory / Terra MODIS",
+      "date": "2018 satellite observation; reference shoreline c. 1960",
+      "institution": "NASA Earth Observatory",
+      "metadataI18n": {
+        "creator": {
+          "en": "NASA Earth Observatory / Terra MODIS",
+          "zh": "NASA地球观测站／Terra卫星MODIS"
+        },
+        "date": {
+          "en": "2018 satellite observation; reference shoreline c. 1960",
+          "zh": "2018年卫星观测；参考岸线约为1960年"
+        },
+        "institution": {
+          "en": "NASA Earth Observatory",
+          "zh": "NASA地球观测站"
+        }
+      },
+      "historicalPeriod": {
+        "en": "Later satellite evidence of a process that began with major irrigation diversions in the 1960s.",
+        "zh": "以较晚的卫星证据呈现20世纪60年代大规模引水灌溉所引发的变化。"
+      },
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+      "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/aral/aralsea_tmo_2018233.jpg?w=720&h=720&fit=clip",
+      "downloadedFrom": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/woc/images/aral/aralsea_tmo_2018233.jpg?w=720&h=720&fit=clip",
+      "rightsSourceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "rights": {
+        "label": "NASA media usage guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "note": {
+          "en": "NASA permits factual educational and informational use under its media guidelines, with acknowledgement and no implied endorsement. The source identifies this as NASA mission imagery without a separate copyright restriction. Credit: NASA Earth Observatory / Terra MODIS.",
+          "zh": "依据NASA媒体使用指引，用于有事实依据的教育与信息展示，保留署名且不暗示背书。来源将其标为NASA任务图像，未注明另行版权限制。署名：NASA Earth Observatory / Terra MODIS。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Institutional identification and historical context",
+            "zh": "机构提供的图像身份与历史背景"
+          },
+          "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Official source identity and reuse terms reviewed; downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for evidence and retrieval limits.",
+      "transformation": {
+        "en": "The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.",
+        "zh": "原样保存机构提供的图像版本，包括来源原有的标注，未在本地裁切、修饰或生成重建。"
+      }
+    },
+    {
+      "id": "v19-webb-carina-2022",
+      "recordIds": [
+        "webb-first-science-images"
+      ],
+      "kind": "photograph",
+      "representation": "historical-photograph",
+      "file": "assets/history-media/v19-webb-carina-2022.png",
+      "width": 600,
+      "height": 347,
+      "bytes": 554667,
+      "sha256": "64a9bd1043eb5c55f7c764b3682943ecfb3d7229bac31de0cdd030bfbbec7954",
+      "title": {
+        "en": "Webb’s Cosmic Cliffs, released in July 2022",
+        "zh": "2022年7月公布的韦布“宇宙悬崖”图像"
+      },
+      "alt": {
+        "en": "A field of bright stars above a jagged orange-brown cloud boundary, with blue space and narrow rays around several stars.",
+        "zh": "明亮星点分布在橙褐色锯齿状云层边缘之上，蓝色背景中数颗亮星周围可见细长光芒。"
+      },
+      "caption": {
+        "en": "This NIRCam view of the star-forming region NGC 3324 in the Carina Nebula was among Webb’s first science images released on 12 July 2022. The exposures were made on 3 June. Separate infrared observations were combined and assigned colours for display.",
+        "zh": "这幅NIRCam近红外图像呈现船底座星云中的恒星形成区NGC 3324，属于韦布于2022年7月12日公布的首批科学图像。曝光摄于6月3日；不同红外观测合成为显示用的赋色图像。"
+      },
+      "interpretation": {
+        "en": "The visible image records how infrared measurements are translated into a public scientific view. The atlas point represents the Earth-based release institution; the nebula itself is not at that geographic point.",
+        "zh": "这幅图像展示红外测量如何转化为公众可见的科学影像。地图点代表地球上的发布机构，星云本身不在该地理位置。"
+      },
+      "creator": "NASA, ESA, CSA and STScI",
+      "date": "Observed 3 June 2022; released 12 July 2022",
+      "institution": "NASA / Space Telescope Science Institute",
+      "metadataI18n": {
+        "creator": {
+          "en": "NASA, ESA, CSA and STScI",
+          "zh": "NASA、ESA、CSA与STScI"
+        },
+        "date": {
+          "en": "Observed 3 June 2022; released 12 July 2022",
+          "zh": "2022年6月3日观测；7月12日发布"
+        },
+        "institution": {
+          "en": "NASA / Space Telescope Science Institute",
+          "zh": "NASA／空间望远镜科学研究所"
+        }
+      },
+      "historicalPeriod": {
+        "en": "A 2022 scientific image and public release, with observation and release dates distinguished.",
+        "zh": "2022年的科学图像及公开发布，区分观测日期与发布日期。"
+      },
+      "sourceUrl": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
+      "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/07/STScI-01GA6KKWG229B16K4Q38CH3BXS.png?w=600&h=600&fit=clip",
+      "downloadedFrom": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/07/STScI-01GA6KKWG229B16K4Q38CH3BXS.png?w=600&h=600&fit=clip",
+      "rightsSourceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "rights": {
+        "label": "NASA media usage guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "note": {
+          "en": "NASA permits factual educational and informational use under its media guidelines, with acknowledgement and no implied endorsement. The source identifies this as NASA mission imagery without a separate copyright restriction. Credit: NASA, ESA, CSA and STScI.",
+          "zh": "依据NASA媒体使用指引，用于有事实依据的教育与信息展示，保留署名且不暗示背书。来源将其标为NASA任务图像，未注明另行版权限制。署名：NASA, ESA, CSA and STScI。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Institutional identification and historical context",
+            "zh": "机构提供的图像身份与历史背景"
+          },
+          "url": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Official source identity and reuse terms reviewed; downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for evidence and retrieval limits.",
+      "transformation": {
+        "en": "The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.",
+        "zh": "原样保存机构提供的图像版本，包括来源原有的标注，未在本地裁切、修饰或生成重建。"
+      }
+    },
+    {
+      "id": "v19-nok-head",
+      "recordIds": [
+        "nok-terracotta-workshops"
+      ],
+      "kind": "object",
+      "representation": "object-photograph",
+      "file": "assets/history-media/v19-nok-head.png",
+      "width": 240,
+      "height": 299,
+      "bytes": 55475,
+      "sha256": "db9817ef828b9fb0c50932886b59a0f2a04cc27527c8f8cb3411222594b86c7c",
+      "title": {
+        "en": "A Nok terracotta head in the Krannert collection",
+        "zh": "克兰纳特馆藏诺克陶土头像"
+      },
+      "alt": {
+        "en": "A narrow reddish-brown terracotta head on a white support, with a raised top, circular openings and a small mouth.",
+        "zh": "狭长的红褐色陶土头像立在白色支架上，顶部隆起，面部有圆孔与小口。"
+      },
+      "caption": {
+        "en": "Krannert Art Museum identifies this terracotta Head as a Nok work from Nigeria’s Jos Plateau, dated approximately 500 BCE–300 CE. The collection number is 2002-17-7; it entered as a gift from Richard J. Faletti, The Faletti Family Collection.",
+        "zh": "克兰纳特艺术博物馆将这件陶土《头像》认定为尼日利亚乔斯高原的诺克作品，年代约为公元前500年至公元300年。馆藏编号2002-17-7，由理查德·J.法莱蒂从法莱蒂家族收藏中捐赠。"
+      },
+      "interpretation": {
+        "en": "The photograph shows one surviving object attributed to Nok culture. Its museum date range extends beyond the story’s core period; it does not establish the location or organization of a particular ancient workshop.",
+        "zh": "照片展示一件被归于诺克文化的存世器物。博物馆所给年代超出条目的核心时段；它不能确定某一古代作坊的位置或组织方式。"
+      },
+      "creator": "Unrecorded Nok artist",
+      "date": "Object c. 500 BCE–300 CE; photograph date not specified",
+      "institution": "Krannert Art Museum, University of Illinois Urbana-Champaign",
+      "metadataI18n": {
+        "creator": {
+          "en": "Unrecorded Nok artist",
+          "zh": "未具名的诺克艺术家"
+        },
+        "date": {
+          "en": "Object c. 500 BCE–300 CE; photograph date not specified",
+          "zh": "器物约公元前500年至公元300年；照片日期未注明"
+        },
+        "institution": {
+          "en": "Krannert Art Museum, University of Illinois Urbana-Champaign",
+          "zh": "伊利诺伊大学厄巴纳—香槟分校克兰纳特艺术博物馆"
+        }
+      },
+      "historicalPeriod": {
+        "en": "Ancient object photographed in a later collection setting.",
+        "zh": "古代器物在较晚的馆藏环境中拍摄。"
+      },
+      "sourceUrl": "https://collection.kam.illinois.edu/objects-1/info/8851",
+      "imageUrl": "https://collection.kam.illinois.edu/Media/Previews/2000s/2002/2002-17-7_p1_2016.png",
+      "downloadedFrom": "https://collection.kam.illinois.edu/Media/Previews/2000s/2002/2002-17-7_p1_2016.png",
+      "rightsSourceUrl": "https://kam.illinois.edu/image-rights-and-requests",
+      "rights": {
+        "label": "Open Access — free of known copyright restrictions",
+        "url": "https://kam.illinois.edu/image-rights-and-requests",
+        "note": {
+          "en": "The object page marks this photograph Open Access. Krannert’s policy permits unrestricted download and reuse of its Open Access images, identified as free of known copyright and neighbouring-right restrictions. Credit: Krannert Art Museum, University of Illinois Urbana-Champaign; Gift of Richard J. Faletti, The Faletti Family Collection, 2002-17-7.",
+          "zh": "器物页面将照片标为开放获取。克兰纳特的政策允许不受限制地下载、再利用其开放获取图像，并说明这些图像无已知的版权及邻接权限制。署名：伊利诺伊大学厄巴纳—香槟分校克兰纳特艺术博物馆；理查德·J.法莱蒂捐赠，法莱蒂家族收藏，2002-17-7。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Institutional identification and historical context",
+            "zh": "机构提供的图像身份与历史背景"
+          },
+          "url": "https://collection.kam.illinois.edu/objects-1/info/8851"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Official source identity and reuse terms reviewed; downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for evidence and retrieval limits.",
+      "transformation": {
+        "en": "The museum’s 240 × 299-pixel preview is stored unchanged. A larger original exceeded the atlas media budget and was not admitted; no local enlargement, cropping or reconstruction was applied.",
+        "zh": "原样保存博物馆提供的240×299像素预览。较大原图超出图集媒体预算，未纳入；未在本地放大、裁切或重建。"
+      }
+    },
+    {
+      "id": "v19-mesa-verde-cliff-palace",
+      "recordIds": [
+        "mesa-verde-cliff-villages"
+      ],
+      "kind": "site",
+      "representation": "site-photograph",
+      "file": "assets/history-media/v19-mesa-verde-cliff-palace.webp",
+      "width": 960,
+      "height": 683,
+      "bytes": 157448,
+      "sha256": "b1e13413a63295833657b8572ff16145f5e66a404a1269113db33526b4456c15",
+      "title": {
+        "en": "Cliff Palace after stabilization",
+        "zh": "加固保护后的崖宫"
+      },
+      "alt": {
+        "en": "Sandstone rooms and towers stand beneath a broad rock alcove while a small group of visitors gathers along the terraces.",
+        "zh": "砂岩房间与塔形建筑位于宽大的岩棚之下，一小群游客停留在台地通道上。"
+      },
+      "caption": {
+        "en": "The National Park Service labels this view of Cliff Palace at Mesa Verde as post-stabilization. It shows surviving Ancestral Pueblo masonry after conservation, with present-day visitors in the foreground. The source does not give the photograph’s date.",
+        "zh": "美国国家公园管理局将这幅梅萨维德崖宫照片标为“加固后”。照片呈现经保护的祖先普韦布洛石砌建筑，前景可见现代游客；来源未给出拍摄日期。"
+      },
+      "interpretation": {
+        "en": "Use the surviving rooms, towers and rock shelter to read the settlement’s built setting. Conservation and later visitation are visible parts of this image; it is not an unaltered view of village life in the thirteenth century.",
+        "zh": "可从存留的房间、塔形建筑与岩棚观察聚落的建筑环境。保护工程与后来参观活动也是画面的一部分，它不是13世纪村落生活的原貌影像。"
+      },
+      "creator": "National Park Service",
+      "date": "Modern photograph after stabilization; date not specified",
+      "institution": "Mesa Verde National Park, National Park Service",
+      "metadataI18n": {
+        "creator": {
+          "en": "National Park Service",
+          "zh": "美国国家公园管理局"
+        },
+        "date": {
+          "en": "Modern photograph after stabilization; date not specified",
+          "zh": "加固保护后的现代照片；日期未注明"
+        },
+        "institution": {
+          "en": "Mesa Verde National Park, National Park Service",
+          "zh": "美国国家公园管理局梅萨维德国家公园"
+        }
+      },
+      "historicalPeriod": {
+        "en": "A preserved site associated with the thirteenth-century Ancestral Pueblo settlement.",
+        "zh": "与13世纪祖先普韦布洛聚落有关的保存遗址。"
+      },
+      "sourceUrl": "https://www.nps.gov/meve/learn/historyculture/cliff_palace.htm",
+      "imageUrl": "https://www.nps.gov/common/upload/imr/park/meve/E987D1E0-D622-134D-249ACEEE9ABDEF77/E987D1E0-D622-134D-249ACEEE9ABDEF77.jpg?autorotate=false&format=webp&maxHeight=1020&maxWidth=1300",
+      "downloadedFrom": "https://www.nps.gov/common/upload/imr/park/meve/E987D1E0-D622-134D-249ACEEE9ABDEF77/E987D1E0-D622-134D-249ACEEE9ABDEF77.jpg?autorotate=false&format=webp&maxHeight=1020&maxWidth=1300",
+      "rightsSourceUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "rights": {
+        "label": "Public domain (U.S. government)",
+        "url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": {
+          "en": "The source expressly credits this image to the National Park Service. NPS identifies federal government-created materials as public domain unless otherwise stated; this image carries no third-party restriction. Credit: National Park Service. No endorsement is implied.",
+          "zh": "来源明确将照片署名为美国国家公园管理局。NPS说明，联邦政府创作的材料除另有说明外属于公有领域；此图未标注第三方限制。署名：美国国家公园管理局，不暗示其背书。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Institutional identification and historical context",
+            "zh": "机构提供的图像身份与历史背景"
+          },
+          "url": "https://www.nps.gov/meve/learn/historyculture/cliff_palace.htm"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Official source identity and reuse terms reviewed; downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for evidence and retrieval limits.",
+      "transformation": {
+        "en": "The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.",
+        "zh": "原样保存机构提供的图像版本，包括来源原有的标注，未在本地裁切、修饰或生成重建。"
+      }
+    },
+    {
+      "id": "v19-alcatraz-water-tower",
+      "recordIds": [
+        "alcatraz-occupation"
+      ],
+      "kind": "photograph",
+      "representation": "historical-photograph",
+      "file": "assets/history-media/v19-alcatraz-water-tower.webp",
+      "width": 960,
+      "height": 628,
+      "bytes": 100702,
+      "sha256": "8e9718bbc668ad6efd4d25720367dc2ece6d0ba967a9e459e932b918bd1e7d80",
+      "title": {
+        "en": "Restoring the Alcatraz occupation’s water-tower message",
+        "zh": "恢复恶魔岛占领运动的水塔标语"
+      },
+      "alt": {
+        "en": "People wearing hard hats gather on scaffolding beside large red lettering on a white water tank.",
+        "zh": "戴安全帽的人们聚在脚手架上，身旁白色水箱上写着红色大字。"
+      },
+      "caption": {
+        "en": "During the 2011–2012 rehabilitation of Alcatraz’s water tower, Native American community members joined National Park Service and painting workers to recreate the political lettering from the 1969–1971 occupation. The NPS source describes participation by Richard Oakes’s daughter and grandson after the original message had been documented.",
+        "zh": "2011—2012年恶魔岛水塔修复期间，原住民社群成员与国家公园管理局、油漆工人共同重现1969—1971年占领运动的政治标语。NPS来源说明，原标语记录保存后，理查德·奥克斯的女儿和孙子参与了重绘。"
+      },
+      "interpretation": {
+        "en": "This is a later act of preserving the occupation’s visible legacy. It is not a photograph of the 1969 occupation, and no individual in the group is identified here from appearance.",
+        "zh": "这是后来保存占领运动可见遗产的行动，并非1969年占领现场照片。此处不根据外貌识别群体中的个人。"
+      },
+      "creator": "National Park Service",
+      "date": "Water-tower rehabilitation, 2011–2012",
+      "institution": "Alcatraz Island, National Park Service",
+      "metadataI18n": {
+        "creator": {
+          "en": "National Park Service",
+          "zh": "美国国家公园管理局"
+        },
+        "date": {
+          "en": "Water-tower rehabilitation, 2011–2012",
+          "zh": "水塔修复工程，2011—2012年"
+        },
+        "institution": {
+          "en": "Alcatraz Island, National Park Service",
+          "zh": "美国国家公园管理局恶魔岛"
+        }
+      },
+      "historicalPeriod": {
+        "en": "Later preservation of messages created during the 1969–1971 Native American occupation.",
+        "zh": "后来保存1969—1971年原住民占领运动所创作的标语。"
+      },
+      "sourceUrl": "https://www.nps.gov/alca/learn/historyculture/alcatraz-water-tower.htm",
+      "imageUrl": "https://www.nps.gov/alca/learn/historyculture/images/Group-Banner-960px.jpg?maxwidth=1300&maxheight=1300&autorotate=false&format=webp",
+      "downloadedFrom": "https://www.nps.gov/alca/learn/historyculture/images/Group-Banner-960px.jpg?maxwidth=1300&maxheight=1300&autorotate=false&format=webp",
+      "rightsSourceUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "rights": {
+        "label": "Public domain (U.S. government)",
+        "url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": {
+          "en": "The source expressly credits this image to the National Park Service. NPS identifies federal government-created materials as public domain unless otherwise stated; this image carries no third-party restriction. Credit: National Park Service. No endorsement is implied.",
+          "zh": "来源明确将照片署名为美国国家公园管理局。NPS说明，联邦政府创作的材料除另有说明外属于公有领域；此图未标注第三方限制。署名：美国国家公园管理局，不暗示其背书。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Institutional identification and historical context",
+            "zh": "机构提供的图像身份与历史背景"
+          },
+          "url": "https://www.nps.gov/alca/learn/historyculture/alcatraz-water-tower.htm"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Official source identity and reuse terms reviewed; downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for evidence and retrieval limits.",
+      "transformation": {
+        "en": "The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.",
+        "zh": "原样保存机构提供的图像版本，包括来源原有的标注，未在本地裁切、修饰或生成重建。"
+      }
+    },
+    {
+      "id": "v19-chandrayaan-landing-site",
+      "recordIds": [
+        "chandrayaan-three-landing"
+      ],
+      "kind": "photograph",
+      "representation": "historical-photograph",
+      "file": "assets/history-media/v19-chandrayaan-landing-site.png",
+      "width": 1041,
+      "height": 1041,
+      "bytes": 670716,
+      "sha256": "db05ecf54f1ba93377a2bca77687dba79eea50e2f4312145e2da775c154831ce",
+      "title": {
+        "en": "Chandrayaan-3’s landing site observed by LRO",
+        "zh": "LRO观测的月船三号着陆地点"
+      },
+      "alt": {
+        "en": "A grey lunar surface covered with small craters, a white square around a bright central spot, and a north arrow at the upper left.",
+        "zh": "灰色月面布满小陨石坑，白色方框圈出中央亮点，左上角有指北箭头。"
+      },
+      "caption": {
+        "en": "NASA’s Lunar Reconnaissance Orbiter Camera observed Chandrayaan-3’s lander four days after its 23 August 2023 landing. NASA identifies the lander’s shadow and the bright halo made by the rocket plume disturbing lunar soil. The source supplied the north arrow and box; the site lies about 600 kilometres from the Moon’s south pole.",
+        "zh": "NASA月球勘测轨道飞行器相机在月船三号2023年8月23日着陆四天后观测其着陆器。NASA指出，图中可见着陆器阴影，以及火箭羽流扰动月壤形成的明亮光晕。指北箭头与方框由来源提供；该地点距月球南极约600公里。"
+      },
+      "interpretation": {
+        "en": "This orbital observation supplies evidence of the Indian mission’s landed hardware. It is not an image taken by Chandrayaan-3 itself, and the atlas’s Earth-based mission point does not locate the lunar site.",
+        "zh": "这幅轨道观测图为印度任务的着陆设备提供影像证据。它不是月船三号本身拍摄的图像；地图中地球上的任务点也不代表月球着陆位置。"
+      },
+      "creator": "NASA Goddard Space Flight Center / Arizona State University",
+      "date": "27 August 2023; published 5 September 2023",
+      "institution": "NASA Lunar Reconnaissance Orbiter Camera",
+      "metadataI18n": {
+        "creator": {
+          "en": "NASA Goddard Space Flight Center / Arizona State University",
+          "zh": "NASA戈达德航天中心／亚利桑那州立大学"
+        },
+        "date": {
+          "en": "27 August 2023; published 5 September 2023",
+          "zh": "2023年8月27日；9月5日发布"
+        },
+        "institution": {
+          "en": "NASA Lunar Reconnaissance Orbiter Camera",
+          "zh": "NASA月球勘测轨道飞行器相机"
+        }
+      },
+      "historicalPeriod": {
+        "en": "An observation four days after the August 2023 landing.",
+        "zh": "2023年8月着陆四天后的观测。"
+      },
+      "sourceUrl": "https://www.nasa.gov/image-article/nasas-lro-observes-chandrayaan-3-landing-site/",
+      "imageUrl": "https://www.nasa.gov/wp-content/uploads/2023/09/m1447750764_lrmos.warp_.str01.1100px1100p.anot_.png",
+      "downloadedFrom": "https://www.nasa.gov/wp-content/uploads/2023/09/m1447750764_lrmos.warp_.str01.1100px1100p.anot_.png",
+      "rightsSourceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "rights": {
+        "label": "NASA media usage guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "note": {
+          "en": "NASA permits factual educational and informational use under its media guidelines, with acknowledgement and no implied endorsement. The source identifies this as NASA mission imagery without a separate copyright restriction. Credit: NASA Goddard Space Flight Center / Arizona State University.",
+          "zh": "依据NASA媒体使用指引，用于有事实依据的教育与信息展示，保留署名且不暗示背书。来源将其标为NASA任务图像，未注明另行版权限制。署名：NASA Goddard Space Flight Center / Arizona State University。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Institutional identification and historical context",
+            "zh": "机构提供的图像身份与历史背景"
+          },
+          "url": "https://www.nasa.gov/image-article/nasas-lro-observes-chandrayaan-3-landing-site/"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Official source identity and reuse terms reviewed; downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for evidence and retrieval limits.",
+      "transformation": {
+        "en": "The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.",
+        "zh": "原样保存机构提供的图像版本，包括来源原有的标注，未在本地裁切、修饰或生成重建。"
+      }
+    },
+    {
+      "id": "v19-stonewall-inn-2016",
+      "recordIds": [
+        "stonewall-uprising"
+      ],
+      "kind": "site",
+      "representation": "site-photograph",
+      "file": "assets/history-media/v19-stonewall-inn-2016.jpg",
+      "width": 650,
+      "height": 434,
+      "bytes": 124752,
+      "sha256": "3061556d52a99a1e46045ecaefc9bacca77326c477b52edcdce78d3e0f5608f4",
+      "title": {
+        "en": "Stonewall Inn and its street setting, 2016",
+        "zh": "2016年的石墙酒吧及街道环境"
+      },
+      "alt": {
+        "en": "People walk and stand along a tree-lined sidewalk beside brick storefronts and rainbow flags near the Stonewall Inn.",
+        "zh": "人们在石墙酒吧附近树荫下的人行道上行走或停留，砖墙店面旁悬挂彩虹旗。"
+      },
+      "caption": {
+        "en": "The National Park Service identifies this photograph as sidewalk activity in front of the Stonewall Inn in 2016. It records the later streetscape around the site of the 1969 uprising, where the bar, nearby Christopher Park and surrounding streets formed a connected setting for protest.",
+        "zh": "美国国家公园管理局将这张照片说明为2016年石墙酒吧前的人行道活动。它记录1969年起义地点的较晚街景；酒吧、附近的克里斯托弗公园与周边街道共同构成了抗议活动的空间。"
+      },
+      "interpretation": {
+        "en": "Read this as a later view of a specific historic place. The pedestrians are not represented as participants in the 1969 uprising, and the photograph is not evidence of the events of that night.",
+        "zh": "请将其理解为特定历史地点的较晚景观。画中行人并不被视为1969年起义的参与者，照片也不是当夜事件的现场证据。"
+      },
+      "creator": "National Park Service",
+      "date": "2016",
+      "institution": "Stonewall National Monument, National Park Service",
+      "metadataI18n": {
+        "creator": {
+          "en": "National Park Service",
+          "zh": "美国国家公园管理局"
+        },
+        "date": {
+          "en": "2016",
+          "zh": "2016年"
+        },
+        "institution": {
+          "en": "Stonewall National Monument, National Park Service",
+          "zh": "美国国家公园管理局石墙国家纪念地"
+        }
+      },
+      "historicalPeriod": {
+        "en": "A 2016 view of the location associated with the June–July 1969 uprising.",
+        "zh": "2016年拍摄、与1969年6—7月起义有关的地点。"
+      },
+      "sourceUrl": "https://www.nps.gov/articles/000/stonewall-national-monument-landscape-976163.htm",
+      "imageUrl": "https://www.nps.gov/subjects/culturallandscapes/images/neighborhood-context-2.jpg?maxwidth=650&autorotate=false",
+      "downloadedFrom": "https://www.nps.gov/subjects/culturallandscapes/images/neighborhood-context-2.jpg?maxwidth=650&autorotate=false",
+      "rightsSourceUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "rights": {
+        "label": "Public domain (U.S. government)",
+        "url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": {
+          "en": "The source expressly credits this image to the National Park Service. NPS identifies federal government-created materials as public domain unless otherwise stated; this image carries no third-party restriction. Credit: National Park Service. No endorsement is implied.",
+          "zh": "来源明确将照片署名为美国国家公园管理局。NPS说明，联邦政府创作的材料除另有说明外属于公有领域；此图未标注第三方限制。署名：美国国家公园管理局，不暗示其背书。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Institutional identification and historical context",
+            "zh": "机构提供的图像身份与历史背景"
+          },
+          "url": "https://www.nps.gov/articles/000/stonewall-national-monument-landscape-976163.htm"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Official source identity and reuse terms reviewed; downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for evidence and retrieval limits.",
+      "transformation": {
+        "en": "The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.",
+        "zh": "原样保存机构提供的图像版本，包括来源原有的标注，未在本地裁切、修饰或生成重建。"
+      }
+    },
+    {
+      "id": "v19-gandhi-pogany",
+      "recordIds": [
+        "person-gandhi"
+      ],
+      "kind": "portrait",
+      "representation": "historical-portrait",
+      "file": "assets/history-media/v19-gandhi-pogany.jpg",
+      "width": 738,
+      "height": 1024,
+      "bytes": 96780,
+      "sha256": "262b6e037e26752ddbf4d5f3c30f0d8c55ea77499132d34fdc6a967a8a5c51de",
+      "title": {
+        "en": "Gandhi: a drawing by Pogany",
+        "zh": "波甘尼所绘的甘地肖像"
+      },
+      "alt": {
+        "en": "A monochrome drawn bust in a turban, with handwritten identification and a negative number above the portrait.",
+        "zh": "戴头巾人物的单色胸像画，肖像上方有手写题签与底片编号。"
+      },
+      "caption": {
+        "en": "Bain News Service reproduction of a drawing identified as Gandhi by Pogany, catalogued around 1920–1925. This is an artist’s portrait reproduced on a glass negative, not a photograph of a political event.",
+        "zh": "贝恩新闻社翻拍的甘地肖像画，题签注明画者为波甘尼，馆藏将玻璃底片定于约1920至1925年。这是画家肖像的翻拍，并非政治事件的现场照片。"
+      },
+      "interpretation": {
+        "en": "This is a contemporary artist’s representation preserved through news-service reproduction. The source identifies the subject and drawing credit; it does not document a specific political meeting or campaign.",
+        "zh": "这是经新闻社翻拍保存的同时代艺术家形象。来源确定其题材与画者署名，但它不记录某次具体政治会议或运动。"
+      },
+      "creator": "Pogany; reproduction by Bain News Service",
+      "date": "Reproduction catalogued ca. 1920–1925; drawing date not established here",
+      "institution": "Library of Congress, Prints and Photographs Division",
+      "metadataI18n": {
+        "creator": {
+          "en": "Pogany; reproduction by Bain News Service",
+          "zh": "波甘尼绘；贝恩新闻社翻拍"
+        },
+        "date": {
+          "en": "Reproduction catalogued ca. 1920–1925; drawing date not established here",
+          "zh": "翻拍底片约1920至1925年；画作本身年代未在此确定"
+        },
+        "institution": {
+          "en": "Library of Congress, Prints and Photographs Division",
+          "zh": "美国国会图书馆版画与摄影部"
+        }
+      },
+      "historicalPeriod": {
+        "en": "An artist’s portrait reproduced on a glass negative catalogued around 1920–1925.",
+        "zh": "艺术家肖像画的玻璃底片翻拍，馆藏约定于1920—1925年。"
+      },
+      "sourceUrl": "https://www.flickr.com/photos/library_of_congress/48103090078/",
+      "imageUrl": "https://live.staticflickr.com/65535/48103090078_40949dcb38_b.jpg",
+      "downloadedFrom": "https://live.staticflickr.com/65535/48103090078_40949dcb38_b.jpg",
+      "rightsSourceUrl": "https://www.flickr.com/photos/library_of_congress/48103090078/",
+      "rights": {
+        "label": "No known copyright restrictions (Library of Congress)",
+        "url": "https://www.flickr.com/photos/library_of_congress/48103090078/",
+        "note": {
+          "en": "The Library of Congress’s official Flickr record states no known restrictions on publication for this Bain News Service item. Credit: Pogany; Bain News Service; Library of Congress, Prints and Photographs Division, LC-B2-5553-18 / ggbain.33143.",
+          "zh": "美国国会图书馆官方Flickr记录说明，这件贝恩新闻社资料没有已知的发表限制。署名：波甘尼；贝恩新闻社；美国国会图书馆版画与摄影部，LC-B2-5553-18／ggbain.33143。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Canonical Library of Congress catalogue record",
+            "zh": "美国国会图书馆正式目录记录"
+          },
+          "url": "https://www.loc.gov/item/2014713295/"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Exact primary source and rights page opened. Downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for retrieval details.",
+      "transformation": {
+        "en": "The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.",
+        "zh": "原样保存机构提供的图像版本与取景范围，未在本地裁切、增强或生成像素。"
+      }
+    },
+    {
+      "id": "v19-lise-meitner-harris-ewing",
+      "recordIds": [
+        "person-lise-meitner"
+      ],
+      "kind": "portrait",
+      "representation": "historical-photograph",
+      "file": "assets/history-media/v19-lise-meitner-harris-ewing.webp",
+      "width": 500,
+      "height": 653,
+      "bytes": 18098,
+      "sha256": "52b7eead2f092da5bf5d2d74e47e56bd7031a98deef597cb5989759ce79415ed",
+      "title": {
+        "en": "Lise Meitner: portrait by Harris & Ewing",
+        "zh": "哈里斯与尤因摄影社拍摄的莉泽·迈特纳肖像"
+      },
+      "alt": {
+        "en": "A woman sits holding an open book in front of shelves of books.",
+        "zh": "一位女性坐在书架前，手中捧着打开的书。"
+      },
+      "caption": {
+        "en": "Harris & Ewing portrait of Lise Meitner seated with a book. The Library of Congress dates the photograph to 1940–1960; the University of Vienna catalogues its reproduction as circa 1960. The portrait does not depict the 1938–1939 fission interpretation.",
+        "zh": "哈里斯与尤因摄影社拍摄的迈特纳持书坐像。美国国会图书馆将照片定于1940至1960年，维也纳大学将其复制图记为约1960年；它并非1938至1939年核裂变解释工作的现场照片。"
+      },
+      "interpretation": {
+        "en": "The portrait identifies the scientist, while the caption retains the institutions’ different dating precision. It is a later biographical image, not a reconstruction of the discovery process.",
+        "zh": "肖像呈现这位科学家，说明保留了两家机构不同的年代精度。它是较晚的传记图像，并非发现过程的重建。"
+      },
+      "creator": "Harris & Ewing",
+      "date": "1940–1960 (Library of Congress); c. 1960 (Vienna catalogue)",
+      "institution": "Library of Congress; reproduction hosted by University of Vienna",
+      "metadataI18n": {
+        "creator": {
+          "en": "Harris & Ewing",
+          "zh": "哈里斯与尤因摄影社"
+        },
+        "date": {
+          "en": "1940–1960 (Library of Congress); c. 1960 (Vienna catalogue)",
+          "zh": "1940—1960年（美国国会图书馆）；约1960年（维也纳大学目录）"
+        },
+        "institution": {
+          "en": "Library of Congress; reproduction hosted by University of Vienna",
+          "zh": "美国国会图书馆；维也纳大学提供复制图"
+        }
+      },
+      "historicalPeriod": {
+        "en": "A later portrait of a scientist whose entry includes the 1938–1939 interpretation of nuclear fission.",
+        "zh": "较晚的科学家肖像，其条目包括1938—1939年对核裂变的解释。"
+      },
+      "sourceUrl": "https://geschichte.univie.ac.at/de/bilder/lise-meitner-1878-1968-physik-um-1960",
+      "imageUrl": "https://geschichte.univie.ac.at/sites/default/files/styles/max_1300x1300/public/bildsammlung/lise_meitner_natgeo.jpg.webp?itok=HNwNe5n_",
+      "downloadedFrom": "https://geschichte.univie.ac.at/sites/default/files/styles/max_1300x1300/public/bildsammlung/lise_meitner_natgeo.jpg.webp?itok=HNwNe5n_",
+      "rightsSourceUrl": "https://geschichte.univie.ac.at/de/bilder/lise-meitner-1878-1968-physik-um-1960",
+      "rights": {
+        "label": "Public domain (image-specific University of Vienna record)",
+        "url": "https://geschichte.univie.ac.at/de/bilder/lise-meitner-1878-1968-physik-um-1960",
+        "note": {
+          "en": "The University of Vienna’s image-specific catalogue explicitly labels the Harris & Ewing portrait public domain and credits the Library of Congress. The corresponding Library of Congress item states no known restrictions on publication. Credit: Harris & Ewing; Library of Congress; University of Vienna, 650 plus.",
+          "zh": "维也纳大学针对这幅图像的目录明确将哈里斯与尤因肖像标为公有领域，并注明美国国会图书馆来源。对应国会图书馆条目说明没有已知的发表限制。署名：哈里斯与尤因摄影社；美国国会图书馆；维也纳大学650 plus。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Library of Congress date range and rights advisory",
+            "zh": "美国国会图书馆年代范围与权利说明"
+          },
+          "url": "https://www.loc.gov/item/90707039/"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Exact primary source and rights page opened. Downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for retrieval details.",
+      "transformation": {
+        "en": "The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.",
+        "zh": "原样保存机构提供的图像版本与取景范围，未在本地裁切、增强或生成像素。"
+      }
+    },
+    {
+      "id": "v19-champlain-1632-nypl",
+      "recordIds": [
+        "person-samuel-de-champlain",
+        "champlain-mapping-knowledge-exchange"
+      ],
+      "kind": "map",
+      "representation": "historical-map",
+      "file": "assets/history-media/v19-champlain-1632-nypl.jpg",
+      "width": 759,
+      "height": 506,
+      "bytes": 532875,
+      "sha256": "21f1d9947dbbb67c18ed4c8987b4c46d14a503c777cefbf439f95e2797c121b4",
+      "title": {
+        "en": "Champlain’s map of New France, 1632",
+        "zh": "1632年尚普兰的新法兰西地图"
+      },
+      "alt": {
+        "en": "A wide printed map on aged paper, with coastlines and lakes of northeastern North America, dense labels, compass roses and small ships.",
+        "zh": "旧纸上的横向印刷地图，绘有北美东北部海岸与湖泊、密集地名、罗盘方位图和小船。"
+      },
+      "caption": {
+        "en": "This map of New France by Samuel de Champlain was published in Paris by C. Collet, with a catalogue issue date of 1632. It is linked both to Champlain’s biography and to the entry examining his maps, Indigenous knowledge and colonial claims.",
+        "zh": "这幅塞缪尔·德·尚普兰的新法兰西地图由C.科莱在巴黎出版，目录推定发行于1632年。它同时连接尚普兰传记，以及讨论其地图、原住民知识与殖民主张的条目。"
+      },
+      "interpretation": {
+        "en": "Read this printed map as an authored historical document. Its coastlines, names and colonial claims are not adopted as the atlas’s territory geometry; the image illustrates Champlain’s cartographic work rather than his appearance.",
+        "zh": "请把这幅印刷地图作为有作者立场的历史文献阅读。它的海岸线、名称与殖民主张不用于图集的疆域几何；图像呈现尚普兰的制图作品，而非其容貌。"
+      },
+      "creator": "Samuel de Champlain; publisher C. Collet",
+      "date": "1632 (catalogue issue date supplied in brackets)",
+      "institution": "The New York Public Library, Lionel Pincus and Princess Firyal Map Division",
+      "metadataI18n": {
+        "creator": {
+          "en": "Samuel de Champlain; publisher C. Collet",
+          "zh": "塞缪尔·德·尚普兰；出版者C.科莱"
+        },
+        "date": {
+          "en": "1632 (catalogue issue date supplied in brackets)",
+          "zh": "1632年（目录以方括号给出的发行日期）"
+        },
+        "institution": {
+          "en": "The New York Public Library, Lionel Pincus and Princess Firyal Map Division",
+          "zh": "纽约公共图书馆莱昂内尔·平卡斯与菲里亚尔公主地图部"
+        }
+      },
+      "historicalPeriod": {
+        "en": "A seventeenth-century printed map, not a present-day boundary survey.",
+        "zh": "17世纪印刷地图，并非当代边界测绘。"
+      },
+      "sourceUrl": "https://old-digitalcollections.nypl.org/items/bb493550-18b4-0136-e44d-1b35bda1c8b6",
+      "imageUrl": "https://images.nypl.org/index.php?id=57503776&t=w",
+      "downloadedFrom": "https://images.nypl.org/index.php?id=57503776&t=w",
+      "rightsSourceUrl": "https://old-digitalcollections.nypl.org/items/bb493550-18b4-0136-e44d-1b35bda1c8b6",
+      "rights": {
+        "label": "Public domain in the United States (NYPL assessment)",
+        "url": "https://old-digitalcollections.nypl.org/items/bb493550-18b4-0136-e44d-1b35bda1c8b6",
+        "note": {
+          "en": "The NYPL item marks this map public domain in the United States and notes that it does not determine rights in other countries. Credit: From The New York Public Library, Lionel Pincus and Princess Firyal Map Division, image 57503776.",
+          "zh": "纽约公共图书馆将此地图在美国的权利状态标为公有领域，并说明不确定其他国家的权利状态。署名：纽约公共图书馆，莱昂内尔·平卡斯与菲里亚尔公主地图部，图像57503776。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Institutional source and subject identity",
+            "zh": "机构来源与题材身份"
+          },
+          "url": "https://old-digitalcollections.nypl.org/items/bb493550-18b4-0136-e44d-1b35bda1c8b6"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Exact primary catalog indexed text inspected through web search; direct page open returned403. Official NYPL image endpoint HTTP200; exact image ID from catalog. Downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for retrieval details.",
+      "transformation": {
+        "en": "The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.",
+        "zh": "原样保存机构提供的图像版本与取景范围，未在本地裁切、增强或生成像素。"
+      }
+    },
+    {
+      "id": "v19-penn-school-hubbard-mix",
+      "recordIds": [
+        "penn-school-freedom-education"
+      ],
+      "kind": "photograph",
+      "representation": "historical-photograph",
+      "file": "assets/history-media/v19-penn-school-hubbard-mix.webp",
+      "width": 1024,
+      "height": 520,
+      "bytes": 140786,
+      "sha256": "1bdd43f8cdcdb17fa417791e9156f453350bed05f75c27db3b167e2b01df0395",
+      "title": {
+        "en": "Students and teachers at Penn School, c. 1865",
+        "zh": "约1865年宾学校的学生与教师"
+      },
+      "alt": {
+        "en": "A sepia stereograph with two adjacent views of a small gabled school and a large group standing outdoors among trees.",
+        "zh": "棕褐色立体照片并排呈现两幅画面：山墙屋顶的小学校、树木与站在户外的一大群人。"
+      },
+      "caption": {
+        "en": "Hubbard & Mix photographed Penn School on Saint Helena Island, South Carolina, between 1863 and June 1866 according to the Library of Congress. The NPS display describes the image as circa 1865. The stereograph retains two adjacent views of the school community.",
+        "zh": "据美国国会图书馆，哈伯德与米克斯于1863年至1866年6月间拍摄了南卡罗来纳州圣赫勒拿岛的宾学校。NPS将展示图约定于1865年。这张立体照片保留了学校社群的两幅相邻画面。"
+      },
+      "interpretation": {
+        "en": "The image depicts the specific school in the entry’s history of education during emancipation. The source does not identify every student or teacher, and the broader catalogue date range is retained.",
+        "zh": "图像呈现条目在解放时期教育史中讨论的这所学校。来源未识别每位学生或教师，此处保留目录较宽的年代范围。"
+      },
+      "creator": "Hubbard & Mix",
+      "date": "1863–June 1866 (LOC); c. 1865 (NPS display)",
+      "institution": "Library of Congress, Robin G. Stanford Collection; rendition supplied by NPS",
+      "metadataI18n": {
+        "creator": {
+          "en": "Hubbard & Mix",
+          "zh": "哈伯德与米克斯"
+        },
+        "date": {
+          "en": "1863–June 1866 (LOC); c. 1865 (NPS display)",
+          "zh": "1863年至1866年6月（国会图书馆）；约1865年（NPS展示）"
+        },
+        "institution": {
+          "en": "Library of Congress, Robin G. Stanford Collection; rendition supplied by NPS",
+          "zh": "美国国会图书馆罗宾·G.斯坦福收藏；NPS提供图像版本"
+        }
+      },
+      "historicalPeriod": {
+        "en": "A Civil War-era school photograph, with the exact year uncertain.",
+        "zh": "南北战争时期学校照片，具体年份未定。"
+      },
+      "sourceUrl": "https://www.nps.gov/articles/reconstruction-era-african-american-schools-in-the-south.htm",
+      "imageUrl": "https://www.nps.gov/articles/images/Penn-School_2.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+      "downloadedFrom": "https://www.nps.gov/articles/images/Penn-School_2.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+      "rightsSourceUrl": "https://www.loc.gov/item/2015646740/",
+      "rights": {
+        "label": "No known restrictions on publication (Library of Congress)",
+        "url": "https://www.loc.gov/item/2015646740/",
+        "note": {
+          "en": "The corresponding Library of Congress record states no known restrictions on publication for this nineteenth-century stereograph, LC-DIG-stereo-1s03953. NPS supplies the admitted rendition. Credit: Hubbard & Mix; Library of Congress, Robin G. Stanford Collection; National Park Service.",
+          "zh": "对应的美国国会图书馆记录说明，这张19世纪立体照片没有已知的发表限制，编号LC-DIG-stereo-1s03953。纳入的图像版本由NPS提供。署名：哈伯德与米克斯；美国国会图书馆罗宾·G.斯坦福收藏；美国国家公园管理局。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Library of Congress object identification and rights",
+            "zh": "美国国会图书馆器物身份与权利说明"
+          },
+          "url": "https://www.loc.gov/item/2015646740/"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "NPS source page opened and image link followed; LOC exact item primary indexed rights/catalog text inspected. Direct LOC item page and tile download returned403. Official NPS image HTTP200. Downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for retrieval details.",
+      "transformation": {
+        "en": "The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.",
+        "zh": "原样保存机构提供的图像版本与取景范围，未在本地裁切、增强或生成像素。"
+      }
+    },
+    {
+      "id": "v19-mary-ann-shadd-nps",
+      "recordIds": [
+        "person-mary-ann-shadd"
+      ],
+      "kind": "portrait",
+      "representation": "historical-portrait",
+      "file": "assets/history-media/v19-mary-ann-shadd-nps.jpg",
+      "width": 250,
+      "height": 311,
+      "bytes": 25237,
+      "sha256": "52043d19486ed6057113ecd10e29d03537b1244b433eba46c9cd76b952a62b70",
+      "title": {
+        "en": "Mary Ann Shadd Cary: an undated portrait",
+        "zh": "玛丽·安·沙德·凯里：未注明年代的肖像"
+      },
+      "alt": {
+        "en": "A monochrome head-and-shoulders portrait with centre-parted hair, a high-necked blouse and a dark jacket against a mottled background.",
+        "zh": "单色半身肖像，人物梳中分发型，穿高领衬衣与深色外套，背景有斑驳纹理。"
+      },
+      "caption": {
+        "en": "The National Park Service identifies this portrait as Mary Ann Shadd Cary and marks it public domain. Its source page does not supply the creator, date or portrait location.",
+        "zh": "美国国家公园管理局将这幅肖像识别为玛丽·安·沙德·凯里，并标为公有领域。来源页面未给出创作者、年代或肖像地点。"
+      },
+      "interpretation": {
+        "en": "The portrait directly illustrates the biographical subject. It does not date a particular stage of her publishing, teaching or legal work; the institution’s small source rendition is retained.",
+        "zh": "肖像直接呈现传记人物，但不能据此确定其出版、教育或法律工作中的某个具体阶段；保留机构提供的小幅图像版本。"
+      },
+      "creator": "Creator not identified by the source",
+      "date": "Undated in the source record",
+      "institution": "National Park Service, Cultural Resources Office of Interpretation and Education",
+      "metadataI18n": {
+        "creator": {
+          "en": "Creator not identified by the source",
+          "zh": "来源未注明创作者"
+        },
+        "date": {
+          "en": "Undated in the source record",
+          "zh": "来源记录未注明年代"
+        },
+        "institution": {
+          "en": "National Park Service, Cultural Resources Office of Interpretation and Education",
+          "zh": "美国国家公园管理局文化资源解说与教育办公室"
+        }
+      },
+      "historicalPeriod": {
+        "en": "An undated portrait of a nineteenth-century publisher, teacher and lawyer.",
+        "zh": "19世纪出版人、教师与律师的未注明年代肖像。"
+      },
+      "sourceUrl": "https://www.nps.gov/articles/000/the-places-of-mary-ann-shadd-cary.htm",
+      "imageUrl": "https://www.nps.gov/articles/000/images/Mary_Ann_Shadd.jpg?autorotate=false&maxwidth=650",
+      "downloadedFrom": "https://www.nps.gov/articles/000/images/Mary_Ann_Shadd.jpg?autorotate=false&maxwidth=650",
+      "rightsSourceUrl": "https://www.nps.gov/articles/000/the-places-of-mary-ann-shadd-cary.htm",
+      "rights": {
+        "label": "Public domain (explicit NPS image caption)",
+        "url": "https://www.nps.gov/articles/000/the-places-of-mary-ann-shadd-cary.htm",
+        "note": {
+          "en": "The NPS source labels this individual portrait Public Domain. Credit: National Park Service, Cultural Resources Office of Interpretation and Education. No photographer or creation date is supplied.",
+          "zh": "NPS来源针对这幅肖像明确标注“公有领域”。署名：美国国家公园管理局文化资源解说与教育办公室。来源未提供摄影者或创作日期。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Institutional source and subject identity",
+            "zh": "机构来源与题材身份"
+          },
+          "url": "https://www.nps.gov/articles/000/the-places-of-mary-ann-shadd-cary.htm"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Primary NPS source page opened; lead image link followed and official bytes downloaded HTTP200. Downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for retrieval details.",
+      "transformation": {
+        "en": "The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.",
+        "zh": "原样保存机构提供的图像版本与取景范围，未在本地裁切、增强或生成像素。"
+      }
+    },
+    {
+      "id": "v19-perfect-eat-delano-1942",
+      "recordIds": [
+        "african-american-great-migration"
+      ],
+      "kind": "photograph",
+      "representation": "historical-photograph",
+      "file": "assets/history-media/v19-perfect-eat-delano-1942.jpg",
+      "width": 480,
+      "height": 373,
+      "bytes": 30061,
+      "sha256": "3a33a00456921654b7e54aee3b90b79a867123ee93ba859fb6f0cc2d6764616f",
+      "title": {
+        "en": "Community life at Chicago’s Perfect Eat Shop, 1942",
+        "zh": "1942年芝加哥Perfect Eat餐馆的社群生活"
+      },
+      "alt": {
+        "en": "Customers sit along a restaurant counter while staff stand behind it among shelves and kitchen equipment.",
+        "zh": "顾客坐在餐馆柜台前，工作人员站在柜台后方的货架与厨房设备之间。"
+      },
+      "caption": {
+        "en": "Jack Delano photographed the Perfect Eat Shop on Chicago’s 47th Street in April 1942. The Library of Congress uses this Black-owned business to discuss life in a Great Migration destination community. The image does not identify every person as a migrant.",
+        "zh": "杰克·德拉诺于1942年4月拍摄芝加哥第47街的Perfect Eat餐馆。美国国会图书馆以这家黑人经营的企业讨论“大迁徙”目的地社群的生活。照片并未将每个人都确定为迁徙者。"
+      },
+      "interpretation": {
+        "en": "This is a source-supported example of urban community and business life, not a photograph of a migration journey. No migration route or individual birthplace is inferred from it.",
+        "zh": "这是有来源支持的城市社群与商业生活实例，并非迁徙旅程照片；不据此推断迁徙路线或个人出生地。"
+      },
+      "creator": "Jack Delano, Farm Security Administration / Office of War Information",
+      "date": "April 1942",
+      "institution": "Library of Congress, FSA/OWI Collection; rendition supplied by State Historical Society of Iowa",
+      "metadataI18n": {
+        "creator": {
+          "en": "Jack Delano, Farm Security Administration / Office of War Information",
+          "zh": "杰克·德拉诺，美国农业安全管理局／战争信息办公室"
+        },
+        "date": {
+          "en": "April 1942",
+          "zh": "1942年4月"
+        },
+        "institution": {
+          "en": "Library of Congress, FSA/OWI Collection; rendition supplied by State Historical Society of Iowa",
+          "zh": "美国国会图书馆FSA/OWI收藏；艾奥瓦州历史学会提供图像版本"
+        }
+      },
+      "historicalPeriod": {
+        "en": "A 1942 photograph of a community in a Great Migration destination city.",
+        "zh": "1942年拍摄的大迁徙目的地城市社群。"
+      },
+      "sourceUrl": "https://iowa.minisisinc.com/primarysource/supportingquestion/50/Perfect~20Eat~20Shop~20in~20Chicago,~20Illinois,~20April~201942",
+      "imageUrl": "https://iowa.minisisinc.com/assets/primary-source-sets/files/primary-sources/images/history-education-pss-migration-perfect-source.jpg",
+      "downloadedFrom": "https://iowa.minisisinc.com/assets/primary-source-sets/files/primary-sources/images/history-education-pss-migration-perfect-source.jpg",
+      "rightsSourceUrl": "https://wwws.loc.gov/rr/print/res/071_fsab.html",
+      "rights": {
+        "label": "Public domain (U.S. government FSA/OWI photograph)",
+        "url": "https://wwws.loc.gov/rr/print/res/071_fsab.html",
+        "note": {
+          "en": "The Library of Congress FSA/OWI rights statement permits reuse of government photographs, subject to separately marked third-party exceptions. This Jack Delano government negative has no recorded third-party restriction. Credit: Jack Delano; Library of Congress, FSA/OWI Collection, LC-USW3-001468-D / fsa.8d03730; rendition from the State Historical Society of Iowa.",
+          "zh": "美国国会图书馆FSA/OWI权利说明允许再利用政府照片，另行标注的第三方例外除外。这张杰克·德拉诺的政府底片没有记录第三方限制。署名：杰克·德拉诺；美国国会图书馆FSA/OWI收藏，LC-USW3-001468-D／fsa.8d03730；图像版本由艾奥瓦州历史学会提供。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Library of Congress exhibition: Great Migration community context",
+            "zh": "美国国会图书馆展览：大迁徙的社群背景"
+          },
+          "url": "https://www.loc.gov/exhibits/african/afam011.html#obj5"
+        },
+        {
+          "title": {
+            "en": "Library of Congress photograph record",
+            "zh": "美国国会图书馆照片记录"
+          },
+          "url": "https://www.loc.gov/item/2017830027/"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "LOC exhibition, LOC research guide, LOC rights page, and State Historical Society of Iowa exact resource page opened. LOC catalog identity inspected via primary indexed text. Iowa supplied image link followed and bytes downloaded HTTP200. Downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for retrieval details.",
+      "transformation": {
+        "en": "The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.",
+        "zh": "原样保存机构提供的图像版本与取景范围，未在本地裁切、增强或生成像素。"
+      }
+    },
+    {
+      "id": "v19-pullman-attic-leslie-1894",
+      "recordIds": [
+        "pullman-strike-household-economy"
+      ],
+      "kind": "document",
+      "representation": "document-facsimile",
+      "file": "assets/history-media/v19-pullman-attic-leslie-1894.jpg",
+      "width": 300,
+      "height": 252,
+      "bytes": 24724,
+      "sha256": "732af9b360786e6207921b6ce6348e00c647e95a91be0eaaddc2548542cf8f6f",
+      "title": {
+        "en": "A Pullman attic apartment in an 1894 newspaper",
+        "zh": "1894年报刊中的普尔曼阁楼住房"
+      },
+      "alt": {
+        "en": "A monochrome newspaper reproduction of a small room with a sloping attic roof, chairs, a curtain, pictures and household vessels.",
+        "zh": "报刊单色复制图呈现小房间：倾斜的阁楼屋顶、椅子、帘子、挂画和家用器皿。"
+      },
+      "caption": {
+        "en": "This attic apartment in Pullman appeared in Frank Leslie’s Illustrated Newspaper on 9 August 1894. The original caption describes two rooms rented for $7.50. The NPS-supplied detail illustrates housing costs discussed during the wage dispute; it does not show a particular strike incident.",
+        "zh": "这间普尔曼阁楼住房刊于1894年8月9日的《弗兰克·莱斯利画报》。原图说记载两间房的租金为7.50美元。NPS提供的局部图呈现工资争议中的住房成本，并非某一罢工事件的现场。"
+      },
+      "interpretation": {
+        "en": "Read the period caption alongside the entry’s household-economy account. The supplied image is one detail of a larger illustrated page, and the stated rent is not generalized to every Pullman household.",
+        "zh": "可将当时图说与条目的家庭经济叙述结合阅读。所用图像只是较大画报页面的一处细节，不把记载的租金推广到所有普尔曼家庭。"
+      },
+      "creator": "Photographer unrecorded; reproduced in Frank Leslie’s Illustrated Newspaper",
+      "date": "9 August 1894 (publication)",
+      "institution": "Library of Congress; detail supplied by Pullman National Historical Park, NPS",
+      "metadataI18n": {
+        "creator": {
+          "en": "Photographer unrecorded; reproduced in Frank Leslie’s Illustrated Newspaper",
+          "zh": "摄影者未记录；转载于《弗兰克·莱斯利画报》"
+        },
+        "date": {
+          "en": "9 August 1894 (publication)",
+          "zh": "1894年8月9日（刊印）"
+        },
+        "institution": {
+          "en": "Library of Congress; detail supplied by Pullman National Historical Park, NPS",
+          "zh": "美国国会图书馆；NPS普尔曼国家历史公园提供局部图"
+        }
+      },
+      "historicalPeriod": {
+        "en": "A contemporary publication detail from the year of the Pullman strike.",
+        "zh": "普尔曼罢工当年出版的同期图像局部。"
+      },
+      "sourceUrl": "https://www.nps.gov/pull/learn/historyculture/the-pullman-story-part-2.htm",
+      "imageUrl": "https://www.nps.gov/pull/learn/historyculture/images/attic-apartment-from-Leslies-1894-from-LOC-for-web.jpg?autorotate=false&maxwidth=650",
+      "downloadedFrom": "https://www.nps.gov/pull/learn/historyculture/images/attic-apartment-from-Leslies-1894-from-LOC-for-web.jpg?autorotate=false&maxwidth=650",
+      "rightsSourceUrl": "https://www.loc.gov/item/95511227/",
+      "rights": {
+        "label": "No known restrictions on publication (Library of Congress)",
+        "url": "https://www.loc.gov/item/95511227/",
+        "note": {
+          "en": "The Library of Congress identifies the corresponding 1894 U.S. newspaper page and states no known restrictions on publication. NPS supplies this detail with the exact issue date and original rent caption. Credit: Frank Leslie’s Illustrated Newspaper; Library of Congress, item 95511227; National Park Service.",
+          "zh": "美国国会图书馆识别对应的1894年美国画报页面，并说明没有已知的发表限制。NPS提供此局部图，附确切期刊日期和原租金图说。署名：《弗兰克·莱斯利画报》；美国国会图书馆，条目95511227；美国国家公园管理局。"
+        }
+      },
+      "contextSources": [
+        {
+          "title": {
+            "en": "Library of Congress: the complete illustrated page and rights",
+            "zh": "美国国会图书馆：完整画报页面与权利说明"
+          },
+          "url": "https://www.loc.gov/item/95511227/"
+        }
+      ],
+      "checkedAt": "2026-11-30",
+      "retrieval": "Exact NPS article opened and image link followed; official NPS bytes HTTP200. Corresponding LOC catalog and MARC primary indexed text inspected; direct LOC catalog and image endpoints returned403. Downloaded bytes decoded, hashed and individually visually inspected. See docs/V19_IMAGE_REVIEW.md for retrieval details.",
+      "transformation": {
+        "en": "The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.",
+        "zh": "原样保存机构提供的图像版本与取景范围，未在本地裁切、增强或生成像素。"
+      }
+    }
+  ],
+  "associations": []
+}

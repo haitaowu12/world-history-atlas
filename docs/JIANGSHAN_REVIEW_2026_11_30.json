@@ -1,0 +1,1770 @@
+{
+  "reviewDate": "2026-11-30",
+  "repository": "DeanChensj/jiangshan-map",
+  "targetRepository": "haitaowu12/world-history-atlas",
+  "targetCommit": "606251f146c02ca123968795b5d739b98c86652d",
+  "priorReviewCommit": "cfdd892b3f69d0d1abce975ea887fc4a1ec1dab0",
+  "reviewedHead": "15d9a0c6b65a4791e28ebe9985388b690b643745",
+  "aheadBy": 259,
+  "filesChanged": 379,
+  "fileStatusCounts": {
+    "added": 105,
+    "modified": 238,
+    "removed": 36
+  },
+  "files": [
+    {
+      "path": ".dockerignore",
+      "status": "modified"
+    },
+    {
+      "path": ".gitattributes",
+      "status": "modified"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "status": "modified"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "status": "modified"
+    },
+    {
+      "path": ".gitignore",
+      "status": "modified"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "status": "modified"
+    },
+    {
+      "path": "CONTRIBUTING_ZH.md",
+      "status": "modified"
+    },
+    {
+      "path": "Dockerfile",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "README_JA.md",
+      "status": "modified"
+    },
+    {
+      "path": "README_ZH.md",
+      "status": "modified"
+    },
+    {
+      "path": "README_ZH_HANT.md",
+      "status": "modified"
+    },
+    {
+      "path": "assets/hero_demo_en.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/hero_demo_zh.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/og_preview.png",
+      "status": "added"
+    },
+    {
+      "path": "assets/preview_1415_ming_yingtian.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/preview_1415_ming_yingtian_en.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/preview_741_tang_trace.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/preview_741_tang_trace_en.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/preview_journey_sushi.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/preview_journey_sushi_en.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/preview_quiz_challenge.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/preview_quiz_challenge_en.webp",
+      "status": "modified"
+    },
+    {
+      "path": "assets/terrain_relief_mobile.webp",
+      "status": "added"
+    },
+    {
+      "path": "css/style.css",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/beisong/s_beisong_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/beisong/s_beisong_a0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/beisong/s_beisong_a2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/beisong/s_beisong_a3.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/beisong/s_beisong_a4.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/beisong/s_beisong_a5.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/beisong/s_beisong_b0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/beisong/s_beisong_b1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/beisong/s_beisong_b2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_107.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_123.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_198.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_d1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_d2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_e.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_e0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_e1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_e2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/donghan/s_donghan_f.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_317.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_327.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_350.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_351.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_373.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_384.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_385.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_397.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_a0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_a2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_b2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/dongjin/s_dongjin_e.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/index.json",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_0a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_0b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_0c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_0d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_1409.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_1616.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_a0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_a2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_b0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_c0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/ming/s_ming_c2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_0b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_0c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_427.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_a2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_d2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_d3.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_e.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_e2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nanbei/s_nanbei_f.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_1127.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_1259.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_a0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_b0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_e.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_e0.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_f.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/nansong/s_nansong_g.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/perf_baseline.json",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/prefecture_baseline.json",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qin/s_qin.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qin/s_qin_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qin/s_qin_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qin/s_qin_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qin/s_qin_chuhan.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qin/s_qin_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_1652.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_1755.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_1876.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_a0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_a00.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_a2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_b1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_e.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_e2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_e3.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_e4.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_f.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_f0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/qing/s_qing_g.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/roc/s_roc.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/roc/s_roc_1938.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/roc/s_roc_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/roc/s_roc_a0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/roc/s_roc_w1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/roc/s_roc_w2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/roc/s_roc_w3.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/roc/s_roc_w3b.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/roc/s_roc_w4.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/sanguo/s_sanguo.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/sanguo/s_sanguo_220.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/sanguo/s_sanguo_221.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/sanguo/s_sanguo_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/sanguo/s_sanguo_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/sanguo/s_sanguo_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/sui/s_sui.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/sui/s_sui_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/sui/s_sui_a2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/sui/s_sui_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/sui/s_sui_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_0b.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_726.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_840.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a1b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a2b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a3.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a3b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a4.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a4b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a5.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a5y.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a5z.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a6.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_a7.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_b0a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_b1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_d1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_d2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_wz0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_wz1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_wz1b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/tang/s_tang_wz2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/topology_baseline.json",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_955.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_b1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_b2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_c0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_c2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_e.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_e1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/wudai/s_wudai_e2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_a2.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_b1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_b2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_b3.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_b3a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_b3b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xihan/s_xihan_e.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xijin/s_xijin.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xijin/s_xijin_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xijin/s_xijin_a2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/xijin/s_xijin_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/yuan/s_yuan.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/yuan/s_yuan_1335.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/yuan/s_yuan_1351.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/yuan/s_yuan_1367.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/atlas/yuan/s_yuan_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/yuan/s_yuan_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/yuan/s_yuan_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_a.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_a2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_b.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_b0.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_b1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_b2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_c.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_c2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_c3.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_d.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_e1.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_e2.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_e3.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_e4.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_e5.geojson",
+      "status": "modified"
+    },
+    {
+      "path": "data/atlas/zhanguo/s_zhanguo_e6.geojson",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/README.md",
+      "status": "modified"
+    },
+    {
+      "path": "data/sources/README_ZH.md",
+      "status": "modified"
+    },
+    {
+      "path": "data/sources/baseline.json",
+      "status": "modified"
+    },
+    {
+      "path": "data/sources/beisong.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/donghan.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/dongjin.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/journeys.json",
+      "status": "modified"
+    },
+    {
+      "path": "data/sources/ming.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/nanbei.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/nansong.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/persons.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/prc.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/qin.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/qing.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/roc.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/sanguo.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/sui.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/tang.json",
+      "status": "modified"
+    },
+    {
+      "path": "data/sources/works.json",
+      "status": "modified"
+    },
+    {
+      "path": "data/sources/wudai.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/xihan.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/xijin.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/yuan.json",
+      "status": "added"
+    },
+    {
+      "path": "data/sources/zhanguo.json",
+      "status": "added"
+    },
+    {
+      "path": "data/topics/dynasty_notes.json",
+      "status": "added"
+    },
+    {
+      "path": "data/topics/featured_topics.json",
+      "status": "added"
+    },
+    {
+      "path": "data/topics/geo_overrides.json",
+      "status": "added"
+    },
+    {
+      "path": "data/topics/places.json",
+      "status": "added"
+    },
+    {
+      "path": "index.html",
+      "status": "modified"
+    },
+    {
+      "path": "js/app.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/atlas_api.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/atlas_boot.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/atlas_feedback.js",
+      "status": "added"
+    },
+    {
+      "path": "js/atlas_genealogy.js",
+      "status": "added"
+    },
+    {
+      "path": "js/atlas_narrator.js",
+      "status": "added"
+    },
+    {
+      "path": "js/atlas_person.js",
+      "status": "added"
+    },
+    {
+      "path": "js/atlas_quiz.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/atlas_search.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/atlas_snapshots.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/atlas_track.js",
+      "status": "added"
+    },
+    {
+      "path": "js/china_geo_data.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/event_pinyin.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/i18n_dict.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/lore_core.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/lore_detail.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/map_data.js",
+      "status": "modified"
+    },
+    {
+      "path": "js/milestone_sources.js",
+      "status": "added"
+    },
+    {
+      "path": "js/quiz_poster.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/beisong.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/donghan.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/dongjin.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/ming.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/nanbei.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/nansong.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/qin.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/qing.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/roc.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/sanguo.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/sui.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/tang.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/wudai.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/xihan.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/xijin.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/yuan.js",
+      "status": "added"
+    },
+    {
+      "path": "js/snapshots/zhanguo.js",
+      "status": "added"
+    },
+    {
+      "path": "llms.txt",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/audit_layout.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/audit_sources.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/audit_topics.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/build_atlas.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/build_seo_topics.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/build_terrain_tiles.py",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/check_sources.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/export_geojson.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/perf_budget.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/search-pinyin/build.cjs",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/search-pinyin/search.test.cjs",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/sync_version.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/suite_api_search.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/suite_cartography_ui.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/suite_core_data.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/suite_search_runtime.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/suite_trace_genealogy.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/topics/config.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/layout.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/pages/dynasty.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/pages/featured.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/pages/index_page.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/pages/journey.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/pages/person.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/pages/persons_index.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/pages/place.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/pages/places_index.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/pages/story.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/runtime.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/topics/sync_site.js",
+      "status": "added"
+    },
+    {
+      "path": "scripts/validate_atlas.js",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/validate_camera.cjs",
+      "status": "modified"
+    },
+    {
+      "path": "sitemap.xml",
+      "status": "modified"
+    },
+    {
+      "path": "skills/jiangshan-atlas/SKILL.md",
+      "status": "modified"
+    },
+    {
+      "path": "topics/assets/topics.css",
+      "status": "added"
+    },
+    {
+      "path": "topics/assets/topics.js",
+      "status": "added"
+    },
+    {
+      "path": "workers/feedback/README.md",
+      "status": "added"
+    },
+    {
+      "path": "workers/feedback/admin.js",
+      "status": "added"
+    },
+    {
+      "path": "workers/feedback/package.json",
+      "status": "added"
+    },
+    {
+      "path": "workers/feedback/schema.sql",
+      "status": "added"
+    },
+    {
+      "path": "workers/feedback/src/admin_html.js",
+      "status": "added"
+    },
+    {
+      "path": "workers/feedback/src/index.js",
+      "status": "added"
+    },
+    {
+      "path": "workers/feedback/test.js",
+      "status": "added"
+    },
+    {
+      "path": "workers/feedback/wrangler.toml",
+      "status": "added"
+    },
+    {
+      "path": "workers/stats/README.md",
+      "status": "added"
+    },
+    {
+      "path": "workers/stats/package.json",
+      "status": "added"
+    },
+    {
+      "path": "workers/stats/src/index.js",
+      "status": "added"
+    },
+    {
+      "path": "workers/stats/test.js",
+      "status": "added"
+    },
+    {
+      "path": "workers/stats/wrangler.toml",
+      "status": "added"
+    },
+    {
+      "path": "js/atlas_trace.js",
+      "status": "removed"
+    },
+    {
+      "path": "topics/battle-changping.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/battle-chibi.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/battle-feishui.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/beisong.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/donghan.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/dongjin.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/dufu-763.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/hanyu-languan.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/index.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/journey-libai.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/journey-qinshihuang.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/journey-sushi.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/journey-wangyangming.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/journey-xuanzang.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/journey-zhangqian.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/journey-zhugeliang.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/ming.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/nanbei.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/nansong.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/prc.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/qin.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/qing.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/roc.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/sanguo.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/shuihu-jiangzhou.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/sui.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/sushi-exile.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/tang.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/wentianxiang-lingdingyang.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/wudai.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/xihan.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/xijin.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/xinqiji-jingkou.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/yuan.html",
+      "status": "removed"
+    },
+    {
+      "path": "topics/zhanguo.html",
+      "status": "removed"
+    }
+  ],
+  "sourceInventory": [
+    {
+      "path": "data/sources/beisong.json",
+      "records": 13
+    },
+    {
+      "path": "data/sources/donghan.json",
+      "records": 12
+    },
+    {
+      "path": "data/sources/dongjin.json",
+      "records": 69
+    },
+    {
+      "path": "data/sources/journeys.json",
+      "records": 42
+    },
+    {
+      "path": "data/sources/ming.json",
+      "records": 56
+    },
+    {
+      "path": "data/sources/nanbei.json",
+      "records": 11
+    },
+    {
+      "path": "data/sources/nansong.json",
+      "records": 5
+    },
+    {
+      "path": "data/sources/persons.json",
+      "records": 25
+    },
+    {
+      "path": "data/sources/prc.json",
+      "records": 13
+    },
+    {
+      "path": "data/sources/qin.json",
+      "records": 42
+    },
+    {
+      "path": "data/sources/qing.json",
+      "records": 29
+    },
+    {
+      "path": "data/sources/roc.json",
+      "records": 18
+    },
+    {
+      "path": "data/sources/sanguo.json",
+      "records": 56
+    },
+    {
+      "path": "data/sources/sui.json",
+      "records": 25
+    },
+    {
+      "path": "data/sources/tang.json",
+      "records": 132
+    },
+    {
+      "path": "data/sources/wudai.json",
+      "records": 2
+    },
+    {
+      "path": "data/sources/xihan.json",
+      "records": 7
+    },
+    {
+      "path": "data/sources/xijin.json",
+      "records": 31
+    },
+    {
+      "path": "data/sources/yuan.json",
+      "records": 1
+    },
+    {
+      "path": "data/sources/zhanguo.json",
+      "records": 19
+    }
+  ],
+  "sourceRecords": 608,
+  "legacyUnsourcedExemptions": 1042,
+  "scope": "Read-only review: compared full recursive trees, release notes v1.3/v1.4/v1.5, latest30 commit subjects, focused current implementation and sources registry. No donor scripts, Actions, remote mutations or content verification claimed.",
+  "latest30Commits": [
+    {
+      "sha": "15d9a0c6b65a4791e28ebe9985388b690b643745",
+      "message": "fix(milestone): restore event balloon and viewport rect when exiting person chronicle (#633)",
+      "created_at": "2026-11-30T16:39:28Z"
+    },
+    {
+      "sha": "63885323269ce12ad76c83436c9b19aea365218d",
+      "message": "feat(timeline): single-finger long-press zoom on mobile timeline (#632)\n\n* feat(timeline): single-finger long-press zoom on mobile timeline\n\nTouch press-and-hold for 350ms (<=8px) zooms the rail 8x anchored under the finger; holding within 24px of either viewport edge auto-pans; lifting restores the previous view and keeps the selected year; a second finger is ignored. Removed timeline two-finger pinch and touch double-tap reset. Added coarse-pointer ::before hit area (~45px) and -webkit-touch-callout: none without changing the band appearance. Desktop wheel/dblclick and map pinch remain unchanged; updated CUJ 29b.\n\n* perf(timeline): tighten scrubber handlers within sync gzip budget",
+      "created_at": "2026-11-30T16:25:51Z"
+    },
+    {
+      "sha": "b98d84623e797b34ee6881a9048d2ae0d1e938bf",
+      "message": "fix(atlas): align Qing Guangdong-Guangxi, Shanxi-Henan, and Gansu-Qinghai borders (#631)",
+      "created_at": "2026-11-30T16:09:54Z"
+    },
+    {
+      "sha": "d56051043fa2619087bf88c588d093ab240f737c",
+      "message": "feat(milestone): link historical figures in event balloon to nearest chronicle stop (#623)\n\n* feat(milestone): link historical figures in event balloon to nearest chronicle stop\n\n* feat(milestone): add mobile peek inline person links and return-to-milestone pill\n\n* chore: resync asset hashes after merging main\n\n* chore: resync asset hashes after merging #630",
+      "created_at": "2026-11-30T15:48:46Z"
+    },
+    {
+      "sha": "cc337bcd3f700bb824a7668646290ef7ca5f23d5",
+      "message": "refactor(timeline): remove edge-trim handles in favor of wheel/pinch zoom (#630)\n\nRemove the left/right crop handles, crop masks, associated CSS/DOM, and _syncScrubberNavigator state machine. Keep cursor-anchored wheel zoom, Shift+wheel/trackpad horizontal pan, track pinch-to-zoom, and dblclick/double-tap reset (stopping propagation on double-tap reset so it does not jump years). Keep the zoomed viewport clipped with square corners to indicate scrollable overflow, and keep the 11px mobile rail inset (>=14px from screen edge) for iOS edge-swipe safety. Updated layout audit and cartography UI tests.",
+      "created_at": "2026-11-30T15:39:42Z"
+    },
+    {
+      "sha": "dfc8f7e83fb947da715bc5ebe185b133f93d27c5",
+      "message": "fix(atlas): align Ming Guangdong-Guangxi and Sichuan-Yunnan province boundaries (#628)",
+      "created_at": "2026-11-30T14:57:29Z"
+    },
+    {
+      "sha": "8cff870c74b5eba05491973b42cd215feec5a4cc",
+      "message": "data(sources): cite Xuanzang's journey and profile from Ciensizhuan, Xiyuji and Xu Gaoseng Zhuan (#625)\n\nAdd 25 references for the 12 stops of journey:xuanzang and person:xuanzang,\neach located in the CBETA Taisho text (T2053, T2087, T2060) and checked with\nscripts/check_sources.js (25/25). Register xiyuji and xugaosengzhuan in\nworks.json and shrink the baseline by 13 records.\n\nRefs #309",
+      "created_at": "2026-11-30T14:46:40Z"
+    },
+    {
+      "sha": "f2dbc59a65e8b26835852b1d6aefb44b180b2c0e",
+      "message": "feat(timeline): add cursor-anchored wheel zoom (#627)\n\nCo-authored-by: upinking <upinking2026@gmail.com>",
+      "created_at": "2026-11-30T14:29:15Z"
+    },
+    {
+      "sha": "67e1432dfe2b21cb903ce8d6197985ecf7cf575c",
+      "message": "fix(atlas): align Northern Song circuit boundaries with Songshi historical jurisdictions (#626)",
+      "created_at": "2026-11-30T13:44:54Z"
+    },
+    {
+      "sha": "a2173dd4ba522a7b88e8aa576b0ebf5df56d570c",
+      "message": "fix(atlas): align Tang Dao boundaries with Huai/Yangtze and historical jurisdictions (#624)",
+      "created_at": "2026-11-30T12:19:56Z"
+    },
+    {
+      "sha": "13ce39580b342ea161749a0f32780643769bc5e0",
+      "message": "feat(data,genealogy): retain same-prefecture county events and add 76 P0/P1 city landmarks (#622)\n\n* feat(data,genealogy): retain same-prefecture county events and add 90 P0/P1 city landmarks\n\n- Fix onAnotherCity() in js/atlas_genealogy.js so subordinate counties sharing the queried prefecture city's modern prefix (e.g. 怀化·芷江, 怀化·洪江, 哈尔滨·阿城, 郑州·荥阳, 马鞍山·和县, 十堰·丹江口, 凉山·西昌, 邯郸·临漳) are no longer filtered out as separate cities, while keeping neighboring prefectures (e.g. Yangzhou vs. Zhenjiang) cleanly separated.\n- Add 90 curated, source-backed bilingual PLACE_LANDMARK_EVENTS covering all 10 P0 provincial capitals/premier historic cities and 41 P1 zero-event prefecture-level cities, reducing zero-event cities across 357 PRC settlements from 115 to 63.\n- Add bilingual CITY_LORE entries for Lanzhou (兰州), Linfen (临汾), and Baoding (保定).\n- Cite all 90 new events across data/sources/*.json (+6 primary works in works.json), regenerate js/event_pinyin.js, sync person evCounts and search showcase fallback counts, update SEO metadata and asset hashes, and add regression tests.\n\n* fix(data): audit and refine P0/P1 landmarks, fix historical dates/citations, and trim 14 minor entries\n\n- Upgrade Aksu 658 to 717 Battle of Aksu (拨换城之战) and Lanzhou -81 to 581 Sui establishment of Lanzhou Area Command (fixing Lanzhou CITY_LORE to match Sui Shu vol.29).\n- Fix historical dates, titles, and anachronisms: Zhangjiakou 1571 (remove anachronistic 1644 Dajingmen), Quli military farms (-90 -> -101, Han Shu vol.96a), Tacheng Suijing City (1764 -> 1766), Haixi Qinghai banners (1724 -> 1725, Qing Shi Gao vol.522), Hongtong migration (1373 -> 1388), Yueyang Tower Prefect Teng Zijing (岳州知州), Wancheng 23 CE (Liu Yan & Lülin).\n- Fix primary-source chapter citations across Tang/Qing/Ming/Han (Quan Tang Shi vol.233, Qing Shi Gao vol.71/420/520/522, Wu Lien-teh 1911 Mukden Plague Report).\n- Trim 14 low-significance administrative renames, duplicates, or folk-dated entries (keeping 76 high-significance landmarks across 51 P0/P1 cities).\n- Re-sync event_pinyin, lore_core evCounts, SEO topics, asset hashes, and genealogy regression tests.",
+      "created_at": "2026-11-30T12:08:03Z"
+    },
+    {
+      "sha": "b5372705b5b00fa0037ce9cd373f22ea3a7c1aca",
+      "message": "feat(timeline): add track pinch-to-zoom, zoomed year ticks, and mobile inline year input (#621)\n\n* feat(timeline): add track pinch-to-zoom, zoomed year ticks, and mobile inline year input\n\n* perf(timeline): tighten pinch-zoom, tick layout, and mobile year editor",
+      "created_at": "2026-11-30T10:43:11Z"
+    },
+    {
+      "sha": "4897eee73e62bd2e83781cf7d40998c82c472142",
+      "message": "fix(atlas): calibrate Qin, Han, and Warring States Great Wall alignment across Hetao and Hexi (#620)",
+      "created_at": "2026-11-30T07:10:47Z"
+    },
+    {
+      "sha": "d855c830879fd9afb1809426d30fd0ef8b565c16",
+      "message": "feat(lore): add 15 national heritage landmarks, gazetteer aliases, and primary sources (#619)",
+      "created_at": "2026-11-30T06:21:05Z"
+    },
+    {
+      "sha": "e5f8c658816550369870bd5f917fd0a5ab471e50",
+      "message": "fix(search): open place genealogy card when selecting prefecture or region hits (#618)",
+      "created_at": "2026-11-30T05:04:56Z"
+    },
+    {
+      "sha": "8c3b7b2018fb075644ea600cd9a8dfe7b548da89",
+      "message": "feat(quiz): instant scorecard poster with seal stamp and contrast pin callouts (#617)",
+      "created_at": "2026-11-29T14:04:57Z"
+    },
+    {
+      "sha": "97fe1cd589a6cfd6b9f047d0980740ae617f2708",
+      "message": "feat(polities): fix 5 polity match leaks and curate 12 regional regimes (#616)",
+      "created_at": "2026-11-29T10:13:16Z"
+    },
+    {
+      "sha": "96d264b2aad90a06ea5bcf33080d134065e46697",
+      "message": "perf(stats): trim Analytics Engine row writes by deduplicating dyn and noise clicks (#615)",
+      "created_at": "2026-11-29T09:22:48Z"
+    },
+    {
+      "sha": "9c60eb83e77d15cc9df7ad4f0f0f0cacd7e7b7b1",
+      "message": "fix(prefectures): remove duplicate Song/Jin names and cut nested Song/Liao overlaps (#603)\n\n- Southern Song (12 snapshots):\n  - Remove two 100%-overlapping earlier-name duplicates: 耿州 (same seat as\n    吉州~2, renamed Cizhou -> Gengzhou 1151 -> Jizhou 1190) and 宁化军\n    (upgraded by Jin to 宁化州 in 1182; retained on Northern Song snapshots).\n    Drop the now-unreferenced s_nansong_a0/耿州 feature definition.\n  - Exact 2D polygon boolean difference on 6 s_nansong_a0-owned overlaps\n    while preserving all historical units: 襄阳府\\光化军, 济南府\\德州,\n    大名府\\恩州, 亳州\\单州, 景州~2\\(冀州∪沧州∪德州), 涿州\\易州.\n- Northern Song / Liao (6 snapshots):\n  - Exact 2D polygon boolean difference on 3 s_beisong_b0-owned nested\n    prefectures while keeping all Liao touxia junzhou intact: 霸州\\平戎军,\n    懿州\\(濠州~2∪渭州∪原州), 顺州\\乾州.\n\nPrefecture overlap drops: Southern Song 1,073 -> 540 per snapshot (-49.7%),\nNorthern Song 423 -> 312 (-26.2%), atlas total 45,728 -> 38,666 (-7,062).\nOutside unchanged; first-paint sync gzip unchanged (+0.0 KB).",
+      "created_at": "2026-11-29T02:21:11Z"
+    },
+    {
+      "sha": "8519e2556d49ce1c0c72682f3ce6073f90e4010c",
+      "message": "feat(search): show fixed storyline and figure showcase rows in empty search (#614)",
+      "created_at": "2026-11-29T00:38:46Z"
+    },
+    {
+      "sha": "e870a778ade4737899b4298cb50eee8d0f3b2d5b",
+      "message": "feat(workers): support permanent deletion on feedback admin (#613)",
+      "created_at": "2026-11-28T23:51:27Z"
+    },
+    {
+      "sha": "7d417cc7bc224ae939f2152af480a2e17d9400ab",
+      "message": "feat(storyline): add Jingnan Campaign 7-stop sandtable (?event=jingnan) (#612)",
+      "created_at": "2026-11-28T16:30:02Z"
+    },
+    {
+      "sha": "b51504d9d5cf8f955b0711f00fd4bb677e13fe55",
+      "message": "feat(genealogy): distinguish coastal points beyond ancient shoreline (#609)\n\n* feat(genealogy): distinguish unaccreted coastal cities beyond ancient shoreline\n\n* refactor(genealogy): use accurate coastal phrasing for shoreline fallback",
+      "created_at": "2026-11-28T11:44:50Z"
+    },
+    {
+      "sha": "e1d7dd0ea3ca697d72c474a4e2d98f498b635f4c",
+      "message": "fix(atlas): calibrate Jiangnan & Shanghai historical boundaries and lore (#608)\n\n* fix(atlas): calibrate Jiangnan & Shanghai historical boundaries and lore\n\n* fix(atlas): concise Shanghai lore and 560 CE Jiaxing boundary",
+      "created_at": "2026-11-28T11:36:37Z"
+    },
+    {
+      "sha": "421849a9f2d911317ab552d80b71ebdd57025db3",
+      "message": "feat(stats): track clicks on person, story, and place topic links (#610)",
+      "created_at": "2026-11-28T07:11:55Z"
+    },
+    {
+      "sha": "4b3fe7caf432f11fb90f310c1ec0f9aca1cf67f7",
+      "message": "chore(workers): configure jiangshan-feedback D1 database_id (#607)",
+      "created_at": "2026-11-28T05:10:30Z"
+    },
+    {
+      "sha": "97a3462e7649d085315e723538445b450b61fa13",
+      "message": "feat(search): auto-include all isStory storylines in showcase pool (#606)",
+      "created_at": "2026-11-28T04:40:22Z"
+    },
+    {
+      "sha": "40e31874759e36a5d8ebffb6752f49cf2ca7be00",
+      "message": "feat(ui): add lazy-loaded guestbook and errata feedback modal (#605)",
+      "created_at": "2026-11-28T03:35:04Z"
+    },
+    {
+      "sha": "c27e8dc55a928b8533a632f3640cd85c3279a09a",
+      "message": "feat(workers): add Cloudflare Worker + D1 feedback and guestbook backend (#604)",
+      "created_at": "2026-11-28T03:20:54Z"
+    },
+    {
+      "sha": "f3f3c2cf812378079ff47c4305c2945f414fb675",
+      "message": "feat(storyline): add Taiping Rebellion 10-stop sandtable (?event=taiping) (#602)",
+      "created_at": "2026-11-28T03:06:04Z"
+    }
+  ]
+}

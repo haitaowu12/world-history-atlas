@@ -192,3 +192,13 @@ Historical image evidence has a separate scope:
 4. Provide bilingual captions and alt text, including uncertainty that changes how the image should be read. The 0.22.0 selection includes ten portraits or depictions and six object or manuscript images; its distribution is selective, not a claim that every person has a documented portrait.
 
 These source notes and image records describe a bounded editorial review. They do not certify the entire inherited corpus, and automated checks cannot replace inspection of the cited evidence.
+
+## 10. Release preservation and selective loading in V19
+
+The [30 November Jiangshan review](JIANGSHAN_REVIEW_2026_11_30.md) pins both comparison commits and compares complete recursive trees, so a capped file-list response cannot hide changed paths. Inspect the implemented behavior before adopting a README claim. Counts of referenced records, source strings or snapshots describe an inventory; they do not establish that the evidence supports every claim or boundary. Retain unresolved rights and historical limitations when adapting a useful mechanism.
+
+V19 reads verified frozen V18 inputs and writes separate successor outputs. New content and media must not change an earlier record, reading sequence, source receipt or image attribution as a side effect of rebuilding. Keep inherited record identities and personal-notebook links intact. Record a deliberate correction through the applicable review overlay, with the changed claim and supporting evidence visible.
+
+The historical-layer index is a transport selector derived from the existing temporal model. It does not extend a boundary's date validity. Preserve source order, geometry hashes, feature identities, exact checkpoint counts and selector parity. The interface distinguishes unavailable transport from a historical gap; it removes old-year territory fills while the selected year's required files are absent. A source count must not fall merely because its polygon has not been downloaded yet.
+
+The [V19 research](V19_PUBLIC_HEALTH_RESEARCH.md) also separates investigation, decision, publication and certification dates. The image record separates the subject's history from the image's own date and location. An institution's open metadata licence is not an image licence; inspect image-level terms and third-party credits. An annotated satellite observation, restored inscription or surviving map may be useful when the caption identifies what it actually shows and its specific connection to the linked entry.

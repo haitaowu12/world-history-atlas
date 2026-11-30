@@ -39,5 +39,12 @@ export function createReadingBrowser({paths,getLanguage,openDialog,escape:esc,re
    if(button){const row=button.getBoundingClientRect(),bounds=dialog().getBoundingClientRect();if(row.top<bounds.top||row.bottom>bounds.bottom)button.scrollIntoView({block:'nearest',behavior:'instant'});}
   }
  }
- return {show,remember};
+ function restoreFilters(value={}){
+  filters.query=typeof value.query==='string'?value.query.slice(0,200):'';
+  filters.region=regions.includes(value.region)?value.region:'all';
+  filters.theme=Object.hasOwn(themeNames,value.theme)?value.theme:'all';
+  filters.minutes=['20','40'].includes(String(value.minutes))?String(value.minutes):'all';
+  savedScroll=0;selectedId='';
+ }
+ return {show,remember,restoreFilters};
 }

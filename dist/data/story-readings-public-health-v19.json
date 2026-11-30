@@ -1,0 +1,48 @@
+[
+  {
+    "id": "course-expansion-hc1",
+    "title": {
+      "en": "From evidence to action: protecting a community",
+      "zh": "从证据到行动：守护社区"
+    },
+    "summary": {
+      "en": "Follow four histories of investigation, vaccination, warning and local organization. Compare the information people needed, who carried it, and the action it made possible.",
+      "zh": "沿着调查、接种、预警与地方组织的四段历史，比较人们需要什么信息、谁负责传递，以及这些信息使何种行动成为可能。"
+    },
+    "recordIds": [
+      "london-cholera-water-evidence",
+      "smallpox-eradication-1967-1980",
+      "bangladesh-cyclone-preparedness-1970-1973",
+      "indian-ocean-tsunami-warning-2004-2011"
+    ],
+    "mapYears": {
+      "london-cholera-water-evidence": 1854,
+      "smallpox-eradication-1967-1980": 1977,
+      "bangladesh-cyclone-preparedness-1970-1973": 1972,
+      "indian-ocean-tsunami-warning-2004-2011": 2011
+    },
+    "routeIds": [],
+    "questions": [
+      {
+        "en": "What observation supports a claim, and what additional comparison would help test it?",
+        "zh": "什么观察支持一项说法，还需要怎样的比较来检验？"
+      },
+      {
+        "en": "Who connects a central institution with households or coastal communities in each story?",
+        "zh": "每段故事中，谁把中央机构与住户或沿海社区连接起来？"
+      },
+      {
+        "en": "Which dates describe a disaster, an intervention, or recognition that a programme has reached a milestone?",
+        "zh": "哪些日期表示灾害，哪些表示干预，哪些表示计划达到里程碑的确认？"
+      }
+    ],
+    "activity": {
+      "en": "Choose two stories. Make a short chain: observation → responsible people → action → remaining uncertainty. Use each entry’s source links to check one link in your chain.",
+      "zh": "选择两段故事，列出简短过程：观察→负责的人→行动→仍有的疑问。利用条目中的来源链接核对其中一环。"
+    },
+    "kind": "reading-course",
+    "estimatedMinutes": 16,
+    "evidencePolicy": "An editorial comparison of source-bearing histories, not a reconstructed journey, medical advice or a claim that the four programmes have identical causes or outcomes.",
+    "workstream": "HC1"
+  }
+]

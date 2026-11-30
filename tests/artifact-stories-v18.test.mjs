@@ -6,7 +6,7 @@ import {loadAtlasRecords,readAtlasData} from '../scripts/lib/atlas-records.mjs';
 import {auditExpansion,expansionCoverage} from '../dist/content-expansion.mjs';
 import {validateRecords} from '../dist/core.mjs';
 import {createVisualLibrary} from '../dist/visual-library.mjs';
-const {manifest,records}=loadAtlasRecords(),prior=readAtlasData('content-expansion-v17.json');
+const {manifest,records}=loadAtlasRecords('content-expansion-v18.json'),prior=readAtlasData('content-expansion-v17.json');
 const stories=readAtlasData('artifact-stories-v18.json'),expansion=manifest.files.flatMap(row=>readAtlasData(row.file));
 const catalog=readAtlasData(manifest.mediaFile);
 

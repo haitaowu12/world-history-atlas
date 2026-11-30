@@ -1,0 +1,307 @@
+[
+  {
+    "id": "london-cholera-water-evidence",
+    "title": {
+      "en": "1854: tracing cholera through London’s water",
+      "zh": "1854年：沿着伦敦供水追查霍乱"
+    },
+    "shortTitle": {
+      "en": "Cholera and the water supply",
+      "zh": "霍乱与供水"
+    },
+    "start": 1854,
+    "end": 1855,
+    "region": "europe",
+    "theme": "knowledge",
+    "kind": "event",
+    "importance": 3,
+    "location": {
+      "lat": 51.513,
+      "lon": -0.137,
+      "label": "Soho, London; neighbourhood reference for the Broad Street investigation",
+      "labelI18n": {
+        "en": "Soho, London; neighbourhood reference for the Broad Street investigation",
+        "zh": "伦敦苏霍区：布罗德街调查的街区参考点"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "In 1854, John Snow investigated who became ill and where households obtained water. Around Broad Street in Soho, he combined death records with interviews rather than treating nearby addresses alone as proof. Local authorities removed the pump handle on 8 September.\n\nA second comparison reached beyond one street. Two companies supplied neighbouring South London households, but one had moved its intake upstream. Snow compared deaths among households with different suppliers, using the contrast to examine his waterborne explanation.\n\nThe familiar map belongs to the evidence’s later presentation. Historical research dates Snow’s first public display of a Broad Street map to December 1854; the parish inquiry printed a revised map in July 1855. Read the map, interviews and supplier comparison together. They show how an explanation can be tested, recorded and challenged without making a single picture the cause of every decision.",
+      "zh": "1854年，约翰·斯诺调查哪些人患病，以及各家从哪里取水。在苏霍区布罗德街一带，他把死亡记录与入户访谈结合起来，没有仅凭住址相邻就断定病因。地方当局于9月8日拆除了水泵手柄。\n\n另一项比较超出了单条街道。两家公司向伦敦南部相邻的住户供水，其中一家已把取水口迁往上游。斯诺比较使用不同供水公司住户的死亡情况，以检验霍乱经水传播的解释。\n\n人们熟悉的地图属于证据随后被展示的阶段。历史研究把斯诺首次公开展示布罗德街地图定在1854年12月；教区调查于1855年7月刊印了修订图。把地图、访谈与供水比较放在一起阅读，能够看到一种解释如何被检验、记录和质疑，而不必把所有决定都归因于一张图。"
+    },
+    "dateNote": {
+      "en": "1854 dates the investigations and pump closure; 1855 dates the parish report and revised map. The interval is not the duration of all London cholera outbreaks.",
+      "zh": "1854年为调查与关闭水泵之年，1855年为教区报告及修订地图刊印之年；这段区间不是伦敦全部霍乱疫情的持续时间。"
+    },
+    "relatedIds": [
+      "person-florence-nightingale",
+      "mohenjo-daro",
+      "smallpox-eradication-1967-1980"
+    ],
+    "sources": [
+      {
+        "title": "150th Anniversary of John Snow and the Pump Handle",
+        "publisher": "U.S. Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5334a1.htm",
+        "evidenceNote": "Supports the death-record/interview investigation and 8 September 1854 pump-handle removal. Its causal claim about additional deaths is not reproduced.",
+        "evidenceNoteZh": "支持死亡记录、访谈调查及1854年9月8日拆除手柄；未采用该文对新增死亡的因果断言。",
+        "checkedAt": "2026-11-30",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Historical Evolution of Epidemiology, section 2",
+        "publisher": "U.S. Centers for Disease Control and Prevention",
+        "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section2.html",
+        "evidenceNote": "Supports the separate water-company comparison and upstream intake. Its simplified map-first sequence and erroneous microscope chronology are not adopted.",
+        "evidenceNoteZh": "支持另一项供水公司比较及上游取水口；未采用其简化的地图先行叙述及错误的显微镜年代说法。",
+        "checkedAt": "2026-11-30",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Map, Myth and Error Making in the Broad Street Pump Outbreak",
+        "publisher": "UCLA Fielding School of Public Health",
+        "url": "https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_f.html",
+        "evidenceNote": "Dates first map presentation to 4 December 1854 and the revised parish-report map to July 1855; separates investigation from later graphic presentation.",
+        "evidenceNoteZh": "把首次地图展示定于1854年12月4日，修订教区报告地图定于1855年7月；区分调查与后来的图示表达。",
+        "checkedAt": "2026-11-30",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 13,
+      "edition": "v19",
+      "workstreams": [
+        "EU3",
+        "HC1"
+      ],
+      "sourceReview": "Original bilingual synthesis of the cited institutional histories and historical-source research. Claim-level scope and source disagreements are retained in the review note.",
+      "reviewLimit": {
+        "en": "This is a selected investigation history. The representative point is not an exact historical pump survey, and the map does not establish the effect of handle removal by itself.",
+        "zh": "本条选述调查过程；地图点不是对历史水泵的精确测量，地图本身也不能证明拆除手柄的效果。"
+      }
+    }
+  },
+  {
+    "id": "smallpox-eradication-1967-1980",
+    "title": {
+      "en": "Smallpox eradication: finding cases as well as giving vaccines",
+      "zh": "消灭天花：接种之外，还要发现病例"
+    },
+    "shortTitle": {
+      "en": "Smallpox eradication",
+      "zh": "消灭天花"
+    },
+    "start": 1967,
+    "end": 1980,
+    "region": "africa",
+    "theme": "knowledge",
+    "kind": "event",
+    "importance": 3,
+    "location": {
+      "lat": 1.716,
+      "lon": 44.771,
+      "label": "Merca, Somalia; last naturally acquired case, within a worldwide programme",
+      "labelI18n": {
+        "en": "Merca, Somalia; last naturally acquired case, within a worldwide programme",
+        "zh": "索马里梅尔卡：全球计划中最后一例自然感染病例的地点"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "The intensified smallpox eradication programme began in 1967. Vaccine production, vaccination teams and surveillance worked together: stopping transmission also required finding cases and acting around them. The work depended on health workers and communities across many countries.\n\nTwo people mark different endpoints. Rahima Banu in Bangladesh had the last naturally acquired case of the more severe variola major in 1975. Ali Maow Maalin, a hospital cook in Merca, Somalia, developed variola minor in 1977 and recovered. Neither date should be confused with formal global certification.\n\nThe World Health Assembly endorsed eradication on 8 May 1980. A laboratory-associated outbreak in Britain in 1978 also matters to the chronology: the last natural infection and the last outbreak are different claims. The atlas marks Merca to place one episode in view, while the achievement belongs to a network of local and international work.",
+      "zh": "强化天花根除计划于1967年开始。疫苗生产、接种队伍与病例监测相互配合：要阻断传播，还需要发现病例，并在病例周围采取行动。许多国家的卫生人员和社区共同参与了这项工作。\n\n两个人代表了不同的时间节点。孟加拉国的拉希玛·巴努于1975年成为最后一位自然感染重型天花的患者；索马里梅尔卡的医院厨师阿里·马奥·马林于1977年感染轻型天花，后来康复。这两个日期都不能与全球正式认证的日期混为一谈。\n\n世界卫生大会于1980年5月8日确认天花已被消灭。英国1978年发生的实验室相关疫情也是这段年表的一部分：最后一次自然感染和最后一次疫情，是不同的说法。地图以梅尔卡展示其中一个片段，而这一成果来自地方与国际协作网络。"
+    },
+    "dateNote": {
+      "en": "1967 marks the intensified programme and 1980 the World Health Assembly endorsement. The last naturally acquired infection was in 1977; a laboratory-associated outbreak followed in 1978.",
+      "zh": "1967年标记强化计划启动，1980年标记世界卫生大会确认；最后一次自然感染在1977年，之后于1978年仍发生实验室相关疫情。"
+    },
+    "relatedIds": [
+      "samoa-influenza-1918",
+      "london-cholera-water-evidence",
+      "bangladesh-cyclone-preparedness-1970-1973"
+    ],
+    "sources": [
+      {
+        "title": "History of Smallpox",
+        "publisher": "U.S. Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/smallpox/about/history.html",
+        "evidenceNote": "Supports 1967 intensified work, surveillance, Banu’s variola major case, Maalin’s variola minor case, the 1978 laboratory-associated outbreak and 8 May 1980 endorsement. The page’s abbreviated image caption is read against its more precise main text.",
+        "evidenceNoteZh": "支持1967年强化工作、监测、巴努的重型与马林的轻型病例、1978年实验室相关疫情及1980年5月8日确认；图片简化说明以正文中更精确的区分为准。",
+        "checkedAt": "2026-11-30",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Smallpox",
+        "publisher": "World Health Organization",
+        "url": "https://www.who.int/health-topics/smallpox",
+        "evidenceNote": "Supports the 1967 intensified plan and global eradication in 1980. This is institutional historical context, not an assessment of every national programme.",
+        "evidenceNoteZh": "支持1967年强化计划与1980年全球根除；这是机构历史背景，并非对各国全部实施过程的评估。",
+        "checkedAt": "2026-11-30",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 13,
+      "edition": "v19",
+      "workstreams": [
+        "AF3",
+        "HC1"
+      ],
+      "sourceReview": "Original bilingual synthesis of the cited institutional histories and historical-source research. Claim-level scope and source disagreements are retained in the review note.",
+      "reviewLimit": {
+        "en": "Selected milestones distinguish natural transmission, virus types and certification. Merca represents one episode rather than the origin, headquarters or full geographical extent of the campaign.",
+        "zh": "精选节点区分自然传播、病毒类型与认证。梅尔卡只代表一个片段，不是行动起源、总部或全部地理范围。"
+      }
+    }
+  },
+  {
+    "id": "bangladesh-cyclone-preparedness-1970-1973",
+    "title": {
+      "en": "After Bhola: organizing cyclone warnings around communities",
+      "zh": "博拉气旋之后：围绕社区组织预警"
+    },
+    "shortTitle": {
+      "en": "Bangladesh cyclone preparedness",
+      "zh": "孟加拉国气旋防备"
+    },
+    "start": 1970,
+    "end": 1973,
+    "region": "south-asia",
+    "theme": "cities",
+    "kind": "event",
+    "importance": 3,
+    "location": {
+      "lat": 22.685,
+      "lon": 90.649,
+      "label": "Bhola, coastal Bangladesh; representative affected area, not a cyclone track",
+      "labelI18n": {
+        "en": "Bhola, coastal Bangladesh; representative affected area, not a cyclone track",
+        "zh": "孟加拉国沿海博拉：受灾区域参考点，不代表气旋路径"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Cyclone Bhola struck what was then East Pakistan on 12–13 November 1970. A storm surge overwhelmed low-lying coastal islands and tidal flats. The disaster made warning delivery and community preparedness urgent public responsibilities.\n\nIn 1972, the Bangladesh Red Cross Society and the League of Red Cross Societies established the Cyclone Preparedness Programme. The government assumed responsibility for continuing it in July 1973, creating a joint arrangement with the national society.\n\nIts work joined meteorological information to local action. Volunteers carried official warnings to communities and helped with evacuation, sheltering, rescue and first aid. This is a history of communication, institutions and practical assistance—not a claim that a forecast alone removes risk. The founding years are shown here; the programme continued to change afterwards.",
+      "zh": "1970年11月12日至13日，博拉气旋袭击了当时的东巴基斯坦。风暴潮淹没低洼的沿海岛屿与潮滩。这场灾难使预警传递和社区防备成为迫切的公共责任。\n\n1972年，孟加拉国红十字会与红十字会协会共同建立气旋防备计划。政府于1973年7月承担维持计划的责任，形成与该国红十字会共同管理的安排。\n\n这项工作把气象信息与地方行动连接起来。志愿者把官方预警传递给社区，并协助疏散、安置、搜救和急救。这里讲述的是沟通、制度与实际协助的历史，并不是说一则预报就能消除风险。本条选取创建时期，计划此后仍持续发展。"
+    },
+    "dateNote": {
+      "en": "The focus runs from the November 1970 cyclone through the programme’s 1972 establishment and July 1973 government partnership. It does not end the programme’s history in 1973.",
+      "zh": "时间范围从1970年11月气旋，经过1972年计划建立，至1973年7月政府共同承担责任；并不表示计划的历史在1973年结束。"
+    },
+    "relatedIds": [
+      "bangladesh-liberation",
+      "smallpox-eradication-1967-1980",
+      "indian-ocean-tsunami-warning-2004-2011"
+    ],
+    "sources": [
+      {
+        "title": "World’s deadliest tropical cyclone was 50 years ago",
+        "publisher": "World Meteorological Organization",
+        "url": "https://public.wmo.int/media/news/worlds-deadliest-tropical-cyclone-was-50-years-ago",
+        "evidenceNote": "Supports 12–13 November 1970, the then-East Pakistan setting, storm surge and low-lying coastal impacts. No single fatality estimate is adopted.",
+        "evidenceNoteZh": "支持1970年11月12日至13日、当时东巴基斯坦的背景，以及风暴潮对低洼海岸的影响；未采用单一死亡人数估计。",
+        "checkedAt": "2026-11-30",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Cyclone Preparedness Programme: background and activities",
+        "publisher": "Bangladesh Red Crescent Society",
+        "url": "https://bdrcs.org/cyclone-preparedness-programm-CPP/",
+        "evidenceNote": "Supports 1972 establishment, July 1973 government responsibility, partner names at the time and the warning, evacuation, sheltering, rescue and first-aid roles. Present-day volunteer counts are not projected into the founding period.",
+        "evidenceNoteZh": "支持1972年建立、1973年7月政府责任、当时伙伴名称及预警、疏散、安置、搜救、急救职责；不把今日志愿者人数投射到创建时期。",
+        "checkedAt": "2026-11-30",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 13,
+      "edition": "v19",
+      "workstreams": [
+        "SA3",
+        "HC1"
+      ],
+      "sourceReview": "Original bilingual synthesis of the cited institutional histories and historical-source research. Claim-level scope and source disagreements are retained in the review note.",
+      "reviewLimit": {
+        "en": "A founding-period account based on the programme’s own history and WMO’s cyclone history. It does not estimate deaths prevented or attribute later changes in mortality to one intervention.",
+        "zh": "根据计划自身历史与世界气象组织气旋史编写的创建时期叙述；不估算避免的死亡人数，也不把后来死亡变化归因于单一干预。"
+      }
+    }
+  },
+  {
+    "id": "indian-ocean-tsunami-warning-2004-2011",
+    "title": {
+      "en": "After the 2004 tsunami: building an Indian Ocean warning network",
+      "zh": "2004年海啸之后：建立印度洋预警网络"
+    },
+    "shortTitle": {
+      "en": "Indian Ocean tsunami warnings",
+      "zh": "印度洋海啸预警"
+    },
+    "start": 2004,
+    "end": 2011,
+    "region": "southeast-asia",
+    "theme": "knowledge",
+    "kind": "event",
+    "importance": 3,
+    "location": {
+      "lat": 5.55,
+      "lon": 95.32,
+      "label": "Banda Aceh, Indonesia; affected coastal city, not the offshore earthquake epicentre",
+      "labelI18n": {
+        "en": "Banda Aceh, Indonesia; affected coastal city, not the offshore earthquake epicentre",
+        "zh": "印度尼西亚班达亚齐：受灾沿海城市，不是海上震中"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "On 26 December 2004, an earthquake off Sumatra generated a tsunami that devastated coasts around the Indian Ocean. Banda Aceh was one of the affected cities; the consequences reached far beyond Indonesia.\n\nIndian Ocean countries asked UNESCO’s Intergovernmental Oceanographic Commission to coordinate a warning and mitigation system. Established in 2005, it became operational in 2011. Regional providers in Australia, India and Indonesia used observations and analysis to advise national authorities.\n\nA warning network is also a chain of decisions. Information must reach national services and coastal communities, and people need accessible ways to act on it. UNESCO’s later review identified reaching remote populations and maintaining funding as continuing challenges. Sensors, communications, preparedness and local responsibility therefore belong in the same history. The 2011 endpoint marks a system milestone, not the disappearance of tsunami risk.",
+      "zh": "2004年12月26日，苏门答腊岛外海地震引发海啸，重创印度洋多处海岸。班达亚齐是受灾城市之一，影响远不止印度尼西亚境内。\n\n印度洋沿岸国家请求联合国教科文组织政府间海洋学委员会协调预警与减灾系统。该系统于2005年建立，2011年投入运行。澳大利亚、印度和印度尼西亚的区域服务机构利用观测与分析，为各国主管部门提供信息。\n\n预警网络也是一系列决策。信息必须到达国家机构与沿海社区，人们还需要能够采取行动的条件。教科文组织后来的回顾把覆盖偏远居民和维持经费列为持续挑战。因此，传感器、通信、防备与地方责任应放在同一段历史中理解。2011年是系统里程碑，不是海啸风险消失之年。"
+    },
+    "dateNote": {
+      "en": "2004 dates the tsunami; 2005 the coordination system’s establishment; 2011 its operational milestone. Later UNESCO review supplies the continuing implementation challenges.",
+      "zh": "2004年为海啸发生之年，2005年为协调系统建立之年，2011年为投入运行的里程碑；持续实施挑战来自教科文组织后来的回顾。"
+    },
+    "relatedIds": [
+      "bangladesh-cyclone-preparedness-1970-1973",
+      "minamata-pollution-recognition",
+      "london-cholera-water-evidence"
+    ],
+    "sources": [
+      {
+        "title": "Ten years after the 2004 tsunami, the Indian Ocean is better prepared to avert disaster",
+        "publisher": "UNESCO",
+        "url": "https://www.unesco.org/en/articles/ten-years-after-2004-tsunami-indian-ocean-better-prepared-avert-disaster-0",
+        "evidenceNote": "Supports 26 December 2004, 2005 establishment, 2011 operation, regional centres and the continuing last-mile and funding issues. Its apparent 2004 date typo for a later review conference is not adopted.",
+        "evidenceNoteZh": "支持2004年12月26日、2005年建立、2011年运行、区域中心及末端传递与经费问题；未采用其把后期会议误写为2004年的日期。",
+        "checkedAt": "2026-11-30",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Indian Ocean Tsunami Warning and Mitigation System: origins",
+        "publisher": "UNESCO Intergovernmental Oceanographic Commission",
+        "url": "https://tsunami.ioc.unesco.org/en/iotwms",
+        "evidenceNote": "Confirms establishment in 2005 through Resolution XXIII-12 in response to the 2004 Aceh tsunami, and the combination of risk, detection, dissemination and community preparedness. No current membership count is projected backward.",
+        "evidenceNoteZh": "确认系统因2004年亚齐海啸而根据第XXIII-12号决议于2005年建立，并结合风险、探测、传播及社区防备；不把当前成员数量投射到过去。",
+        "checkedAt": "2026-11-30",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 13,
+      "edition": "v19",
+      "workstreams": [
+        "SE3",
+        "HC1"
+      ],
+      "sourceReview": "Original bilingual synthesis of the cited institutional histories and historical-source research. Claim-level scope and source disagreements are retained in the review note.",
+      "reviewLimit": {
+        "en": "This selected institutional history does not reconstruct inundation boundaries, certify warning performance, or describe all recovery experiences. The point marks a city, not the rupture or all affected coasts.",
+        "zh": "这一选述的制度史不重建淹没边界，不认证预警性能，也不涵盖所有恢复经历；地图点表示城市，并非地震破裂带或所有受灾海岸。"
+      }
+    }
+  }
+]

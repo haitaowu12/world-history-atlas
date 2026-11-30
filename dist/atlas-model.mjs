@@ -147,5 +147,8 @@ export function quizScore(km){return Number.isFinite(km)&&km>=0?Math.max(0,Math.
 export function visibleInYear(records,year){return records.filter(r=>activeAt(r,year));}
 export function safeMapState(hash){
  const p=new URLSearchParams(hash.replace(/^#/,''));
- return {kind:Object.hasOwn(KINDS,p.get('kind'))?p.get('kind'):'all',route:p.get('route')?.replace(/[^a-z0-9-]/g,'').slice(0,80)||'',stop:Math.max(0,Math.min(100,Number.parseInt(p.get('stop')||'0',10)||0))};
+ const route=p.get('route')||'',stop=p.get('stop')||'0';
+ // Reject malformed identities instead of stripping characters into a different
+ // existing route. The selected route later bounds the accepted stop to its size.
+ return {kind:Object.hasOwn(KINDS,p.get('kind'))?p.get('kind'):'all',route:route.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(route)?route:'',stop:/^(?:0|[1-9]\d{0,14})$/.test(stop)?Math.min(100,Number(stop)):0};
 }

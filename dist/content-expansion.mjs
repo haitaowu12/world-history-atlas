@@ -1,6 +1,6 @@
 // One source manifest feeds the map, search, People and editorial audit.
 // Structural coverage is not a certification of historical claims or borders.
-export const CONTENT_MANIFEST = 'content-expansion-v18.json';
+export const CONTENT_MANIFEST = 'content-expansion-v19.json';
 
 // Editorial tightening does not promote historical evidence or overwrite source files.
 export function applySummaryEdits(records, edits={items:[]}) {
@@ -94,7 +94,7 @@ export function auditExpansion(records, manifest, allRecords=records) {
   const streams=new Set((manifest.workstreams||[]).map(s=>s.id));
   for(const r of records) {
     if(!r.expansion?.workstreams?.length||r.expansion.workstreams.some(id=>!streams.has(id)))errors.push(r.id+': unknown or missing content workstream');
-    if(![1,2,3,4,5,6,7,8,9,10,11,12].includes(r.expansion?.release))errors.push(r.id+': invalid editorial release');
+    if(![1,2,3,4,5,6,7,8,9,10,11,12,13].includes(r.expansion?.release))errors.push(r.id+': invalid editorial release');
     if(typeof r.expansion?.sourceReview!=='string'||!r.expansion.sourceReview.trim())errors.push(r.id+': source-review disclosure missing');
     for(const id of r.relatedIds||[])if(!ids.has(id)||id===r.id)errors.push(r.id+': broken related entry '+id);
     if(r.timeline&&r.kind!=='polity')errors.push(r.id+': only political overviews may enter the political timeline');
@@ -102,7 +102,7 @@ export function auditExpansion(records, manifest, allRecords=records) {
     if(r.chronologyReview&&!hasReviewedLimitedChronology(r))errors.push(r.id+': invalid chronology exception');
     for(const s of r.sources||[])if(!s.evidenceNote?.trim()||!s.checkedAt)errors.push(r.id+': source evidence/date missing');
     if(r.expansion?.release>=4) {
-      const edition=({4:'v10',5:'v11',6:'v12',7:'v13',8:'v14',9:'v15',10:'v16',11:'v17',12:'v18'})[r.expansion.release];
+      const edition=({4:'v10',5:'v11',6:'v12',7:'v13',8:'v14',9:'v15',10:'v16',11:'v17',12:'v18',13:'v19'})[r.expansion.release];
       if(r.expansion.edition!==edition)errors.push(r.id+': missing '+(edition||'known').toUpperCase()+' edition');
       if((r.relatedIds?.length||0)<2)errors.push(r.id+': current entry needs connected reading');
       if(!r.expansion.reviewLimit?.en||!r.expansion.reviewLimit?.zh)errors.push(r.id+': missing bilingual review scope');

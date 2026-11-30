@@ -6,7 +6,9 @@ import {loadAtlasRecords,readAtlasData} from '../scripts/lib/atlas-records.mjs';
 import {applyPlaceLabelTranslations} from '../dist/place-labels.mjs';
 import {applySummaryEdits,applyEvidenceReviews,applyChronologyEdits} from '../dist/content-expansion.mjs';
 import {applyChinaReviews} from '../dist/china-review.mjs';
-const old=loadAtlasRecords('content-expansion-v17.json').records,now=loadAtlasRecords().records;
+// Check the frozen V17→V18 transition here; V19 tests verify its preservation
+// in the active release, including the five additive place-display translations.
+const old=loadAtlasRecords('content-expansion-v17.json').records,now=loadAtlasRecords('content-expansion-v18.json').records;
 const before=new Map(old.map(r=>[r.id,r])),after=new Map(now.map(r=>[r.id,r]));
 const manifest=readAtlasData('content-expansion-v18.json'),reviews=readAtlasData(manifest.chinaReviewsFile);
 test('V18 story corrections preserve identities, coordinates and unrelated records with explicit chronology corrections',()=>{

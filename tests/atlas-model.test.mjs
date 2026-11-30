@@ -116,10 +116,13 @@ test('map quiz scores are bounded, monotone and reject invalid distances',()=>{
 
 test('map URL options constrain categories, route identifiers and stop indices',()=>{
   assert.deepEqual(safeMapState('#kind=person&route=ibn-battuta&stop=3'),{kind:'person',route:'ibn-battuta',stop:3});
-  assert.deepEqual(safeMapState('#kind=__proto__&route=%3Cscript%3E&stop=-20'),{kind:'all',route:'script',stop:0});
+  assert.deepEqual(safeMapState('#kind=__proto__&route=%3Cscript%3E&stop=-20'),{kind:'all',route:'',stop:0});
   assert.equal(safeMapState('#stop=99999').stop,100);
   assert.equal(safeMapState('#stop=not-a-number').stop,0);
-  assert.equal(safeMapState('#route='+'a'.repeat(200)).route.length,80);
+  assert.equal(safeMapState('#route='+'a'.repeat(200)).route,'');
+  assert.equal(safeMapState('#route=route-%3Csalt%3E-march').route,'','a malformed identifier cannot resolve to the real salt-march route');
+  assert.equal(safeMapState('#stop=3garbage').stop,0,'partial numerals are not valid stop positions');
+  assert.equal(safeMapState('#stop=3e2').stop,0);
 });
 
 // A polity opened outside its period should land on an available dated map.

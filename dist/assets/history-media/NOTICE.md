@@ -1,6 +1,6 @@
 # Historical images: credits and reuse
 
-Reviewed 2026-11-14. 553 images. Image-specific rights are separate from the atlas application and text licenses. Dates describe the depicted artwork, object, photograph or publication as indicated.
+Reviewed 2026-11-30. 569 images. Image-specific rights are separate from the atlas application and text licenses. Dates describe the depicted artwork, object, photograph or publication as indicated.
 
 Historical artifacts, surviving places and later depictions retain their source identities. No generated reconstructions are included in this catalogue.
 
@@ -7745,3 +7745,227 @@ Official derivative saved unchanged.
 Official item page marks the image Public Domain; the saved API record confirms isPublicDomain=true.
 
 Official derivative saved unchanged.
+
+## Snow’s map in the parish cholera inquiry, 1855 / 1855年教区霍乱调查报告中的斯诺地图
+
+- File: v19-snow-cholera-map.jpg
+- Creator: John Snow
+- Date: 1855; reporting the 1854 outbreak
+- Collection: Wellcome Collection
+- Source: https://wellcomecollection.org/works/uxgfjt62
+- Rights: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/)
+- Rights evidence: https://wellcomecollection.org/works/uxgfjt62
+
+Wellcome Collection identifies this image as public domain. Credit: Wellcome Collection, map from John Snow’s contribution to the 1855 parish cholera report; image L0072917.
+
+Wellcome’s IIIF JPEG rendition is stored unchanged. No cropping, retouching or generated reconstruction was applied.
+
+## A smallpox vaccination line in Nigeria, 1967 / 1967年尼日利亚天花接种队伍
+
+- File: v19-smallpox-nigeria-1967.jpg
+- Creator: CDC / Dr. William Foege
+- Date: 1967
+- Collection: CDC Public Health Image Library
+- Source: https://wwwn.cdc.gov/phil/Details.aspx?pid=13244
+- Rights: Public domain (CDC) (https://wwwn.cdc.gov/phil/Details.aspx?pid=13244)
+- Rights evidence: https://wwwn.cdc.gov/phil/Details.aspx?pid=13244
+
+The CDC image record identifies this photograph as public domain. Credit: CDC / Dr. William Foege, Public Health Image Library, image 13244. The image is available free of charge from CDC.
+
+CDC’s supplied JPEG is stored unchanged. No cropping, retouching or generated reconstruction was applied.
+
+## The Aral Sea observed from orbit, 2018 / 2018年从轨道观测咸海
+
+- File: v19-aral-sea-2018.jpg
+- Creator: NASA Earth Observatory / Terra MODIS
+- Date: 2018 satellite observation; reference shoreline c. 1960
+- Collection: NASA Earth Observatory
+- Source: https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/
+- Rights: NASA media usage guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/)
+- Rights evidence: https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+NASA permits factual educational and informational use under its media guidelines, with acknowledgement and no implied endorsement. The source identifies this as NASA mission imagery without a separate copyright restriction. Credit: NASA Earth Observatory / Terra MODIS.
+
+The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.
+
+## Webb’s Cosmic Cliffs, released in July 2022 / 2022年7月公布的韦布“宇宙悬崖”图像
+
+- File: v19-webb-carina-2022.png
+- Creator: NASA, ESA, CSA and STScI
+- Date: Observed 3 June 2022; released 12 July 2022
+- Collection: NASA / Space Telescope Science Institute
+- Source: https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/
+- Rights: NASA media usage guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/)
+- Rights evidence: https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+NASA permits factual educational and informational use under its media guidelines, with acknowledgement and no implied endorsement. The source identifies this as NASA mission imagery without a separate copyright restriction. Credit: NASA, ESA, CSA and STScI.
+
+The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.
+
+## A Nok terracotta head in the Krannert collection / 克兰纳特馆藏诺克陶土头像
+
+- File: v19-nok-head.png
+- Creator: Unrecorded Nok artist
+- Date: Object c. 500 BCE–300 CE; photograph date not specified
+- Collection: Krannert Art Museum, University of Illinois Urbana-Champaign
+- Source: https://collection.kam.illinois.edu/objects-1/info/8851
+- Rights: Open Access — free of known copyright restrictions (https://kam.illinois.edu/image-rights-and-requests)
+- Rights evidence: https://kam.illinois.edu/image-rights-and-requests
+
+The object page marks this photograph Open Access. Krannert’s policy permits unrestricted download and reuse of its Open Access images, identified as free of known copyright and neighbouring-right restrictions. Credit: Krannert Art Museum, University of Illinois Urbana-Champaign; Gift of Richard J. Faletti, The Faletti Family Collection, 2002-17-7.
+
+The museum’s 240 × 299-pixel preview is stored unchanged. A larger original exceeded the atlas media budget and was not admitted; no local enlargement, cropping or reconstruction was applied.
+
+## Cliff Palace after stabilization / 加固保护后的崖宫
+
+- File: v19-mesa-verde-cliff-palace.webp
+- Creator: National Park Service
+- Date: Modern photograph after stabilization; date not specified
+- Collection: Mesa Verde National Park, National Park Service
+- Source: https://www.nps.gov/meve/learn/historyculture/cliff_palace.htm
+- Rights: Public domain (U.S. government) (https://www.nps.gov/aboutus/disclaimer.htm)
+- Rights evidence: https://www.nps.gov/aboutus/disclaimer.htm
+
+The source expressly credits this image to the National Park Service. NPS identifies federal government-created materials as public domain unless otherwise stated; this image carries no third-party restriction. Credit: National Park Service. No endorsement is implied.
+
+The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.
+
+## Restoring the Alcatraz occupation’s water-tower message / 恢复恶魔岛占领运动的水塔标语
+
+- File: v19-alcatraz-water-tower.webp
+- Creator: National Park Service
+- Date: Water-tower rehabilitation, 2011–2012
+- Collection: Alcatraz Island, National Park Service
+- Source: https://www.nps.gov/alca/learn/historyculture/alcatraz-water-tower.htm
+- Rights: Public domain (U.S. government) (https://www.nps.gov/aboutus/disclaimer.htm)
+- Rights evidence: https://www.nps.gov/aboutus/disclaimer.htm
+
+The source expressly credits this image to the National Park Service. NPS identifies federal government-created materials as public domain unless otherwise stated; this image carries no third-party restriction. Credit: National Park Service. No endorsement is implied.
+
+The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.
+
+## Chandrayaan-3’s landing site observed by LRO / LRO观测的月船三号着陆地点
+
+- File: v19-chandrayaan-landing-site.png
+- Creator: NASA Goddard Space Flight Center / Arizona State University
+- Date: 27 August 2023; published 5 September 2023
+- Collection: NASA Lunar Reconnaissance Orbiter Camera
+- Source: https://www.nasa.gov/image-article/nasas-lro-observes-chandrayaan-3-landing-site/
+- Rights: NASA media usage guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/)
+- Rights evidence: https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+NASA permits factual educational and informational use under its media guidelines, with acknowledgement and no implied endorsement. The source identifies this as NASA mission imagery without a separate copyright restriction. Credit: NASA Goddard Space Flight Center / Arizona State University.
+
+The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.
+
+## Stonewall Inn and its street setting, 2016 / 2016年的石墙酒吧及街道环境
+
+- File: v19-stonewall-inn-2016.jpg
+- Creator: National Park Service
+- Date: 2016
+- Collection: Stonewall National Monument, National Park Service
+- Source: https://www.nps.gov/articles/000/stonewall-national-monument-landscape-976163.htm
+- Rights: Public domain (U.S. government) (https://www.nps.gov/aboutus/disclaimer.htm)
+- Rights evidence: https://www.nps.gov/aboutus/disclaimer.htm
+
+The source expressly credits this image to the National Park Service. NPS identifies federal government-created materials as public domain unless otherwise stated; this image carries no third-party restriction. Credit: National Park Service. No endorsement is implied.
+
+The institution-supplied image rendition is stored unchanged, including any source annotations. No local cropping, retouching or generated reconstruction was applied.
+
+## Gandhi: a drawing by Pogany / 波甘尼所绘的甘地肖像
+
+- File: v19-gandhi-pogany.jpg
+- Creator: Pogany; reproduction by Bain News Service
+- Date: Reproduction catalogued ca. 1920–1925; drawing date not established here
+- Collection: Library of Congress, Prints and Photographs Division
+- Source: https://www.flickr.com/photos/library_of_congress/48103090078/
+- Rights: No known copyright restrictions (Library of Congress) (https://www.flickr.com/photos/library_of_congress/48103090078/)
+- Rights evidence: https://www.flickr.com/photos/library_of_congress/48103090078/
+
+The Library of Congress’s official Flickr record states no known restrictions on publication for this Bain News Service item. Credit: Pogany; Bain News Service; Library of Congress, Prints and Photographs Division, LC-B2-5553-18 / ggbain.33143.
+
+The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.
+
+## Lise Meitner: portrait by Harris & Ewing / 哈里斯与尤因摄影社拍摄的莉泽·迈特纳肖像
+
+- File: v19-lise-meitner-harris-ewing.webp
+- Creator: Harris & Ewing
+- Date: 1940–1960 (Library of Congress); c. 1960 (Vienna catalogue)
+- Collection: Library of Congress; reproduction hosted by University of Vienna
+- Source: https://geschichte.univie.ac.at/de/bilder/lise-meitner-1878-1968-physik-um-1960
+- Rights: Public domain (image-specific University of Vienna record) (https://geschichte.univie.ac.at/de/bilder/lise-meitner-1878-1968-physik-um-1960)
+- Rights evidence: https://geschichte.univie.ac.at/de/bilder/lise-meitner-1878-1968-physik-um-1960
+
+The University of Vienna’s image-specific catalogue explicitly labels the Harris & Ewing portrait public domain and credits the Library of Congress. The corresponding Library of Congress item states no known restrictions on publication. Credit: Harris & Ewing; Library of Congress; University of Vienna, 650 plus.
+
+The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.
+
+## Champlain’s map of New France, 1632 / 1632年尚普兰的新法兰西地图
+
+- File: v19-champlain-1632-nypl.jpg
+- Creator: Samuel de Champlain; publisher C. Collet
+- Date: 1632 (catalogue issue date supplied in brackets)
+- Collection: The New York Public Library, Lionel Pincus and Princess Firyal Map Division
+- Source: https://old-digitalcollections.nypl.org/items/bb493550-18b4-0136-e44d-1b35bda1c8b6
+- Rights: Public domain in the United States (NYPL assessment) (https://old-digitalcollections.nypl.org/items/bb493550-18b4-0136-e44d-1b35bda1c8b6)
+- Rights evidence: https://old-digitalcollections.nypl.org/items/bb493550-18b4-0136-e44d-1b35bda1c8b6
+
+The NYPL item marks this map public domain in the United States and notes that it does not determine rights in other countries. Credit: From The New York Public Library, Lionel Pincus and Princess Firyal Map Division, image 57503776.
+
+The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.
+
+## Students and teachers at Penn School, c. 1865 / 约1865年宾学校的学生与教师
+
+- File: v19-penn-school-hubbard-mix.webp
+- Creator: Hubbard & Mix
+- Date: 1863–June 1866 (LOC); c. 1865 (NPS display)
+- Collection: Library of Congress, Robin G. Stanford Collection; rendition supplied by NPS
+- Source: https://www.nps.gov/articles/reconstruction-era-african-american-schools-in-the-south.htm
+- Rights: No known restrictions on publication (Library of Congress) (https://www.loc.gov/item/2015646740/)
+- Rights evidence: https://www.loc.gov/item/2015646740/
+
+The corresponding Library of Congress record states no known restrictions on publication for this nineteenth-century stereograph, LC-DIG-stereo-1s03953. NPS supplies the admitted rendition. Credit: Hubbard & Mix; Library of Congress, Robin G. Stanford Collection; National Park Service.
+
+The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.
+
+## Mary Ann Shadd Cary: an undated portrait / 玛丽·安·沙德·凯里：未注明年代的肖像
+
+- File: v19-mary-ann-shadd-nps.jpg
+- Creator: Creator not identified by the source
+- Date: Undated in the source record
+- Collection: National Park Service, Cultural Resources Office of Interpretation and Education
+- Source: https://www.nps.gov/articles/000/the-places-of-mary-ann-shadd-cary.htm
+- Rights: Public domain (explicit NPS image caption) (https://www.nps.gov/articles/000/the-places-of-mary-ann-shadd-cary.htm)
+- Rights evidence: https://www.nps.gov/articles/000/the-places-of-mary-ann-shadd-cary.htm
+
+The NPS source labels this individual portrait Public Domain. Credit: National Park Service, Cultural Resources Office of Interpretation and Education. No photographer or creation date is supplied.
+
+The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.
+
+## Community life at Chicago’s Perfect Eat Shop, 1942 / 1942年芝加哥Perfect Eat餐馆的社群生活
+
+- File: v19-perfect-eat-delano-1942.jpg
+- Creator: Jack Delano, Farm Security Administration / Office of War Information
+- Date: April 1942
+- Collection: Library of Congress, FSA/OWI Collection; rendition supplied by State Historical Society of Iowa
+- Source: https://iowa.minisisinc.com/primarysource/supportingquestion/50/Perfect~20Eat~20Shop~20in~20Chicago,~20Illinois,~20April~201942
+- Rights: Public domain (U.S. government FSA/OWI photograph) (https://wwws.loc.gov/rr/print/res/071_fsab.html)
+- Rights evidence: https://wwws.loc.gov/rr/print/res/071_fsab.html
+
+The Library of Congress FSA/OWI rights statement permits reuse of government photographs, subject to separately marked third-party exceptions. This Jack Delano government negative has no recorded third-party restriction. Credit: Jack Delano; Library of Congress, FSA/OWI Collection, LC-USW3-001468-D / fsa.8d03730; rendition from the State Historical Society of Iowa.
+
+The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.
+
+## A Pullman attic apartment in an 1894 newspaper / 1894年报刊中的普尔曼阁楼住房
+
+- File: v19-pullman-attic-leslie-1894.jpg
+- Creator: Photographer unrecorded; reproduced in Frank Leslie’s Illustrated Newspaper
+- Date: 9 August 1894 (publication)
+- Collection: Library of Congress; detail supplied by Pullman National Historical Park, NPS
+- Source: https://www.nps.gov/pull/learn/historyculture/the-pullman-story-part-2.htm
+- Rights: No known restrictions on publication (Library of Congress) (https://www.loc.gov/item/95511227/)
+- Rights evidence: https://www.loc.gov/item/95511227/
+
+The Library of Congress identifies the corresponding 1894 U.S. newspaper page and states no known restrictions on publication. NPS supplies this detail with the exact issue date and original rent caption. Credit: Frank Leslie’s Illustrated Newspaper; Library of Congress, item 95511227; National Park Service.
+
+The institutional provider rendition is stored unchanged, including the supplied framing. No local cropping, enhancement or generated pixels were applied.

@@ -1,0 +1,1757 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Transport index only. Eligibility comes from existing source dates and reviewed context windows; source geometry and rights are unchanged.",
+  "sourceManifest": "map-snapshots.json",
+  "sourceManifestSha256": "d385adfef5a0edd5115cbb2ff5e93c10f361b56832e2db46d2f766546b336f9c",
+  "selectorInputs": {
+    "dist/atlas-model.mjs": "e316224d7a692d51a2b3c5cbe0903b343f7a2ccdf4f69f79e9d282fe316821a0",
+    "dist/regional-chronology.mjs": "f10f01c32c7c48f30ab2ce91815c1d33768a29efa118697cdd69901573397e2b",
+    "dist/core.mjs": "0cdfd4aa2f4e7525e7db13d1a469984d4407a9854975e9137aa2d210f889e084"
+  },
+  "layers": [
+    {
+      "file": "territories-legacy-01.geojson",
+      "bytes": 444275,
+      "sha256": "321fab26b0ff2cb571a410c949214732e2a28af24661acf61b2129eaacdb5126",
+      "featureCount": 58,
+      "intervals": [
+        [
+          -671,
+          -301
+        ],
+        [
+          -27,
+          349
+        ],
+        [
+          527,
+          899
+        ],
+        [
+          909,
+          1649
+        ]
+      ],
+      "snapshotYears": [
+        -500,
+        -323,
+        -1,
+        200,
+        600,
+        800,
+        1000,
+        1200,
+        1300,
+        1400,
+        1500
+      ],
+      "featureIds": [
+        "-500-achaemenid",
+        "-500-carthage",
+        "-500-kush",
+        "-323-alexander",
+        "-323-carthage",
+        "-323-kush",
+        "-1-roman",
+        "-1-parthian",
+        "-1-han",
+        "-1-kush",
+        "200-parthian",
+        "200-han",
+        "200-kush",
+        "600-sasanian",
+        "600-byzantine",
+        "600-frankish",
+        "600-sui",
+        "800-abbasid",
+        "800-carolingian",
+        "800-tang",
+        "800-byzantine",
+        "800-ghana",
+        "1000-byzantine",
+        "1000-fatimid",
+        "1000-song",
+        "1000-chola",
+        "1000-ghaznavid",
+        "1000-khmer",
+        "1000-ghana",
+        "1000-hre",
+        "1000-france",
+        "1000-england",
+        "1200-almohad",
+        "1200-khmer",
+        "1200-hre",
+        "1200-france",
+        "1200-angevin",
+        "1300-byzantine",
+        "1300-khmer",
+        "1300-mali",
+        "1300-mamluk",
+        "1300-ilkhanate",
+        "1300-yuan",
+        "1300-hre",
+        "1300-france",
+        "1300-england",
+        "1400-ottoman",
+        "1400-mamluk",
+        "1400-timurid",
+        "1400-mali",
+        "1400-khmer",
+        "1400-hre",
+        "1400-france",
+        "1400-england",
+        "1500-ottoman",
+        "1500-mamluk",
+        "1500-songhai",
+        "1500-kongo"
+      ]
+    },
+    {
+      "file": "territories-legacy-02.geojson",
+      "bytes": 437100,
+      "sha256": "122530f086cb85dae4ab1a6de2279fb5a98bff695406c2771eb4527ed30436c7",
+      "featureCount": 24,
+      "intervals": [
+        [
+          1368,
+          1820
+        ],
+        [
+          1871,
+          1913
+        ],
+        [
+          1960,
+          1991
+        ]
+      ],
+      "snapshotYears": [
+        1500,
+        1600,
+        1800,
+        1900,
+        1960
+      ],
+      "featureIds": [
+        "1500-ming",
+        "1500-aztec",
+        "1500-inca",
+        "1600-ottoman",
+        "1600-safavid",
+        "1600-mughal",
+        "1600-hre",
+        "1600-kongo",
+        "1800-ottoman",
+        "1800-qing",
+        "1800-newspain",
+        "1800-newgranada",
+        "1900-russian",
+        "1900-qing",
+        "1900-british-india",
+        "1900-usa",
+        "1900-germany",
+        "1900-austriahungary",
+        "1900-france-modern",
+        "1900-uk",
+        "1900-japan",
+        "1900-argentina",
+        "1900-mexico",
+        "1960-ussr"
+      ]
+    },
+    {
+      "file": "territories-legacy-03.geojson",
+      "bytes": 177444,
+      "sha256": "efbcd2e3732ef45f4cd27b05959acc1690199750551a757d43861374bdb048e4",
+      "featureCount": 17,
+      "intervals": [
+        [
+          1947,
+          2010
+        ]
+      ],
+      "snapshotYears": [
+        1960
+      ],
+      "featureIds": [
+        "1960-usa",
+        "1960-france-modern",
+        "1960-uk",
+        "1960-westgermany",
+        "1960-eastgermany",
+        "1960-india",
+        "1960-pakistan",
+        "1960-brazil",
+        "1960-mexico",
+        "1960-argentina",
+        "1960-ghana-modern",
+        "1960-guinea",
+        "1960-australia",
+        "1960-newzealand",
+        "1960-japan",
+        "1960-turkey",
+        "1960-ethiopia"
+      ]
+    },
+    {
+      "file": "territories-awmc.geojson",
+      "bytes": 238205,
+      "sha256": "291218e22e24ec701882ea7a1f454ba2e22f3c99eecd3d02d9c8224140ab1d8d",
+      "featureCount": 1,
+      "intervals": [
+        [
+          200,
+          394
+        ]
+      ],
+      "snapshotYears": [
+        200
+      ],
+      "featureIds": [
+        "200-roman"
+      ]
+    },
+    {
+      "file": "territories-modern-history-01.geojson",
+      "bytes": 442102,
+      "sha256": "6a4f024d1b57df08190ed239eb8b74368b4f49410f893a5228d99ff8410c3089",
+      "featureCount": 36,
+      "intervals": [
+        [
+          1990,
+          1999
+        ]
+      ],
+      "snapshotYears": [
+        1994
+      ],
+      "featureIds": [
+        "1994-russia-modern",
+        "1994-ukraine",
+        "1994-belarus",
+        "1994-estonia",
+        "1994-latvia",
+        "1994-lithuania",
+        "1994-moldova",
+        "1994-georgia",
+        "1994-armenia",
+        "1994-azerbaijan",
+        "1994-kazakhstan",
+        "1994-uzbekistan",
+        "1994-kyrgyzstan",
+        "1994-tajikistan",
+        "1994-turkmenistan",
+        "1994-germany",
+        "1994-czech-republic",
+        "1994-slovakia",
+        "1994-france-modern",
+        "1994-uk",
+        "1994-poland",
+        "1994-eritrea",
+        "1994-ethiopia",
+        "1994-sudan",
+        "1994-south-africa",
+        "1994-namibia",
+        "1994-nigeria",
+        "1994-ghana-modern",
+        "1994-usa",
+        "1994-canada",
+        "1994-mexico",
+        "1994-brazil",
+        "1994-argentina",
+        "1994-china-modern",
+        "1994-japan",
+        "1994-india"
+      ]
+    },
+    {
+      "file": "territories-modern-history-02.geojson",
+      "bytes": 446196,
+      "sha256": "abcde27ccf055d265c54f58218d2926a72086b7f40481848665f02090f7fcb0a",
+      "featureCount": 41,
+      "intervals": [
+        [
+          1971,
+          2009
+        ]
+      ],
+      "snapshotYears": [
+        1994,
+        2000
+      ],
+      "featureIds": [
+        "1994-pakistan",
+        "1994-bangladesh",
+        "1994-thailand",
+        "1994-vietnam",
+        "1994-australia",
+        "1994-newzealand",
+        "1994-papua-new-guinea",
+        "1994-slovenia",
+        "1994-croatia",
+        "1994-bosnia-herzegovina",
+        "1994-macedonia",
+        "2000-russia-modern",
+        "2000-ukraine",
+        "2000-belarus",
+        "2000-estonia",
+        "2000-latvia",
+        "2000-lithuania",
+        "2000-moldova",
+        "2000-georgia",
+        "2000-armenia",
+        "2000-azerbaijan",
+        "2000-kazakhstan",
+        "2000-uzbekistan",
+        "2000-kyrgyzstan",
+        "2000-tajikistan",
+        "2000-turkmenistan",
+        "2000-germany",
+        "2000-czech-republic",
+        "2000-slovakia",
+        "2000-france-modern",
+        "2000-uk",
+        "2000-poland",
+        "2000-eritrea",
+        "2000-ethiopia",
+        "2000-sudan",
+        "2000-south-africa",
+        "2000-namibia",
+        "2000-nigeria",
+        "2000-ghana-modern",
+        "2000-usa",
+        "2000-canada"
+      ]
+    },
+    {
+      "file": "territories-modern-history-03.geojson",
+      "bytes": 417313,
+      "sha256": "c0ac4f361f0373f57c819d51acb490891234b46edcc5fa52208854fc9f90c850",
+      "featureCount": 45,
+      "intervals": [
+        [
+          2000,
+          2013
+        ]
+      ],
+      "snapshotYears": [
+        2000,
+        2010
+      ],
+      "featureIds": [
+        "2000-mexico",
+        "2000-brazil",
+        "2000-argentina",
+        "2000-china-modern",
+        "2000-japan",
+        "2000-india",
+        "2000-pakistan",
+        "2000-bangladesh",
+        "2000-thailand",
+        "2000-vietnam",
+        "2000-australia",
+        "2000-newzealand",
+        "2000-papua-new-guinea",
+        "2000-slovenia",
+        "2000-croatia",
+        "2000-bosnia-herzegovina",
+        "2000-macedonia",
+        "2010-russia-modern",
+        "2010-ukraine",
+        "2010-belarus",
+        "2010-estonia",
+        "2010-latvia",
+        "2010-lithuania",
+        "2010-moldova",
+        "2010-georgia",
+        "2010-armenia",
+        "2010-azerbaijan",
+        "2010-kazakhstan",
+        "2010-uzbekistan",
+        "2010-kyrgyzstan",
+        "2010-tajikistan",
+        "2010-turkmenistan",
+        "2010-germany",
+        "2010-czech-republic",
+        "2010-slovakia",
+        "2010-france-modern",
+        "2010-uk",
+        "2010-poland",
+        "2010-eritrea",
+        "2010-ethiopia",
+        "2010-sudan",
+        "2010-south-africa",
+        "2010-namibia",
+        "2010-nigeria",
+        "2010-ghana-modern"
+      ]
+    },
+    {
+      "file": "territories-modern-history-04.geojson",
+      "bytes": 266277,
+      "sha256": "e2be9dfea14154303e970753ed27d014206d50271569beea8767fcd20ec00730",
+      "featureCount": 20,
+      "intervals": [
+        [
+          2006,
+          2010
+        ]
+      ],
+      "snapshotYears": [
+        2010
+      ],
+      "featureIds": [
+        "2010-usa",
+        "2010-canada",
+        "2010-mexico",
+        "2010-brazil",
+        "2010-argentina",
+        "2010-china-modern",
+        "2010-japan",
+        "2010-india",
+        "2010-pakistan",
+        "2010-bangladesh",
+        "2010-thailand",
+        "2010-vietnam",
+        "2010-australia",
+        "2010-newzealand",
+        "2010-papua-new-guinea",
+        "2010-slovenia",
+        "2010-croatia",
+        "2010-bosnia-herzegovina",
+        "2010-macedonia",
+        "2010-montenegro"
+      ]
+    },
+    {
+      "file": "territories-context-01.geojson",
+      "bytes": 446520,
+      "sha256": "1bd08ff656cb3040361206cf7984e2ddd7d0bfb119dc438c37e7cd88a70ed37a",
+      "featureCount": 48,
+      "intervals": [
+        [
+          25,
+          199
+        ],
+        [
+          224,
+          799
+        ],
+        [
+          843,
+          1299
+        ],
+        [
+          1535,
+          1714
+        ]
+      ],
+      "snapshotYears": [
+        100,
+        400,
+        500,
+        700,
+        900,
+        1100,
+        1650,
+        1700
+      ],
+      "featureIds": [
+        "100-han",
+        "100-parthian",
+        "100-kush",
+        "400-byzantine",
+        "400-western-roman",
+        "400-sasanian",
+        "500-byzantine",
+        "500-sasanian",
+        "500-frankish",
+        "500-aksum",
+        "700-byzantine",
+        "700-frankish",
+        "900-byzantine",
+        "900-tang",
+        "900-abbasid",
+        "900-ghana",
+        "900-khmer",
+        "900-east-francia",
+        "900-west-francia",
+        "900-samanid",
+        "1100-song",
+        "1100-liao",
+        "1100-seljuk",
+        "1100-hre",
+        "1100-france",
+        "1100-england",
+        "1100-khmer",
+        "1100-ghana",
+        "1650-ottoman",
+        "1650-safavid",
+        "1650-mughal",
+        "1650-qing",
+        "1650-france",
+        "1650-spain",
+        "1650-portugal",
+        "1650-dutch-republic",
+        "1650-joseon",
+        "1650-ayutthaya",
+        "1650-newspain",
+        "1650-peru-viceroyalty-early",
+        "1650-brazil-portuguese",
+        "1650-kongo",
+        "1650-denmark-norway",
+        "1650-sweden-empire",
+        "1700-ottoman",
+        "1700-safavid",
+        "1700-mughal",
+        "1700-france"
+      ]
+    },
+    {
+      "file": "territories-context-02.geojson",
+      "bytes": 443735,
+      "sha256": "a6d359107b84454c80582c10f13fa25bbfa249b73ea671d5631e045f9bd2b35b",
+      "featureCount": 29,
+      "intervals": [
+        [
+          1683,
+          1814
+        ]
+      ],
+      "snapshotYears": [
+        1700,
+        1715,
+        1783
+      ],
+      "featureIds": [
+        "1700-spain",
+        "1700-portugal",
+        "1700-dutch-republic",
+        "1700-joseon",
+        "1700-ayutthaya",
+        "1700-newspain",
+        "1700-peru-viceroyalty-early",
+        "1700-denmark-norway",
+        "1700-sweden-empire",
+        "1715-ottoman",
+        "1715-safavid",
+        "1715-mughal",
+        "1715-qing",
+        "1715-france",
+        "1715-spain",
+        "1715-portugal",
+        "1715-dutch-republic",
+        "1715-joseon",
+        "1715-ayutthaya",
+        "1715-prussia",
+        "1715-newspain",
+        "1715-peru-viceroyalty-early",
+        "1715-brazil-portuguese",
+        "1715-denmark-norway",
+        "1715-sweden-empire",
+        "1715-russian",
+        "1783-ottoman",
+        "1783-qing",
+        "1783-russian"
+      ]
+    },
+    {
+      "file": "territories-context-03.geojson",
+      "bytes": 390632,
+      "sha256": "889b4572598e19f9731257d268c4a7f8f60eef8c140fa1ede6fcfa9167a78e0d",
+      "featureCount": 23,
+      "intervals": [
+        [
+          1700,
+          1913
+        ]
+      ],
+      "snapshotYears": [
+        1783,
+        1815,
+        1878
+      ],
+      "featureIds": [
+        "1783-france",
+        "1783-spain",
+        "1783-portugal",
+        "1783-prussia",
+        "1783-joseon",
+        "1783-tokugawa",
+        "1783-maratha",
+        "1783-newspain",
+        "1783-brazil-portuguese",
+        "1783-denmark-norway",
+        "1783-sweden-empire",
+        "1815-ottoman",
+        "1815-qing",
+        "1815-russian",
+        "1815-france-modern",
+        "1815-spain",
+        "1815-portugal",
+        "1815-prussia",
+        "1815-joseon",
+        "1815-tokugawa",
+        "1815-austrian-empire",
+        "1878-ottoman",
+        "1878-qing"
+      ]
+    },
+    {
+      "file": "territories-context-04.geojson",
+      "bytes": 404256,
+      "sha256": "6fa6b0b68544249e454ca8af2cde0b5f53e63dbb6e6e8f51af0bafce0382a28f",
+      "featureCount": 19,
+      "intervals": [
+        [
+          1801,
+          1919
+        ]
+      ],
+      "snapshotYears": [
+        1878,
+        1914
+      ],
+      "featureIds": [
+        "1878-russian",
+        "1878-usa",
+        "1878-france-modern",
+        "1878-uk",
+        "1878-germany",
+        "1878-austriahungary",
+        "1878-british-india",
+        "1878-japan",
+        "1878-mexico",
+        "1878-argentina",
+        "1878-portugal",
+        "1878-spain",
+        "1914-russian",
+        "1914-usa",
+        "1914-france-modern",
+        "1914-uk",
+        "1914-germany",
+        "1914-austriahungary",
+        "1914-british-india"
+      ]
+    },
+    {
+      "file": "territories-context-05.geojson",
+      "bytes": 428714,
+      "sha256": "49a5dc2c6399b9c28faf16f8b8679347cc0c732eac7d5248a705d22ac9d3c68b",
+      "featureCount": 29,
+      "intervals": [
+        [
+          1889,
+          1946
+        ]
+      ],
+      "snapshotYears": [
+        1914,
+        1920,
+        1930
+      ],
+      "featureIds": [
+        "1914-japan",
+        "1914-mexico",
+        "1914-argentina",
+        "1914-brazil",
+        "1914-portugal",
+        "1914-spain",
+        "1914-australia",
+        "1914-newzealand",
+        "1920-germany",
+        "1920-czechoslovakia",
+        "1920-yugoslavia-kingdom",
+        "1920-usa",
+        "1920-france-modern",
+        "1920-uk",
+        "1920-british-india",
+        "1920-japan",
+        "1920-mexico",
+        "1920-argentina",
+        "1920-brazil",
+        "1920-portugal",
+        "1920-spain",
+        "1920-australia",
+        "1920-newzealand",
+        "1930-germany",
+        "1930-czechoslovakia",
+        "1930-yugoslavia-kingdom",
+        "1930-usa",
+        "1930-france-modern",
+        "1930-british-india"
+      ]
+    },
+    {
+      "file": "territories-context-06.geojson",
+      "bytes": 404350,
+      "sha256": "c2f50c451e4e6980d7ac37d6a7061ed4d6b2e060d096ae045b4b3bbea4bd0029",
+      "featureCount": 23,
+      "intervals": [
+        [
+          1921,
+          1959
+        ]
+      ],
+      "snapshotYears": [
+        1930,
+        1938
+      ],
+      "featureIds": [
+        "1930-japan",
+        "1930-mexico",
+        "1930-argentina",
+        "1930-brazil",
+        "1930-portugal",
+        "1930-spain",
+        "1930-australia",
+        "1930-newzealand",
+        "1930-turkey",
+        "1930-poland",
+        "1938-ussr",
+        "1938-germany",
+        "1938-usa",
+        "1938-uk",
+        "1938-ireland",
+        "1938-japan",
+        "1938-mexico",
+        "1938-argentina",
+        "1938-brazil",
+        "1938-portugal",
+        "1938-spain",
+        "1938-australia",
+        "1938-newzealand"
+      ]
+    },
+    {
+      "file": "territories-context-07.geojson",
+      "bytes": 445021,
+      "sha256": "8a839e533c6054f5da2fd134eb3f4f13ac9792ca3e445a014b7ba8da46a54c15",
+      "featureCount": 36,
+      "intervals": [
+        [
+          1910,
+          2010
+        ]
+      ],
+      "snapshotYears": [
+        1945,
+        1960
+      ],
+      "featureIds": [
+        "1945-ussr",
+        "1945-usa",
+        "1945-france-modern",
+        "1945-uk",
+        "1945-czechoslovakia",
+        "1945-yugoslavia-sfr",
+        "1945-poland",
+        "1945-china-republic-mainland",
+        "1945-mexico",
+        "1945-argentina",
+        "1945-brazil",
+        "1945-portugal",
+        "1945-spain",
+        "1945-australia",
+        "1945-newzealand",
+        "1960-china-modern",
+        "1960-taiwan-roc",
+        "1960-czechoslovakia",
+        "1960-yugoslavia-sfr",
+        "1960-poland",
+        "1960-canada",
+        "1960-sudan",
+        "1960-south-africa",
+        "1960-nigeria",
+        "1960-thailand",
+        "1960-portugal",
+        "1960-spain",
+        "1960-north-korea",
+        "1960-south-korea",
+        "1960-norway",
+        "1960-sweden",
+        "1960-finland",
+        "1960-denmark",
+        "1960-netherlands",
+        "1960-belgium",
+        "1960-switzerland"
+      ]
+    },
+    {
+      "file": "territories-context-08.geojson",
+      "bytes": 335946,
+      "sha256": "53aef27e99bf32a861c699526e778c054e6e26721e11f1d4300257d3c4b5ea03",
+      "featureCount": 64,
+      "intervals": [
+        [
+          -2600,
+          -540
+        ],
+        [
+          -400,
+          -2
+        ],
+        [
+          1944,
+          2010
+        ]
+      ],
+      "snapshotYears": [
+        -2000,
+        -1500,
+        -1000,
+        -700,
+        -400,
+        -300,
+        -200,
+        -100,
+        1960
+      ],
+      "featureIds": [
+        "1960-austria",
+        "1960-italy",
+        "1960-greece",
+        "1960-hungary",
+        "1960-romania",
+        "1960-bulgaria",
+        "1960-iceland",
+        "1960-ireland",
+        "1960-afghanistan",
+        "1960-iran",
+        "1960-iraq",
+        "1960-saudi-arabia",
+        "1960-nepal",
+        "1960-mongolia",
+        "1960-cambodia",
+        "1960-laos",
+        "1960-chile",
+        "1960-peru",
+        "1960-bolivia",
+        "1960-colombia",
+        "1960-venezuela",
+        "1960-ecuador",
+        "1960-uruguay",
+        "1960-paraguay",
+        "1960-panama",
+        "1960-costa-rica",
+        "1960-nicaragua",
+        "1960-el-salvador",
+        "1960-guatemala",
+        "1960-honduras",
+        "1960-haiti",
+        "1960-dominican-republic",
+        "1960-cuba",
+        "1960-liberia",
+        "-2000-kerma",
+        "-2000-indus",
+        "-2000-minoan",
+        "-1500-babylonia-kassite",
+        "-1500-egypt-new-kingdom",
+        "-1000-assyria",
+        "-1000-babylonia",
+        "-1000-egypt-divided",
+        "-700-assyria",
+        "-700-babylonia",
+        "-700-kushite-egypt",
+        "-400-roman-republic",
+        "-300-roman-republic",
+        "-300-seleucid",
+        "-300-ptolemaic",
+        "-300-maurya",
+        "-300-kush",
+        "-300-carthage",
+        "-200-roman-republic",
+        "-200-seleucid",
+        "-200-ptolemaic",
+        "-200-maurya",
+        "-200-han",
+        "-200-parthian",
+        "-200-kush",
+        "-100-roman-republic",
+        "-100-ptolemaic",
+        "-100-han",
+        "-100-parthian",
+        "-100-kush"
+      ]
+    },
+    {
+      "file": "territories-continuity-01.geojson",
+      "bytes": 101169,
+      "sha256": "926198e1ae87f959cab858ac51206b4c992a1e95ebe44fbc329f490a59157abf",
+      "featureCount": 23,
+      "intervals": [
+        [
+          1750,
+          1898
+        ]
+      ],
+      "snapshotYears": [
+        1815,
+        1878
+      ],
+      "featureIds": [
+        "1815-brazil-portuguese",
+        "1878-brazil-empire",
+        "1878-chile",
+        "1878-peru-republic",
+        "1878-bolivia",
+        "1878-paraguay",
+        "1878-uruguay",
+        "1878-colombia",
+        "1878-ecuador",
+        "1815-asante",
+        "1878-asante",
+        "1815-sokoto",
+        "1878-sokoto",
+        "1815-buganda",
+        "1878-buganda",
+        "1815-bunyoro",
+        "1878-bunyoro",
+        "1815-lunda",
+        "1878-lunda",
+        "1878-luba",
+        "1878-kuba",
+        "1815-merina",
+        "1878-merina"
+      ]
+    },
+    {
+      "file": "territories-early-regional-01.geojson",
+      "bytes": 197560,
+      "sha256": "a1eaf35cd78e23577d16e9a6aa8d2caefdea3bd54a93c94017561195a2408b1d",
+      "featureCount": 28,
+      "intervals": [
+        [
+          -1200,
+          1469
+        ]
+      ],
+      "snapshotYears": [
+        -1000,
+        -700,
+        -500,
+        -400,
+        -323,
+        100,
+        500,
+        700,
+        800,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400
+      ],
+      "featureIds": [
+        "early--1000-zhou-regional",
+        "early--700-zhou-regional",
+        "early--500-zhou-regional",
+        "early--700-greek-regions",
+        "early--500-greek-regions",
+        "early--400-greek-regions",
+        "early--1000-olmec-region",
+        "early--500-olmec-region",
+        "early--323-paracas-region",
+        "early--323-maya-region",
+        "early-500-maya-region",
+        "early-800-maya-region",
+        "early-100-kushan-northern",
+        "early-1000-goryeo",
+        "early-1100-goryeo",
+        "early-1200-goryeo",
+        "early-1300-japan-kamakura",
+        "early-1100-chola",
+        "early-1200-chola",
+        "early-800-srivijaya",
+        "early-1000-srivijaya",
+        "early-1100-srivijaya",
+        "early-1200-srivijaya",
+        "early-700-wari-region",
+        "early-800-wari-region",
+        "early-700-tiwanaku-region",
+        "early-800-tiwanaku-region",
+        "early-1400-chimu"
+      ]
+    },
+    {
+      "file": "territories-regional-gaps-01.geojson",
+      "bytes": 296280,
+      "sha256": "e85337992e89288573ff4ed240d15eea5e47fd569a62b4ffc5da9cc5e2f9d1ce",
+      "featureCount": 60,
+      "intervals": [
+        [
+          100,
+          1885
+        ]
+      ],
+      "snapshotYears": [
+        100,
+        200,
+        300,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1800,
+        1815,
+        1878
+      ],
+      "featureIds": [
+        "gaps-100-satavahana",
+        "gaps-200-satavahana",
+        "gaps-600-pallava",
+        "gaps-700-pallava",
+        "gaps-800-pallava",
+        "gaps-600-chalukya-badami",
+        "gaps-700-chalukya-badami",
+        "gaps-800-rashtrakuta",
+        "gaps-900-rashtrakuta",
+        "gaps-1000-chalukya-kalyani",
+        "gaps-1100-chalukya-kalyani",
+        "gaps-800-pala",
+        "gaps-900-pala",
+        "gaps-1000-pala",
+        "gaps-800-gurjara-pratihara",
+        "gaps-900-gurjara-pratihara",
+        "gaps-1300-delhi-sultanate",
+        "gaps-1500-delhi-sultanate",
+        "gaps-1500-vijayanagara",
+        "gaps-1000-polonnaruwa",
+        "gaps-100-aksum",
+        "gaps-200-aksum",
+        "gaps-300-aksum",
+        "gaps-1200-wagadu-transition",
+        "gaps-800-kanem",
+        "gaps-1000-kanem",
+        "gaps-1200-kanem",
+        "gaps-1300-ethiopia",
+        "gaps-1400-ethiopia",
+        "gaps-1500-ethiopia",
+        "gaps-1700-ethiopia",
+        "gaps-1815-ethiopia",
+        "gaps-1878-ethiopia",
+        "gaps-1500-benin",
+        "gaps-1600-benin",
+        "gaps-1700-benin",
+        "gaps-1600-oyo",
+        "gaps-1700-oyo",
+        "gaps-1800-oyo",
+        "gaps-1800-dahomey",
+        "gaps-1878-dahomey",
+        "gaps-1300-great-zimbabwe-region",
+        "gaps-1400-great-zimbabwe-region",
+        "gaps-500-funan-region",
+        "gaps-600-dvaravati-region",
+        "gaps-700-dvaravati-region",
+        "gaps-800-dvaravati-region",
+        "gaps-500-champa",
+        "gaps-600-champa",
+        "gaps-800-champa",
+        "gaps-1000-champa",
+        "gaps-1200-champa",
+        "gaps-1300-champa",
+        "gaps-1500-champa",
+        "gaps-900-bagan",
+        "gaps-1000-bagan",
+        "gaps-1200-bagan",
+        "gaps-1300-sukhothai",
+        "gaps-1400-ayutthaya",
+        "gaps-1500-ayutthaya"
+      ]
+    },
+    {
+      "file": "territories-gupta-schematic-375.geojson",
+      "bytes": 16517,
+      "sha256": "e11cf797c1dcface97ab069413b93a7659867aa9f55fc46e6285ea36986f5e81",
+      "featureCount": 2,
+      "intervals": [
+        [
+          375,
+          449
+        ]
+      ],
+      "snapshotYears": [
+        375
+      ],
+      "featureIds": [
+        "gupta-schematic-375-gupta-core",
+        "gupta-schematic-375-vakataka-core"
+      ]
+    },
+    {
+      "file": "territories-gupta-schematic-450.geojson",
+      "bytes": 21367,
+      "sha256": "83a56c7053ada4975de2a7876c56bb96f067e60f968816f07c7d78424d039743",
+      "featureCount": 2,
+      "intervals": [
+        [
+          450,
+          479
+        ]
+      ],
+      "snapshotYears": [
+        450
+      ],
+      "featureIds": [
+        "gupta-schematic-450-gupta-core",
+        "gupta-schematic-450-vakataka-core"
+      ]
+    },
+    {
+      "file": "territories-three-region-transitions-01.geojson",
+      "bytes": 61219,
+      "sha256": "654fca31a5f9581fe0b29d5cc1588e17a222a1c07f3320799fc6c76043d80410",
+      "featureCount": 12,
+      "intervals": [
+        [
+          1300,
+          1885
+        ]
+      ],
+      "snapshotYears": [
+        1300,
+        1400,
+        1500,
+        1600,
+        1700,
+        1815,
+        1878
+      ],
+      "featureIds": [
+        "transition-1200-kanem",
+        "transition-1300-bornu",
+        "transition-1400-bornu",
+        "transition-1500-bornu",
+        "transition-1600-bornu",
+        "transition-1700-bornu",
+        "transition-1815-bornu-crisis",
+        "transition-1815-bornu-kukawa",
+        "transition-1878-bornu",
+        "transition-1400-ayutthaya-vassal",
+        "transition-1400-ayutthaya-transition",
+        "transition-1400-ayutthaya-restored"
+      ]
+    },
+    {
+      "file": "territories-later-gupta-context.geojson",
+      "bytes": 20582,
+      "sha256": "2f858a7ed9e1d79d753f2d94f5273081c8aee11ba57d58c6db191e591545f1bf",
+      "featureCount": 2,
+      "intervals": [
+        [
+          350,
+          374
+        ],
+        [
+          480,
+          500
+        ]
+      ],
+      "snapshotYears": [],
+      "featureIds": [
+        "later-gupta-375-early",
+        "later-gupta-375-late"
+      ]
+    },
+    {
+      "file": "territories-later-pegu-context.geojson",
+      "bytes": 4019,
+      "sha256": "6b8ea5a2a3231327de8a7f223c24168bf6c92528e1aae19f23aadeacddb98e54",
+      "featureCount": 1,
+      "intervals": [
+        [
+          1569,
+          1598
+        ]
+      ],
+      "snapshotYears": [],
+      "featureIds": [
+        "later-pegu-1500-toungoo-court"
+      ]
+    },
+    {
+      "file": "territories-later-borno-context.geojson",
+      "bytes": 60141,
+      "sha256": "8b200e61ebcc55057fce00e7942b3892d6525b91a843f459163fbf7480ad46bf",
+      "featureCount": 4,
+      "intervals": [
+        [
+          1886,
+          1901
+        ]
+      ],
+      "snapshotYears": [
+        1890,
+        1893,
+        1898
+      ],
+      "featureIds": [
+        "later-borno-1890-kanemi",
+        "later-borno-1893-invasion",
+        "later-borno-1898-rabih",
+        "later-borno-1898-aftermath"
+      ]
+    },
+    {
+      "file": "territories-gupta-successors-550.geojson",
+      "bytes": 21352,
+      "sha256": "a96c6157b31007a0a34e3bccef60b7ac9494369fc0e9bb24038f61a62b50ed28",
+      "featureCount": 3,
+      "intervals": [
+        [
+          550,
+          589
+        ]
+      ],
+      "snapshotYears": [
+        550
+      ],
+      "featureIds": [
+        "gupta-successor-550-later-gupta-court",
+        "gupta-successor-550-maukhari-court",
+        "gupta-successor-550-chalukya-badami"
+      ]
+    },
+    {
+      "file": "territories-gupta-successors-590.geojson",
+      "bytes": 28053,
+      "sha256": "051489ab8733044beb5fcaf3dc5ed46a3fe0fcf8ecfd5e1af792dae99ce45997",
+      "featureCount": 4,
+      "intervals": [
+        [
+          590,
+          599
+        ]
+      ],
+      "snapshotYears": [
+        590
+      ],
+      "featureIds": [
+        "gupta-successor-590-later-gupta-court",
+        "gupta-successor-590-maukhari-court",
+        "gupta-successor-590-chalukya-badami",
+        "gupta-successor-590-pushyabhuti-court"
+      ]
+    },
+    {
+      "file": "territories-toungoo-sphere-1580.geojson",
+      "bytes": 16240,
+      "sha256": "bb3269594f5c90f045938b3c49a6cfbae70f5a2ce1f3ad43dd2174010da3bb5a",
+      "featureCount": 1,
+      "intervals": [
+        [
+          1569,
+          1580
+        ]
+      ],
+      "snapshotYears": [
+        1580
+      ],
+      "featureIds": [
+        "toungoo-sphere-reference-1580"
+      ]
+    },
+    {
+      "file": "china-open-warring-v17.geojson",
+      "bytes": 158568,
+      "sha256": "4a97f7f35abb0f1d84f860e1683904fa9e3da3628d96334be55fdff40f8daf94",
+      "featureCount": 7,
+      "intervals": [
+        [
+          -250,
+          -231
+        ]
+      ],
+      "snapshotYears": [
+        -250
+      ],
+      "featureIds": [
+        "cc0--250-qin-warring",
+        "cc0--250-zhao-warring",
+        "cc0--250-yan-warring",
+        "cc0--250-chu-warring",
+        "cc0--250-han-warring",
+        "cc0--250-qi-warring",
+        "cc0--250-wei-warring"
+      ]
+    },
+    {
+      "file": "china-open-song-jin-1141-v18.geojson",
+      "bytes": 106559,
+      "sha256": "3f7cee2d084afdfa70ed008844bc846fb281e917a956307eb3bf374539ab8f79",
+      "featureCount": 6,
+      "intervals": [
+        [
+          1141,
+          1160
+        ],
+        [
+          1165,
+          1205
+        ]
+      ],
+      "snapshotYears": [
+        1141
+      ],
+      "featureIds": [
+        "kiu-1141-song-early",
+        "kiu-1141-song-later",
+        "kiu-1141-jin-jurchen-early",
+        "kiu-1141-jin-jurchen-later",
+        "kiu-1141-western-xia-early",
+        "kiu-1141-western-xia-later"
+      ]
+    },
+    {
+      "file": "china-open-ming-1415-v18.geojson",
+      "bytes": 83531,
+      "sha256": "970ab1268164ef0e7830688cf3048ea3046db382b2f0c7f558cafdd2563367a3",
+      "featureCount": 1,
+      "intervals": [
+        [
+          1415,
+          1417
+        ]
+      ],
+      "snapshotYears": [
+        1415
+      ],
+      "featureIds": [
+        "herrmann-1415-ming"
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "year": -2000,
+      "featureCount": 3
+    },
+    {
+      "year": -1500,
+      "featureCount": 2
+    },
+    {
+      "year": -1000,
+      "featureCount": 5
+    },
+    {
+      "year": -700,
+      "featureCount": 5
+    },
+    {
+      "year": -500,
+      "featureCount": 6
+    },
+    {
+      "year": -400,
+      "featureCount": 2
+    },
+    {
+      "year": -323,
+      "featureCount": 5
+    },
+    {
+      "year": -300,
+      "featureCount": 6
+    },
+    {
+      "year": -250,
+      "featureCount": 7
+    },
+    {
+      "year": -200,
+      "featureCount": 7
+    },
+    {
+      "year": -100,
+      "featureCount": 5
+    },
+    {
+      "year": -1,
+      "featureCount": 4
+    },
+    {
+      "year": 100,
+      "featureCount": 6
+    },
+    {
+      "year": 200,
+      "featureCount": 6
+    },
+    {
+      "year": 300,
+      "featureCount": 1
+    },
+    {
+      "year": 375,
+      "featureCount": 2
+    },
+    {
+      "year": 400,
+      "featureCount": 3
+    },
+    {
+      "year": 450,
+      "featureCount": 2
+    },
+    {
+      "year": 500,
+      "featureCount": 7
+    },
+    {
+      "year": 550,
+      "featureCount": 3
+    },
+    {
+      "year": 590,
+      "featureCount": 4
+    },
+    {
+      "year": 600,
+      "featureCount": 8
+    },
+    {
+      "year": 700,
+      "featureCount": 7
+    },
+    {
+      "year": 800,
+      "featureCount": 16
+    },
+    {
+      "year": 900,
+      "featureCount": 11
+    },
+    {
+      "year": 1000,
+      "featureCount": 16
+    },
+    {
+      "year": 1100,
+      "featureCount": 12
+    },
+    {
+      "year": 1141,
+      "featureCount": 3
+    },
+    {
+      "year": 1200,
+      "featureCount": 12
+    },
+    {
+      "year": 1300,
+      "featureCount": 16
+    },
+    {
+      "year": 1400,
+      "featureCount": 13
+    },
+    {
+      "year": 1415,
+      "featureCount": 1
+    },
+    {
+      "year": 1500,
+      "featureCount": 14
+    },
+    {
+      "year": 1580,
+      "featureCount": 1
+    },
+    {
+      "year": 1600,
+      "featureCount": 8
+    },
+    {
+      "year": 1650,
+      "featureCount": 16
+    },
+    {
+      "year": 1700,
+      "featureCount": 17
+    },
+    {
+      "year": 1715,
+      "featureCount": 17
+    },
+    {
+      "year": 1783,
+      "featureCount": 14
+    },
+    {
+      "year": 1800,
+      "featureCount": 6
+    },
+    {
+      "year": 1815,
+      "featureCount": 19
+    },
+    {
+      "year": 1878,
+      "featureCount": 33
+    },
+    {
+      "year": 1890,
+      "featureCount": 1
+    },
+    {
+      "year": 1893,
+      "featureCount": 1
+    },
+    {
+      "year": 1898,
+      "featureCount": 1
+    },
+    {
+      "year": 1900,
+      "featureCount": 11
+    },
+    {
+      "year": 1914,
+      "featureCount": 15
+    },
+    {
+      "year": 1920,
+      "featureCount": 15
+    },
+    {
+      "year": 1930,
+      "featureCount": 16
+    },
+    {
+      "year": 1938,
+      "featureCount": 13
+    },
+    {
+      "year": 1945,
+      "featureCount": 15
+    },
+    {
+      "year": 1960,
+      "featureCount": 73
+    },
+    {
+      "year": 1994,
+      "featureCount": 47
+    },
+    {
+      "year": 2000,
+      "featureCount": 47
+    },
+    {
+      "year": 2010,
+      "featureCount": 48
+    }
+  ],
+  "sourceURLs": [
+    "https://1997-2001.state.gov/background_notes/russia_0005_bgn.html",
+    "https://afe.easia.columbia.edu/timelines/vietnam_timeline.htm",
+    "https://asia.si.edu/whats-on/exhibitions/encompassing-the-globe-portugal-and-the-world-in-the-16th-and-17th-centuries/",
+    "https://awmc.unc.edu/gis-data/",
+    "https://blogs.loc.gov/law/2014/03/crimean-history-status-and-referendum/",
+    "https://blogs.soas.ac.uk/archives/2022/05/09/the-legacies-of-jean-boyd-1934-2022-and-nana-asmau-fodio-1793-1864/",
+    "https://books.openedition.org/cfee/1252?lang=en",
+    "https://brill.com/view/journals/tpao/112/1-2/article-p163_6.xml",
+    "https://commons.wikimedia.org/wiki/File:India_in_350_CE_Joppen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jinn_and_Sung_Dynasties_1141.png",
+    "https://commons.wikimedia.org/wiki/File:Map_of_Ming_Chinese_empire_1415.jpg",
+    "https://commons.wikimedia.org/wiki/File:Map_of_Taungoo_Empire_(1580).png",
+    "https://commons.wikimedia.org/wiki/File:South_Asia_historical_AD375_EN.svg",
+    "https://commons.wikimedia.org/wiki/File:South_Asia_historical_AD450_EN.svg",
+    "https://commons.wikimedia.org/wiki/File:South_Asia_historical_AD550_EN.svg",
+    "https://commons.wikimedia.org/wiki/File:South_Asia_historical_AD590_EN.svg",
+    "https://commons.wikimedia.org/wiki/File:Warring_States_c._250_BC.svg",
+    "https://commonslibrary.parliament.uk/research-briefings/cbp-9260/",
+    "https://courses.lumenlearning.com/suny-worldhistory/chapter/bornu-empire/",
+    "https://digitallibrary.un.org/record/218378?ln=en",
+    "https://enciclopedia.banrepcultural.org/index.php/El_proyecto_grancolombiano",
+    "https://github.com/AWMC/geodata/blob/7ecf8bccea2efe1e1e9df2daf6001942de73fb87/Cultural-Data/political_shading/roman_empire_ce_200_extent/roman_empire_ce_200_extent.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_100.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1000.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1100.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1200.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1300.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1400.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1500.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1600.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1650.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1700.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1715.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1783.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1800.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1815.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1878.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1914.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1920.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1930.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1938.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1945.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1960.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1994.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_200.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_2000.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_2010.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_300.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_400.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_500.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_600.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_700.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_800.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_900.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc100.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc1000.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc1500.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc200.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc2000.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc300.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc323.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc400.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc500.geojson",
+    "https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_bc700.geojson",
+    "https://history.state.gov/milestones/1945-1952/chinese-rev",
+    "https://history.state.gov/milestones/1953-1960/korean-war",
+    "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+    "https://icr.ethz.ch/data/cshapes/",
+    "https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-018-019.jpg",
+    "https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-034-035.jpg",
+    "https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-092.jpg",
+    "https://nigeria.archivingafrica.com/items/show/312",
+    "https://press.un.org/en/2011/sgsm13696.doc.htm",
+    "https://publications.asia.si.edu/publications/seaceramics/time/chronologies.php",
+    "https://research.un.org/en/unmembers/currentmembers",
+    "https://siddham.network/inscription/in00044/?section=metadata",
+    "https://thesiamsociety.org/wp-content/uploads/2005/03/JSS_093_0c_PamareeSurakiat_ThaiBurmeseWarfareDuring16thCentu.pdf",
+    "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ru/russiacountrystu00curt/russiacountrystu00curt.pdf",
+    "https://timelinesouthasianhistory.hsites.harvard.edu/ghaznavids-cahamanas-later-calukyas-and-colas-c-975-%E2%80%93-1200-ce",
+    "https://timelinesouthasianhistory.hsites.harvard.edu/gupta-v%C4%81k%C4%81%E1%B9%ADaka-age-c-300-%E2%80%93-550-ce",
+    "https://timelinesouthasianhistory.hsites.harvard.edu/gurjara-pratiharas-palas-and-rashtrakutas-c-700-%E2%80%93-975-ce",
+    "https://timelinesouthasianhistory.hsites.harvard.edu/khaljis-and-tughluqs-c-1290-ce-1390-ce",
+    "https://timelinesouthasianhistory.hsites.harvard.edu/lodis-c-1451-ce-1526-ce",
+    "https://timelinesouthasianhistory.hsites.harvard.edu/pusyabhuti-and-chalukyan-ascendancy-c-550-%E2%80%93-700-ce",
+    "https://timelinesouthasianhistory.hsites.harvard.edu/south-asia-satavahana-saka-kushan-age-c-1-%E2%80%93-300-ce",
+    "https://timemaps.com/history/south-asia-500ad/",
+    "https://vincenthiribarren.com/borno/maps/index.html",
+    "https://whc.unesco.org/en/list/1073/",
+    "https://whc.unesco.org/en/list/1336/",
+    "https://whc.unesco.org/en/list/1444/",
+    "https://whc.unesco.org/en/list/15/",
+    "https://whc.unesco.org/en/list/1588/",
+    "https://whc.unesco.org/en/list/19/",
+    "https://whc.unesco.org/en/list/201/",
+    "https://whc.unesco.org/en/list/241/",
+    "https://whc.unesco.org/en/list/250/",
+    "https://whc.unesco.org/en/list/323/",
+    "https://whc.unesco.org/en/list/364/",
+    "https://whc.unesco.org/en/list/366/",
+    "https://whc.unesco.org/en/list/567/",
+    "https://whc.unesco.org/en/list/576/",
+    "https://whc.unesco.org/en/list/668/",
+    "https://whc.unesco.org/en/list/950/",
+    "https://whc.unesco.org/en/tentativelists/6594/",
+    "https://www.ayutthaya-history.com/Historical_Sites_FortMahaChai.html",
+    "https://www.bundesregierung.de/breg-en/service/archive/archive/the-chancellor-who-reunited-germany-413888",
+    "https://www.cambridge.org/core/books/abs/middle-imperial-china-9001350/song-in-a-multipolar-world/734109916CAD14A419B6FD1C4F720946",
+    "https://www.car.chula.ac.th/display7.php?bib=1564484",
+    "https://www.dainst.org/en/research/projects/noslug/5822",
+    "https://www.ebsco.com/research-starters/history/champa-wins-independence-dai-viet/",
+    "https://www.loc.gov/collections/islamic-manuscripts-from-mali/articles-and-essays/timbuktu-an-islamic-cultural-center/",
+    "https://www.metmuseum.org/art/collection/search/308078",
+    "https://www.metmuseum.org/art/collection/search/326374",
+    "https://www.metmuseum.org/art/collection/search/44799",
+    "https://www.metmuseum.org/essays/african-christianity-in-ethiopia",
+    "https://www.metmuseum.org/essays/ancient-maya-sculpture",
+    "https://www.metmuseum.org/essays/art-of-the-asante-kingdom",
+    "https://www.metmuseum.org/essays/art-of-the-edo-period-1615-1868",
+    "https://www.metmuseum.org/essays/art-of-the-hellenistic-age-and-the-hellenistic-tradition",
+    "https://www.metmuseum.org/essays/byzantium-ca-330-1453",
+    "https://www.metmuseum.org/essays/carolingian-art",
+    "https://www.metmuseum.org/essays/egypt-in-the-new-kingdom-ca-1550-1070-b-c",
+    "https://www.metmuseum.org/essays/egypt-in-the-third-intermediate-period-1070-712-b-c",
+    "https://www.metmuseum.org/essays/greek-art-in-the-archaic-period",
+    "https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d",
+    "https://www.metmuseum.org/essays/kamakura-and-nanbokucho-periods-1185-1392",
+    "https://www.metmuseum.org/essays/kingdoms-of-the-savanna-the-kuba-kingdom",
+    "https://www.metmuseum.org/essays/kingdoms-of-the-savanna-the-luba-and-lunda-empires",
+    "https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d",
+    "https://www.metmuseum.org/essays/ming-dynasty-1368-1644",
+    "https://www.metmuseum.org/essays/minoan-crete",
+    "https://www.metmuseum.org/essays/northern-song-dynasty-960-1127",
+    "https://www.metmuseum.org/essays/olmec-art",
+    "https://www.metmuseum.org/essays/shang-and-zhou-dynasties-the-bronze-age-of-china",
+    "https://www.metmuseum.org/essays/tang-dynasty-618-906",
+    "https://www.metmuseum.org/essays/the-achaemenid-persian-empire-550-330-b-c",
+    "https://www.metmuseum.org/essays/the-art-of-classical-greece-ca-480-323-b-c",
+    "https://www.metmuseum.org/essays/the-art-of-the-abbasid-period-750-1258",
+    "https://www.metmuseum.org/essays/the-art-of-the-almoravid-and-almohad-periods-ca-1062-1269",
+    "https://www.metmuseum.org/essays/the-art-of-the-fatimid-period-909-1171",
+    "https://www.metmuseum.org/essays/the-art-of-the-ilkhanid-period-1256-1353",
+    "https://www.metmuseum.org/essays/the-art-of-the-mamluk-period-1250-1517",
+    "https://www.metmuseum.org/essays/the-art-of-the-mughals-after-1600",
+    "https://www.metmuseum.org/essays/the-art-of-the-mughals-before-1600",
+    "https://www.metmuseum.org/essays/the-art-of-the-ottomans-before-1600",
+    "https://www.metmuseum.org/essays/the-art-of-the-safavids-before-1600",
+    "https://www.metmuseum.org/essays/the-art-of-the-timurid-period-ca-1370-1507",
+    "https://www.metmuseum.org/essays/the-greater-ottoman-empire-1600-1800",
+    "https://www.metmuseum.org/essays/the-middle-babylonian-kassite-period-ca-1595-1155-b-c-in-mesopotamia",
+    "https://www.metmuseum.org/essays/the-parthian-empire-247-b-c-224-a-d",
+    "https://www.metmuseum.org/essays/the-qing-dynasty-1644-1911-painting",
+    "https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d",
+    "https://www.metmuseum.org/essays/the-roman-republic",
+    "https://www.metmuseum.org/essays/the-sasanian-empire-224-651-a-d",
+    "https://www.metmuseum.org/essays/wari-imperial-art",
+    "https://www.metmuseum.org/essays/yuan-dynasty-1271-1368",
+    "https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/introduction/chronology",
+    "https://www.metmuseum.org/perspectives/benin-court-art-legacy",
+    "https://www.metmuseum.org/toah/ht/04/afw.html",
+    "https://www.metmuseum.org/toah/ht/04/ssa.html",
+    "https://www.metmuseum.org/toah/ht/04/wam.html",
+    "https://www.metmuseum.org/toah/ht/06/euwf.html",
+    "https://www.metmuseum.org/toah/ht/06/nc.html",
+    "https://www.metmuseum.org/toah/ht/06/sse.html",
+    "https://www.metmuseum.org/toah/ht/06/ssn.html",
+    "https://www.metmuseum.org/toah/ht/06/sss.html",
+    "https://www.metmuseum.org/toah/ht/07/afu",
+    "https://www.metmuseum.org/toah/ht/07/eak.html",
+    "https://www.metmuseum.org/toah/ht/07/euwb.html",
+    "https://www.metmuseum.org/toah/ht/07/euwc.html",
+    "https://www.metmuseum.org/toah/ht/07/euwf.html",
+    "https://www.metmuseum.org/toah/ht/07/sse.html",
+    "https://www.metmuseum.org/toah/ht/07/sss.html",
+    "https://www.metmuseum.org/toah/ht/08/canm.html",
+    "https://www.metmuseum.org/toah/ht/08/eak.html",
+    "https://www.metmuseum.org/toah/ht/08/sanc.html",
+    "https://www.metmuseum.org/toah/ht/08/sse.html",
+    "https://www.metmuseum.org/toah/ht/09/afg.html",
+    "https://www.metmuseum.org/toah/ht/09/ca.html",
+    "https://www.metmuseum.org/toah/ht/09/eac.html",
+    "https://www.metmuseum.org/toah/ht/09/eue.html",
+    "https://www.metmuseum.org/toah/ht/09/eusi.html",
+    "https://www.metmuseum.org/toah/ht/09/euwc.html",
+    "https://www.metmuseum.org/toah/ht/09/euwl.html",
+    "https://www.metmuseum.org/toah/ht/09/sa.html",
+    "https://www.metmuseum.org/toah/ht/10/afg.html",
+    "https://www.metmuseum.org/toah/ht/10/eak.html",
+    "https://www.metmuseum.org/toah/ht/10/euwc.html",
+    "https://www.metmuseum.org/toah/ht/10/sa.html",
+    "https://www.nam.ac.uk/explore/abyssinia",
+    "https://www.nationalarchives.gov.uk/education/teaching-resources/independence-of-bangladesh/",
+    "https://www.nationalarchives.gov.uk/education/teaching-resources/indian-independence-part-two/",
+    "https://www.nps.gov/features/shen/2019/hoover/lesson-1/timeline/1917-2.html",
+    "https://www.persee.fr/doc/cea_0008-0055_1967_num_7_28_3112",
+    "https://www.planalto.gov.br/ccivil_03/decreto/historicos/dim/dim-10-12-1822.htm",
+    "https://www.taiwan.gov.tw/content_3.php",
+    "https://www.un.org/en/about-us/member-states/czechoslovakia",
+    "https://www.un.org/en/about-us/member-states/yugoslavia",
+    "https://www.worldhistory.org/Maukhari_Dynasty/",
+    "https://www.worldhistory.org/image/10134/extent-of-the-gupta-empire-375-ce/"
+  ]
+}

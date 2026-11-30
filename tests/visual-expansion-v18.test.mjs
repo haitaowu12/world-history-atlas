@@ -5,13 +5,12 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {loadAtlasRecords,readAtlasData} from '../scripts/lib/atlas-records.mjs';
 import {imageDimensions} from '../scripts/lib/image-dimensions.mjs';
-import {CONTENT_MANIFEST} from '../dist/content-expansion.mjs';
 import {visualCoverage,createVisualLibrary} from '../dist/visual-library.mjs';
 const root=new URL('../',import.meta.url),hash=b=>createHash('sha256').update(b).digest('hex');
-const manifest=readAtlasData(CONTENT_MANIFEST),catalog=readAtlasData(manifest.mediaFile),receipt=readAtlasData(manifest.visualExpansion.coverageFile);
-const {records}=loadAtlasRecords();
-test('V18 activates a separate visual manifest and preserves frozen narrative/media inputs',()=>{
- assert.equal(CONTENT_MANIFEST,'content-expansion-v18.json');assert.equal(manifest.version,'0.24.0');
+const manifest=readAtlasData('content-expansion-v18.json'),catalog=readAtlasData(manifest.mediaFile),receipt=readAtlasData(manifest.visualExpansion.coverageFile);
+const {records}=loadAtlasRecords('content-expansion-v18.json');
+test('V18 retains its visual manifest and preserves frozen narrative/media inputs',()=>{
+ assert.equal(manifest.version,'0.24.0');
  for(const [file,expected] of Object.entries({'content-expansion-v17.json':'8adb915f1105d17492316c3179fd21c24c67bde70227e772e1ae9e075352ec30','history-media-v17.json':'050f7679fc60746de7c436df613461ffbeba501078bf14f75876d741a87f4fbf'}))assert.equal(hash(fs.readFileSync(new URL('dist/data/'+file,root))),expected,file);
  for(const frozen of readAtlasData('content-expansion-v17.json').files)assert.deepEqual(manifest.files.find(row=>row.file===frozen.file),frozen);
  for(const item of readAtlasData('history-media-v17.json').items){const {metadataI18n,...source}=catalog.items.find(row=>row.id===item.id);assert.deepEqual(source,item);if(metadataI18n)for(const key of ['date','creator','institution'])assert.equal(metadataI18n[key].en,item[key]);}

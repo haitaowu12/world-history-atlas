@@ -22,9 +22,13 @@ Coverage is selective and growing. Historical maps have different dates and limi
 
 ## Development update · November 2026
 
+**30 November development candidate: V19 / 0.25.0.** The candidate loads historical geometry for the selected year, preserves exploration context through Back/Forward, and keeps search in place until you open results. Shared links retain optional map layers and comparison settings. A new bilingual reading connects four histories of water, public health and disaster preparedness. The candidate has **2,091 entries, 104 readings and 569 images illustrating 1,046 entries (50.02%)**, reaching the half-coverage image target. [Candidate changes and verification](docs/V19_RELEASE.md) · [Jiangshan update review](docs/JIANGSHAN_REVIEW_2026_11_30.md) · [New research and sources](docs/V19_PUBLIC_HEALTH_RESEARCH.md) · [Candidate image coverage](dist/data/visual-coverage-v19.json).
+
+This candidate is not yet published. Native browser checks and Firebase release remain pending; the live link below still serves the published release.
+
 **Published 13 November: V18 / 0.24.0.** The collection contains **2,087 historical entries, 278 biographies and 103 guided readings**. Its **550 credited images illustrate 1,025 entries (49.1%)**, with image inspection, side-by-side comparison and 22 guided visual studies. People show available portraits or related works by default, without excluding unillustrated biographies. Map controls remain clear when wartime source legends are expanded.
 
-**Still growing:** the goal is meaningful images for at least half the entries: 1,044 of the current 2,087. Another 19 entries remain. [Verified release](docs/V18_RELEASE_1025.md) · [Coverage ledger](dist/data/visual-coverage-v18.json) · [Development record](docs/V18_VISUAL_EXPANSION.md).
+**Published image coverage:** the November 13 release was 19 entries short of its half-coverage target. The candidate's separate ledger above records subsequent additions. [Verified published release](docs/V18_RELEASE_1025.md) · [Development record](docs/V18_VISUAL_EXPANSION.md).
 
 Firebase is the primary live destination. Older [GitHub Pages](https://haitaowu12.github.io/world-history-atlas/) and GPT Site links may show earlier versions. GitHub Actions are paused through November 2026; do not dispatch or retry workflows before December.
 
