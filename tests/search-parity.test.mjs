@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {filterRecords,defaultState} from '../dist/core.mjs';
+import {rankRecords} from '../dist/atlas-model.mjs';
 import {searchLibrary} from '../dist/china-library.mjs';
 import {buildDiscoveryIndex,searchDiscovery} from '../dist/discovery.mjs';
 import {buildReadingCatalog,filterReadings} from '../dist/reading-catalog.mjs';
@@ -32,4 +33,15 @@ test('accent-insensitive searching leaves historical identity comparisons and di
   assert.equal(found.length,2,'a search key is not an identity merge');
   assert.equal(index.personById.get(a.id).name.en,'Āpirana Ngata');
   assert.notEqual(index.personById.get(a.id),index.personById.get(b.id));
+});
+
+test('Atlas story search matches every term across fields and gives phrase matches priority',()=>{
+  const london={id:'event-london',title:{en:'Tracing cholera through water',zh:'沿供水追查霍乱'},location:{label:'London',labelI18n:{zh:'伦敦'}},start:1854,end:1855,importance:5};
+  const phrase={...london,id:'event-phrase',title:{en:'London cholera investigations'},importance:2};
+  const elsewhere={...london,id:'event-elsewhere',location:{label:'Paris'}};
+  const rows=[london,phrase,elsewhere],state={...defaultState(),mode:'all',query:'London cholera'};
+  const matched=filterRecords(rows,state);
+  assert.deepEqual(rankRecords(matched,1200,state.query).map(r=>r.id),['event-phrase','event-london']);
+  assert.deepEqual(filterRecords(rows,{...state,query:'伦敦　霍乱'}).map(r=>r.id),['event-london']);
+  assert.deepEqual(filterRecords(rows,{...state,query:'cholera Berlin'}),[]);
 });

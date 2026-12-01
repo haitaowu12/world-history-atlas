@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/favicon.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=33"><link rel="stylesheet" href="./period-tracks.css?v=3">
   <link rel="stylesheet" href="./refinements.css?v=20">
-  <script defer src="./assets/d3.v7.9.0.min.js"></script><script type="module" src="./app.mjs?v=129"></script>
+  <script defer src="./assets/d3.v7.9.0.min.js"></script><script type="module" src="./app.mjs?v=130"></script>
   <link rel="stylesheet" href="./reading.css?v=1">
-  <link rel="stylesheet" href="./polish.css?v=1"><link rel="stylesheet" href="./theme.css?v=31">
+  <link rel="stylesheet" href="./polish.css?v=1"><link rel="stylesheet" href="./theme.css?v=32">
   <link rel="stylesheet" href="./history-media.css?v=5">
   <link rel="stylesheet" href="./timeline-playback.css?v=1">
 </head>
@@ -38,10 +38,12 @@
     <div id="map-wrap" class="map-wrap"><svg id="world-map" role="group" aria-label="Interactive world history map" tabindex="0"></svg><div id="map-tooltip" role="tooltip" hidden></div></div>
     <div id="map-load-status" class="map-load-status" role="status" aria-live="polite" hidden><span></span><button id="retry-map" class="secondary-button" type="button" hidden>Retry map · 重试地图</button></div>
     <section id="layer-menu" class="layer-menu floating-card" aria-label="Map layers" hidden></section>
-    <div class="map-snapshot" id="map-snapshot"></div>
     <div class="map-controls" aria-label="Map controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset world view">⌖</button></div>
     <div id="territory-legend" class="territory-legend"></div>
-    <div class="map-bottomline"><span id="map-instruction" data-i18n="mapHint">Drag to pan · Scroll to zoom · Double-click to trace a place</span><button class="text-button" id="war-map-toggle" data-action="war-map-toggle">World War II map</button><button id="map-method" data-i18n="mapNote">Map & sources ↗</button></div>
+    <div class="map-footer">
+      <div class="map-snapshot" id="map-snapshot"></div>
+      <div class="map-bottomline"><span id="map-instruction" data-i18n="mapHint">Drag to pan · Scroll to zoom · Double-click to trace a place</span><button class="text-button" id="war-map-toggle" data-action="war-map-toggle">World War II map</button><button id="map-method" data-i18n="mapNote">Map & sources ↗</button></div>
+    </div>
 
     <section id="journey-strip" class="journey-strip" aria-label="Journey navigation" hidden></section>
     <section id="challenge-panel" class="challenge-panel floating-card" aria-label="Geography challenge" hidden></section>

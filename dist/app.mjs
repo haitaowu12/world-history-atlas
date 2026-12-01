@@ -39,7 +39,7 @@ import {createDiscovery} from './discovery.mjs?v=31';
 import {createHistoryReferences} from './history-reference.mjs?v=34';
 import {applyChinaReviews,linkChinaContext} from './china-review.mjs?v=2';
 import {MIN_YEAR,MAX_YEAR,REGIONS,THEMES,TIME_ANCHORS,normalizeYear,validYear,addYears,formatYear,formatPeriod,yearFromSlider,sliderFromYear,activeAt,filterRecords,contemporaries,stateFromHash,hashFromState,defaultState,validateRecords,validateNotebook,mergeNotebooks,toOrdinal,fromOrdinal} from './core.mjs';
-import {REGIONAL,KINDS,ERAS,eraAt,midpoint,representativeYear,inferKind,relatedPolityRecords,rankRecords,exactSnapshot,mapCoverage,historicalContextFeatures,featureSourceYear,featureNameAt as nameAtYear,featureCategoryAt,contemporaryFeaturesAt as selectContemporaryFeatures,reviewedIntervalContains,createFrameQueue,previousSnapshot,yearDistance,timeWindow,timelineLanes,eventsNear,greatCircleKm,nearbyHistories,quizScore,safeMapState} from './atlas-model.mjs?v=32';
+import {REGIONAL,KINDS,ERAS,eraAt,midpoint,representativeYear,inferKind,relatedPolityRecords,rankRecords,exactSnapshot,mapCoverage,historicalContextFeatures,featureSourceYear,featureNameAt as nameAtYear,featureCategoryAt,contemporaryFeaturesAt as selectContemporaryFeatures,reviewedIntervalContains,createFrameQueue,previousSnapshot,yearDistance,timeWindow,timelineLanes,eventsNear,greatCircleKm,nearbyHistories,quizScore,safeMapState} from './atlas-model.mjs?v=33';
 import {translations} from './i18n.mjs';
 import {journeys} from './journeys.mjs';
 import {addMapLanguage} from './map-language.mjs';
@@ -183,7 +183,8 @@ function applyLanguage(){
  refreshPlaybackControls();
  renderLayerMenu();
 }
-function render(){
+function render({mapUpdate=false}={}){
+ const previousStory=selected;
  const readingPane=$('.reading-pane'),readingScroll=readingPane.scrollTop;
  $('#project-author').textContent=state.lang==='zh'?'Tony Wu · 更多作品 ↗':'Tony Wu · More projects ↗';
  if(warMapActive&&(!warYears.includes(state.year)||!occupationVisible()))warMapActive=false;
@@ -194,8 +195,8 @@ function render(){
  if(warFocusActive&&(!occupationVisible()||!wartimeContextsAt(wartimeData,state.year).length))warFocusActive=false;
  yearFrames.cancel();
  if(historicalLoader&&layers.view==='history'&&layers.territories&&!historicalLoader.ready(state.year,{includeGhost:layers.ghost})&&!historicalPending.has(historicalRequestKey(state.year,layers.ghost))&&!historicalFailures.has(historicalRequestKey(state.year,layers.ghost)))loadHistoricalGeometry(state.year,{includeGhost:layers.ghost});
- if(americasLoader&&layers.view==='history'&&!americasLoader.ready(state.year)&&!americasPending.has(state.year)&&!americasFailures.has(state.year)){const year=state.year;americasPending.add(year);americasLoader.load(year).then(()=>americasFailures.delete(year)).catch(error=>{console.warn('Dated Americas context unavailable:',error.message);americasFailures.set(year,error.message);}).finally(()=>{americasPending.delete(year);if(state.year===year){restoreDatedDivisionFromURL();render();}});}
- const base=filterRecords(records,state,notebook.saved).filter(r=>kind==='all'||inferKind(r)===kind);visible=rankRecords(base,state.year);selected=byId(state.entry)||null;
+ if(americasLoader&&layers.view==='history'&&!americasLoader.ready(state.year)&&!americasPending.has(state.year)&&!americasFailures.has(state.year)){const year=state.year;americasPending.add(year);americasLoader.load(year).then(()=>americasFailures.delete(year)).catch(error=>{console.warn('Dated Americas context unavailable:',error.message);americasFailures.set(year,error.message);}).finally(()=>{americasPending.delete(year);if(state.year===year){restoreDatedDivisionFromURL();render({mapUpdate:true});}});}
+ const base=filterRecords(records,state,notebook.saved).filter(r=>kind==='all'||inferKind(r)===kind);visible=rankRecords(base,state.year,state.query);selected=byId(state.entry)||null;
  const era=eraAt(state.year);$('#era-title').textContent=localized(era.name);$('#era-question').textContent=localized(era.question);
  $('#map-date').innerHTML=`${Math.abs(state.year).toLocaleString('en-US',{useGrouping:Math.abs(state.year)>=10000})} <span>${state.lang==='zh'?(state.year<0?'公元前':'公元'):(state.year<0?'BCE':'CE')}</span>`;
  uiMotion.update($('#map-date'),state.year,'year');
@@ -210,7 +211,11 @@ function render(){
  $('#era-rail').innerHTML=ERAS.map(e=>`<button class="era-button ${e.id===era.id?'active':''}" data-action="year" data-year="${e.year}" aria-pressed="${e.id===era.id}">${esc(localized(e.short))}</button>`).join('');
  const rail=$('#era-rail');if(width<700&&rail.dataset.activeEra!==era.id){const active=rail.querySelector('.active');if(active)rail.scrollLeft=active.offsetLeft-rail.offsetLeft-(rail.clientWidth-active.offsetWidth)/2;rail.dataset.activeEra=era.id;}
  $('#atlas-count').textContent=`${records.length} ${t('records')} · ${politicalTimelineRecords(records).length} ${state.lang==='zh'?'条政权概述':'state overviews'}`;refreshPlaybackControls();$('#compare-button').textContent=`${t('compare')}${state.compare.length?' ('+state.compare.length+'/2)':''}`;
- renderTerritories();renderMarkers();regionalExplorer?.render();renderRoutes();renderDetail();renderJourney();renderCompactChronology();renderReadingStart();renderMoments();renderChallenge();readingPane.scrollTop=readingScroll;updateURL();
+ renderTerritories();renderMarkers();regionalExplorer?.render();renderRoutes();
+ // Background map updates can replace dated territory details, but leave an
+ // open story intact so its focused element, disclosures and note survive.
+ if(!mapUpdate||!selected||selected!==previousStory||territorySelection||placeSelection||route)renderDetail();
+ renderJourney();renderCompactChronology();renderReadingStart();renderMoments();renderChallenge();readingPane.scrollTop=readingScroll;updateURL();
 }
 function renderSearchFeedback(){
  const feedback=$('#search-feedback');feedback.hidden=!state.query;
@@ -222,12 +227,13 @@ function countryMatches(query){
   .sort((a,b)=>localized(a.properties.name).localeCompare(localized(b.properties.name),state.lang==='zh'?'zh':'en'));
 }
 function countryButton(f){const p=f.properties;return `<button class="country-card" data-action="country" data-id="${esc(p.id)}"><strong>${esc(localized(p.name))}</strong><small>${t(p.category)} · ${esc(p.code)}</small><span>↗</span></button>`;}
+function clearSearchLabel(){return state.lang==='zh'?'清除搜索':'Clear search';}
 function renderStoryList(){
 
  const unfiltered=state.mode==='year'&&state.region==='all'&&state.theme==='all'&&kind==='all'&&!state.query&&!state.savedOnly;
  const current=currentCoverage().mode==='contemporary';
  const key=JSON.stringify([state.year,state.mode,state.region,state.theme,state.query,state.savedOnly,kind,state.lang]);if(key!==listKey){listKey=key;listLimit=80;}
- const primary=visible.length?visible.slice(0,listLimit).map(storyCard).join('')+(visible.length>listLimit?`<button class="list-more" data-action="more-entries">${t('moreEntries')} · ${listLimit} / ${visible.length}</button>`:''):`<div class="empty-state"><strong>${t('emptyTitle')}</strong>${t('empty')}<br><button data-action="browse-all">${t('browseAll')}</button></div>`;
+ const primary=visible.length?visible.slice(0,listLimit).map(storyCard).join('')+(visible.length>listLimit?`<button class="list-more" data-action="more-entries">${t('moreEntries')} · ${listLimit} / ${visible.length}</button>`:''):`<div class="empty-state"><strong>${t('emptyTitle')}</strong>${t('empty')}<br>${state.query?`<button data-action="clear-search">${clearSearchLabel()}</button>`:`<button data-action="browse-all">${t('browseAll')}</button>`}</div>`;
  let suggestions='';
  if(unfiltered&&state.year>=1900&&visible.length<6){
   const recent=records.filter(r=>inferKind(r)==='event'&&r.start<state.year&&r.start>=state.year-60).sort((a,b)=>b.start-a.start).slice(0,8);
@@ -311,7 +317,8 @@ function renderReadingStart(){
  const open=!$('#detail').hidden;$('#reading-start').hidden=open;
  $('#browse-stories').textContent=t('browseStories')+' · '+visible.length;
  if(open)return;const regions=new Set(),choices=[];for(const r of visible){if(!regions.has(r.region)){choices.push(r);regions.add(r.region);}if(choices.length===5)break;}
- $('#reading-start').innerHTML=`<div class="reading-intro"><h1>${state.mode==='year'?(state.lang==='zh'?'此时的故事':'Stories at')+' '+formatYear(state.year,state.lang):t('allTime')}</h1><p>${state.lang==='zh'?'选择地图上的地点或下列条目，开始阅读。':'Select a place on the map or a story to start reading.'}</p></div>${choices.map(storyCard).join('')}${!choices.length?`<p class="empty-state">${t('empty')}</p>`:''}<button class="text-button" data-action="open-story-browser">${t('browseStories')} · ${visible.length} →</button>`;
+ const queryChip=state.query?`<button class="search-chip" data-action="clear-search"><span>${state.lang==='zh'?'搜索：':'Search: '}${esc(state.query)}</span><span aria-hidden="true">×</span><span class="sr-only">${clearSearchLabel()}</span></button>`:'';
+ $('#reading-start').innerHTML=`<div class="reading-intro"><h1 tabindex="-1">${state.mode==='year'?(state.lang==='zh'?'此时的故事':'Stories at')+' '+formatYear(state.year,state.lang):t('allTime')}</h1>${queryChip}<p>${state.lang==='zh'?'选择地图上的地点或下列条目，开始阅读。':'Select a place on the map or a story to start reading.'}</p></div>${choices.map(storyCard).join('')}${!choices.length?`<p class="empty-state">${t('empty')}</p>`:''}<button class="text-button" data-action="open-story-browser">${t('browseStories')} · ${visible.length} →</button>`;
 }
 function renderCompactChronology(){
  const zh=state.lang==='zh',rowStep=compactViewportQuery.matches?46:34,view=compactPoliticalTimeline(records,{year:state.year,region:compactRegion,span:compactSpan,selectedId:state.entry,focusId:compactFocus});
@@ -387,7 +394,7 @@ function loadHistoricalGeometry(year,{includeGhost=false,renderAfter=true}={}){
  const key=historicalRequestKey(year,includeGhost);
  if(historicalPending.has(key))return historicalPending.get(key);
  historicalFailures.delete(key);
- const refresh=()=>{adoptHistoricalGeometry();if(renderAfter&&root?.node()?.isConnected&&currentHistoricalRequest(year,includeGhost)){restoreHistoricalCountryFromURL();render();}};
+ const refresh=()=>{adoptHistoricalGeometry();if(renderAfter&&root?.node()?.isConnected&&currentHistoricalRequest(year,includeGhost)){restoreHistoricalCountryFromURL();render({mapUpdate:true});}};
  const loading=historicalLoader.load(year,{includeGhost});
  // Current fills need not wait for the optional previous-snapshot outlines.
  // This passive observer shares IO and does not take ownership of the UI year.
@@ -873,6 +880,12 @@ function wireEvents(){
  case 'close-detail':{clearSelection();clearPaths();render();$('#browse-stories').focus({preventScroll:true});if(matchMedia('(max-width:900px)').matches)$('.map-stage').scrollIntoView({block:'start',behavior:'instant'});break;}
  case 'close-dialog':closeDialog();break;
  case 'browse-all':state.mode='all';resetFilters();break;
+ case 'clear-search':{
+  state.query='';filterChanged();
+  const target=$('#stories-dialog').open?$('#search'):$('#reading-start h1');
+  target?.focus({preventScroll:true});
+  break;
+ }
  case 'kind':kind=id;filterChanged();break;
  case 'year':setYear(Number(button.dataset.year));resetMap();break;
  case 'map-dates':showMapDates();break;

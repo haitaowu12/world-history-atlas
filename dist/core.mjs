@@ -1,4 +1,4 @@
-import {normalizeSearch} from './search-text.mjs';
+import {normalizeSearch, searchTerms} from './search-text.mjs';
 // Civil chronology: negative years are BCE; positive years are CE. There is no year zero.
 export const MIN_YEAR = -13000;
 export const MAX_YEAR = 2026;
@@ -45,13 +45,13 @@ export function recordSearchText(record) {
   return searchTextCache.get(record);
 }
 export function filterRecords(records, state, saved = []) {
-  const q = normalizeSearch(state.query);
+  const terms = searchTerms(state.query);
   return records.filter(r =>
     (state.mode === 'all' || activeAt(r, state.year)) &&
     (!state.region || state.region === 'all' || r.region === state.region) &&
     (!state.theme || state.theme === 'all' || r.theme === state.theme) &&
     (!state.savedOnly || saved.includes(r.id)) &&
-    (!q || recordSearchText(r).includes(q))
+    terms.every(term => recordSearchText(r).includes(term))
   ).sort((a,b) => a.start-b.start || a.id.localeCompare(b.id));
 }
 const relationshipCache = new WeakMap();

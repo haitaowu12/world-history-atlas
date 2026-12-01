@@ -1,5 +1,6 @@
 import {reviewedRegionalFeature,amendRegionalChronology} from './regional-chronology.mjs?v=2';
-import {MIN_YEAR, MAX_YEAR, validYear, toOrdinal, fromOrdinal, activeAt} from './core.mjs';
+import {MIN_YEAR, MAX_YEAR, validYear, toOrdinal, fromOrdinal, activeAt, recordSearchText} from './core.mjs';
+import {normalizeSearch} from './search-text.mjs';
 
 export const REGIONAL = {
   africa:{name:{en:'Africa',zh:'非洲'},color:'#ad704c',center:[20,5],zoom:2.4},
@@ -37,7 +38,11 @@ export function relatedPolityRecords(records,polityId,linked,year){
   const token=needle?new RegExp(`(?:^|[^a-z0-9])${needle}(?:$|[^a-z0-9])`,'i'):null;
   return records.filter(r=>activeAt(r,year)&&((linked||[]).includes(r.id)||!!token&&(token.test(r.id||'')||token.test(r.title?.en||'')))).slice(0,5);
 }
-export function rankRecords(records,year){return [...records].sort((a,b)=>(b.importance||3)-(a.importance||3)||(inferKind(b)==='polity')-(inferKind(a)==='polity')||Math.abs(a.start-year)-Math.abs(b.start-year)||a.id.localeCompare(b.id));}
+export function rankRecords(records,year,query=''){
+ const phrase=normalizeSearch(query);
+ const phraseMatch=record=>phrase&&recordSearchText(record).includes(phrase)?1:0;
+ return [...records].sort((a,b)=>phraseMatch(b)-phraseMatch(a)||(b.importance||3)-(a.importance||3)||(inferKind(b)==='polity')-(inferKind(a)==='polity')||Math.abs(a.start-year)-Math.abs(b.start-year)||a.id.localeCompare(b.id));
+}
 export function nearestSnapshot(snapshots,year){
   if(!validYear(year)||!Array.isArray(snapshots))return null;
   return snapshots.filter(s=>validYear(s.year)&&s.year<=year).sort((a,b)=>b.year-a.year)[0]||null;

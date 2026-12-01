@@ -183,3 +183,76 @@ dialog{border-color:var(--line);border-radius:5px;background:white}.dialog-inner
  .source-preview small{font-size:12px}
  .header-actions .share-button{gap:4px}
 }
+
+.search-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  min-height: 32px;
+  margin: 0 0 9px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-selected);
+  color: var(--ink);
+  text-align: left;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.search-chip > span:first-child { min-width: 0; }
+.search-chip:hover { border-color: var(--accent); }
+.map-footer { display: contents; }
+
+@media (max-width: 700px) {
+  .workspace .map-stage, .workspace .map-stage.detail-open {
+    --phone-map-top: 72px;
+    --phone-map-height: 230px;
+    height: auto;
+    min-height: 0;
+    padding-top: calc(var(--phone-map-top) + var(--phone-map-height));
+  }
+  .map-stage .map-wrap, .map-stage.has-journey .map-wrap {
+    top: var(--phone-map-top);
+    bottom: auto;
+    height: var(--phone-map-height);
+  }
+  .map-stage .map-controls, .map-stage.detail-open.has-journey .map-controls {
+    top: calc(var(--phone-map-top) + var(--phone-map-height) - 132px);
+    bottom: auto;
+  }
+  .map-stage .territory-legend {
+    top: calc(var(--phone-map-top) + var(--phone-map-height) - 42px);
+    bottom: auto;
+  }
+  .map-stage .territory-legend.legend-expanded {
+    top: var(--phone-map-top);
+    max-height: calc(var(--phone-map-height) - 8px);
+  }
+  .map-footer {
+    display: grid;
+    gap: 6px;
+    padding: 0 12px 9px;
+  }
+  .map-footer .map-snapshot, .detail-open .map-footer .map-snapshot {
+    position: static;
+    max-width: 100%;
+  }
+  .map-footer .map-bottomline, .detail-open .map-footer .map-bottomline {
+    position: static;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .map-footer .map-bottomline:has(.reference-status) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    justify-items: end;
+  }
+  .map-footer .map-bottomline .reference-status {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
+  }
+  .search-chip { min-height: 44px; }
+}

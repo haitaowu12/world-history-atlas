@@ -1,8 +1,9 @@
 import {toOrdinal,recordSearchText} from './core.mjs';
+import {searchTerms} from './search-text.mjs';
 export function nearbyTurningPoints(records,year,{region='all',query='',limit=6,maxDistance=100}={}){
-  const q=query.trim().normalize('NFKC').toLocaleLowerCase();
+  const terms=searchTerms(query);
   const candidates=records.filter(r=>r.kind==='event'&&(region==='all'||r.region===region)&&
-    (!q||recordSearchText(r).includes(q))&&Math.abs(toOrdinal(r.start)-toOrdinal(year))<=maxDistance)
+    terms.every(term=>recordSearchText(r).includes(term))&&Math.abs(toOrdinal(r.start)-toOrdinal(year))<=maxDistance)
     .sort((a,b)=>Math.abs(toOrdinal(a.start)-toOrdinal(year))-Math.abs(toOrdinal(b.start)-toOrdinal(year))||
       (b.importance??3)-(a.importance??3)||a.start-b.start||a.id.localeCompare(b.id));
   const picked=[],usedRegions=new Set(),usedMoments=new Set();
