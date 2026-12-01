@@ -119,9 +119,18 @@ try{
  document.querySelector('#search').dispatchEvent(new window.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
  assert.equal(document.querySelector('#stories-dialog').open,true);
  assert.equal(document.querySelector('#search').value,'water');
- click('#stories-close');await settle();
+ const search=document.querySelector('#search');
+ search.dispatchEvent(new window.CompositionEvent('compositionstart'));
+ search.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true,isComposing:true}));
+ assert.equal(document.querySelector('#stories-dialog').open,true,'Escape during composition should stay with the input method');
+ search.dispatchEvent(new window.CompositionEvent('compositionend'));
+ const escape=new window.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true});
+ search.dispatchEvent(escape);await settle();
+ assert.equal(escape.defaultPrevented,true,'Closing the browser must suppress native search-field clearing');
+ assert.equal(document.querySelector('#stories-dialog').open,false);
+ assert.equal(search.value,'water');
  assert.equal(document.activeElement.id,'browse-stories');
- mark('Search filters in place, opens on Enter, and returns to its control');
+ mark('Search filters in place, opens on Enter, and closes on Escape without losing the query');
 
  input('#search','');
  const originalHash=location.hash;

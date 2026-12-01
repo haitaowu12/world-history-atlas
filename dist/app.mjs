@@ -214,7 +214,7 @@ function render(){
 }
 function renderSearchFeedback(){
  const feedback=$('#search-feedback');feedback.hidden=!state.query;
- feedback.textContent=state.query?(state.lang==='zh'?`${visible.length} 条结果 · ${state.mode==='all'?'全部年代':formatYear(state.year,state.lang)} · 按回车浏览`:`${visible.length} results · ${state.mode==='all'?'all dates':formatYear(state.year,state.lang)} · Enter to browse`):'';
+ feedback.textContent=state.query?(state.lang==='zh'?`${visible.length} 条结果 · ${state.mode==='all'?'全部年代':formatYear(state.year,state.lang)} · 按回车浏览`:`${visible.length} ${visible.length===1?'result':'results'} · ${state.mode==='all'?'all dates':formatYear(state.year,state.lang)} · Enter to browse`):'';
 }
 function countryMatches(query){
  const q=String(query||'').trim().normalize('NFKC').toLocaleLowerCase();
@@ -808,6 +808,13 @@ function wireEvents(){
  $('#visuals-nav').addEventListener('click',()=>visualLibrary.browse());
  positionReadingControls();
  $('#browse-stories').addEventListener('click',openStoryBrowser);$('#stories-close').addEventListener('click',()=>closeStoryBrowser());
+ $('#stories-dialog').addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||event.target!==$('#search')||searchInteraction?.isComposing||event.isComposing||event.keyCode===229)return;
+  // Native search fields clear their text on Escape before the dialog can close.
+  event.preventDefault();
+  event.stopPropagation();
+  closeStoryBrowser();
+ });
  $('#stories-dialog').addEventListener('close',()=>{$('#toolbar-controls-slot').append($('#explorer-controls'));if(storyBrowserSelection)$('#detail h2')?.focus({preventScroll:true});else $('#browse-stories').focus({preventScroll:true});storyBrowserSelection=false;});
  $('#compact-focus').addEventListener('change',e=>{compactFocus=e.target.value;renderCompactChronology();});
  $('#compact-region').addEventListener('change',e=>{compactRegion=e.target.value;if(!periodTracks.some(t=>t.id===compactFocus&&(compactRegion==='across'||t.region===compactRegion)))compactFocus='';renderCompactChronology();});$('#compact-window').addEventListener('change',e=>{compactSpan=Number(e.target.value);renderCompactChronology();$('#compact-window').focus({preventScroll:true});});

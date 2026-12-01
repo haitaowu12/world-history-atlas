@@ -1,8 +1,6 @@
-# V19 / 0.25.0 development candidate
+# V19 / 0.25.0 release
 
-Date: 30 November 2026. Starting Atlas revision: `606251f146c02ca123968795b5d739b98c86652d`.
-
-Status: locally verified development candidate; native browser acceptance remains pending. This document records the candidate, not a production deployment. Firebase remains the live destination. No GitHub Actions were dispatched, run or retried during this work.
+30 November 2026. Starting Atlas revision `606251f146c02ca123968795b5d739b98c86652d`. [World History Atlas on Firebase](https://world-history-atlas-guide.web.app/).
 
 ## Reader-facing changes
 
@@ -22,15 +20,13 @@ Delayed dialog-close events and stale regional requests are guarded so they cann
 
 ### Search, controls and source access
 
-Typing filters in place. Enter, the search button or Browse opens the result dialog. Composition events suppress premature submission; moving the field into the dialog retains its selection. Search results have a live count, phone-size input text remains 16px, and the dialog returns focus to the Browse control.
+Typing filters in place. Enter, the search button or Browse opens the result dialog. The input field keeps its selection when it moves into the dialog. Composition events suppress premature submission. Search results have a live count and phone-size input text remains 16px. Escape closes the dialog, keeps the query and returns focus to Browse.
 
 Small SVG control icons replace selected platform-dependent glyphs. Existing accessible control names remain. Entry source buttons expose the source count and publisher names above the narrative. The established light map, red accents and serif reading typography remain the design basis.
 
-These changes have code and DOM checks. Native keyboard, assistive-technology, touch and rendered-layout acceptance remain separate checks below.
-
 ## New histories and images
 
-The candidate adds four original English/Chinese entries and the 16-minute reading `course-expansion-hc1`:
+V19 adds four original English/Chinese entries and the 16-minute reading `course-expansion-hc1`:
 
 | Entry | Focus |
 | --- | --- |
@@ -39,7 +35,7 @@ The candidate adds four original English/Chinese entries and the 16-minute readi
 | `bangladesh-cyclone-preparedness-1970-1973` | The 1970 cyclone, 1972 programme founding and 1973 partnership. |
 | `indian-ocean-tsunami-warning-2004-2011` | Disaster, system establishment, operation and continuing preparedness. |
 
-The assembled corpus contains **2,091 entries, 278 biographies and 104 readings**. Its **569 image assets illustrate 1,046 unique entries (50.02%)**, meeting the `ceil(2091 / 2) = 1046` half-coverage target. The candidate adds 16 assets: two for the new public-health histories and 14 covering 15 previously unillustrated entries. Champlain’s authored map has a documented connection to both his biography and the separate mapping-history entry. Representative map points and the scope of each cited source are documented. The [historical research record](V19_PUBLIC_HEALTH_RESEARCH.md) explains date disagreements; the [image admission review](V19_IMAGE_REVIEW.md) records exact rights, retrieval limits, small derivatives and exclusions. The [coverage receipt](../dist/data/visual-coverage-v19.json) contains the count and target result.
+The assembled corpus contains **2,091 entries, 278 biographies and 104 readings**. Its **569 image assets illustrate 1,046 unique entries (50.02%)**, meeting the `ceil(2091 / 2) = 1046` half-coverage target. V19 adds 16 assets: two for the new public-health histories and 14 covering 15 previously unillustrated entries. Champlain’s authored map has a documented connection to both his biography and the separate mapping-history entry. Representative map points and the scope of each cited source are documented. The [historical research record](V19_PUBLIC_HEALTH_RESEARCH.md) explains date disagreements; the [image admission review](V19_IMAGE_REVIEW.md) records exact rights, retrieval limits, small derivatives and exclusions. The [coverage receipt](../dist/data/visual-coverage-v19.json) contains the count and target result.
 
 Frozen V18 source records, course stop order, existing image metadata and regional associations are preserved. A V19 successor place-caption catalogue retains all 151 V18 items and adds five Chinese display translations for older entries linked by the new stories. The active presentation adds only those reviewed display fields; original English labels, coordinates, dates and historical content remain unchanged. The V19 builder verifies the frozen inputs, admits only these specific display additions, appends new material and emits separate outputs. The image target gate checks coverage before writing, so an unmet target cannot mutate the active release as a side effect of failure.
 
@@ -51,7 +47,7 @@ No new donor code, prose, translations, coordinates, geometry or media were copi
 
 ## Verification record
 
-The starting revision passed 614 tests. The final candidate passed **665 of 665 tests**, structural validation of all 2,091 entries and map-index freshness checks. The production `--require-target` image-coverage gate and `git diff --check` also passed. Archived correction tests compare their named frozen releases; separate full-record checks carry those preservation guarantees into V19 with only the five reviewed display translations permitted.
+The starting revision passed 614 tests. The release passed **665 of 665 tests**, structural validation of all 2,091 entries and map-index freshness checks. The production `--require-target` image-coverage gate and `git diff --check` also passed. Archived correction tests compare their named frozen releases; separate full-record checks carry those preservation guarantees into V19 with only the five reviewed display translations permitted.
 
 The historical loader's independent parity suite covers 754 boundary/checkpoint years, previous-snapshot outlines, regional supplements, retries, request deduplication, stale completion and passive inspection. This verifies selected-feature parity with the existing model; it does not independently reconstruct the historical borders.
 
@@ -75,10 +71,8 @@ ATLAS_JSDOM_PATH=/tmp/atlas-dom-check/node_modules/jsdom/lib/api.js npm run chec
 
 After a geometry file or recorded selection function changes, run `npm run build:map-index`. The regular `npm run check` rejects a stale index.
 
-### Remaining release gate
+### Browser verification
 
-This session could inspect the existing production layout, but the browser's URL policy blocked the local candidate. No alternate browser or transport was used to bypass that restriction. Firebase deployment access is not connected in this session, so a permitted Firebase preview could not be published for visual acceptance.
+The Firebase preview served the English and Chinese cholera entry at desktop and 390px widths. Browser checks covered the source count and publisher names, the reviewed map caption, People directory Back/Forward, Chinese search input, Escape and focus return, the new guided reading’s first two stops and shared WWII and comparison settings. Map transport failure and retry were exercised with local DOM fixtures. Physical touch, native Chinese input-method composition and screen-reader testing remain unverified.
 
-Before release, use an authorized browser with the candidate on Firebase to verify desktop and phone layouts in both languages, native Chinese composition and Enter behavior, browser Back/Forward, keyboard focus, map failure/retry presentation, source links and new image captions. Publish only to the existing Firebase target after those checks pass. GitHub Actions remain paused through November 2026; candidate commits carry `[skip ci]` and no workflow configuration is changed.
-
-The checked revision is saved on [`improve/atlas-jiangshan-refresh-20261130`](https://github.com/haitaowu12/world-history-atlas/compare/main...improve/atlas-jiangshan-refresh-20261130), with `main` unchanged. The GitHub connection rejected draft pull-request creation with `403 Resource not accessible by integration`, so no pull request has been opened. Pull-request write permission is needed to complete that review step; Firebase deployment access and native browser acceptance remain the separate publishing gate.
+Firebase Hosting serves the tested preview version `f56acca7f368e3ed`. Local checks supplied the release evidence during the November GitHub Actions pause.
