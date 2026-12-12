@@ -47,18 +47,19 @@ test('production Back restoration rebuilds directory state before restoring a pe
 });
 
 test('a queued dialog-close event cannot erase the selection restored by Back',()=>{
- let writes=0,cancellations=0;
+ let writes=0,cancellations=0,focusReturns=0;
  const dialog={open:true,close(){this.open=false;}};
  const context=load(['dismissDialogWithoutUpdate','handleDialogCancel','handleDialogClose'],{
-  $:()=>dialog,suppressDialogClose:0,directorySelection:{kind:'person',id:'old'},setActiveNav:()=>{},updateURL:()=>writes++,
+  $:()=>dialog,suppressDialogClose:0,restoreComparisonFocus:()=>focusReturns++,directorySelection:{kind:'person',id:'old'},setActiveNav:()=>{},updateURL:()=>writes++,
   regionalExplorer:{cancelRestore:()=>cancellations++}
  });
  context.dismissDialogWithoutUpdate();
  context.directorySelection={kind:'person',id:'restored'};
  context.handleDialogClose();
- assert.equal(context.directorySelection.id,'restored');assert.equal(writes,0);assert.equal(cancellations,0);
+ assert.equal(context.directorySelection.id,'restored');assert.equal(writes,0);assert.equal(cancellations,0);assert.equal(focusReturns,0);
  context.handleDialogClose();
  assert.equal(context.directorySelection,null);assert.equal(writes,1,'an ordinary Escape close still updates the map');
+ assert.equal(focusReturns,1,'an ordinary comparison close returns focus');
  assert.equal(cancellations,1,'an ordinary close cancels pending regional work');
 });
 
@@ -82,7 +83,7 @@ function installURLWriter(f){
  Object.assign(f.context,{
   hashFromState:value=>'#'+new URLSearchParams({year:value.year,lang:value.lang}),kind:'all',
   traceForHash:()=>'',sharedMilestone:()=>'',byId:()=>null,personIndex:0,
-  appendSharedMapState:()=>{},warMapActive:false,warFocusActive:false,compactRegion:'across',compactFocus:'',compactSpan:600,
+  appendSharedMapState:()=>{},compareOnMap:false,warMapActive:false,warFocusActive:false,compactRegion:'across',compactFocus:'',compactSpan:600,
   currentViewContext:()=>view
  });
  f.context.regionalExplorer.selection=()=>'';

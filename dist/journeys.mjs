@@ -26,3 +26,16 @@ export const journeys=[
   ]
 }
 ];
+
+// Extra reader path after V19. Keep earlier release catalogues reproducible.
+// The map years are waypoints inside each entry's focus window, not foundation dates.
+export const earlySettlements={
+  id:'settlements-before-cities',
+  title:{en:'How did people settle in one place?',zh:'人们怎样定居下来？'},
+  description:{
+    en:'Read seven landscapes through the evidence of houses, gathering places, waterworks and writing. Try to tell where people lived from where they met.',
+    zh:'从房屋、集会场所、水利工程和文字入手，读懂七处遗址。哪些痕迹能说明人们住在这里，哪些只说明人们在此相聚？'
+  },
+  stops:['jomon-northern-japan','gobekli-tepe','catalhoyuk','kuk','budj-bim','uruk-writing','liangzhu'],
+  mapYears:{'jomon-northern-japan':-12000,'gobekli-tepe':-9000,catalhoyuk:-7000,kuk:-5000,'budj-bim':-4500,'uruk-writing':-3200,liangzhu:-3000}
+};

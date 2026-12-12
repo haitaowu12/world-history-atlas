@@ -10,6 +10,12 @@ An English–Chinese atlas for exploring what was happening in different parts o
 
 *Live interface, 11 November 2026. A light, map-first layout with red accents, readable story cards and regional timelines kept alongside the map.*
 
+## In development · December 2026
+
+**Who fed the city?** Explore Song markets and Cahokia on one map, then slide through the years they share. This branch adds 14 bilingual comparisons, a seven-stop reading on early settlements and a five-round chronology challenge.
+
+[Preview and walkthrough](docs/ATLAS_REVIEW_2026_12_12.md) · [Evidence for each comparison](docs/WORLD_PAIRS.md) · [Collection audit](docs/WORLD_CONTENT_AUDIT.md) · [Jiangshan review](docs/JIANGSHAN_REVIEW_2026_12_12.md)
+
 ## Explore
 
 - **See the wider world.** Choose a year, search across regions and themes, and compare states and dynasties side by side.

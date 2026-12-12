@@ -4,10 +4,14 @@ import {CONTENT_MANIFEST, partitionExpansion, applyEvidenceReviews, applySummary
 import {applyChinaReviews, linkChinaContext} from '../../dist/china-review.mjs';
 import {applySearchUpdate, applyReviewedUpdate} from '../../dist/upstream-intake.mjs';
 import {applyPlaceLabelTranslations} from '../../dist/place-labels.mjs';
+import {applyReaderCorrections} from '../../dist/jiangshan-corrections.mjs';
 
 const root=new URL('../../',import.meta.url);
 export const readAtlasData=file=>JSON.parse(fs.readFileSync(new URL('dist/data/'+file,root),'utf8'));
-export function loadAtlasRecords(manifestFile=CONTENT_MANIFEST,{chinaReviewsFile}={}){
+// Named releases replay exactly. Use loadReaderRecords for the current app,
+// which also applies the post-release historical corrections.
+export const loadReaderRecords=()=>loadAtlasRecords(CONTENT_MANIFEST,{readerCorrections:true});
+export function loadAtlasRecords(manifestFile=CONTENT_MANIFEST,{chinaReviewsFile,readerCorrections=false}={}){
  const manifest=typeof manifestFile==='string'?readAtlasData(manifestFile):manifestFile,chinaManifest=readAtlasData('china-import-manifest.json');
  let library=readAtlasData('china-library.json');
  for(const file of library.placeFiles||[])Object.assign(library,readAtlasData(file.path||file.file));
@@ -24,7 +28,8 @@ export function loadAtlasRecords(manifestFile=CONTENT_MANIFEST,{chinaReviewsFile
  const reviewFile=chinaReviewsFile||manifest.chinaReviewsFile;
  if(reviewFile){const updated=applyChinaReviews(current.events,current.library,readAtlasData(reviewFile));current={...current,...updated};}
  const captions=manifest.placeLabelsFile?readAtlasData(manifest.placeLabelsFile):{items:[]};
- const records=applyChronologyEdits(applySummaryEdits(applyPlaceLabelTranslations([...histories,...current.people,...linkChinaContext(current.events,[...histories,...current.people])],captions),manifest.summaryEditsFile?readAtlasData(manifest.summaryEditsFile):{items:[]}),manifest.chronologyEditsFile?readAtlasData(manifest.chronologyEditsFile):{items:[]});
+ const events=linkChinaContext(current.events,[...histories,...current.people]);
+ const records=applyChronologyEdits(applySummaryEdits(applyPlaceLabelTranslations([...histories,...current.people,...(readerCorrections?applyReaderCorrections(events):events)],captions),manifest.summaryEditsFile?readAtlasData(manifest.summaryEditsFile):{items:[]}),manifest.chronologyEditsFile?readAtlasData(manifest.chronologyEditsFile):{items:[]});
  if(new Set(records.map(record=>record.id)).size!==records.length)throw new Error('Duplicate assembled atlas identity');
  return {manifest,records,people:records.filter(record=>record.kind==='person'),library:current.library,courses:[...readAtlasData('courses.json'),...readAtlasData(manifest.coursesFile)]};
 }

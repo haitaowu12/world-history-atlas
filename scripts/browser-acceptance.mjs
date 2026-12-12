@@ -6,6 +6,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {CONTENT_MANIFEST} from '../dist/content-expansion.mjs';
+import {checkPerspective} from './browser-perspective.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.resolve(process.env.ATLAS_BROWSER_OUTPUT||path.join(root,'browser-evidence'));
@@ -202,6 +203,7 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
   await page.locator('#detail').screenshot({path:path.join(output,'mobile-object-story.png')});
   mark('Narrow bilingual manuscript and object stories fit a 375px viewport');
+  await checkPerspective({page,goto,mark,output});
   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
   mark('Normal browsing has no page exceptions or failed HTTP responses');
   await context.tracing.stop({path:path.join(output,'normal-browsing-trace.zip')});
@@ -224,7 +226,7 @@ try{
   await failureContext.close();
 
   const missingContext=await browser.newContext();const missingPage=await missingContext.newPage();
-  await missingPage.route(url=>url.pathname==='/data/history-media.json',route=>route.fulfill({status:503,body:'Unavailable'}));
+  await missingPage.route(url=>url.pathname==='/data/'+(manifest.mediaFile||'history-media.json'),route=>route.fulfill({status:503,body:'Unavailable'}));
   await missingPage.goto(base+'#year=755&lang=en');await missingPage.waitForFunction(()=>!!window.atlasAPI,{},{timeout:90000});
   await missingPage.locator('#people-nav').click();
   assert.match(await missingPage.locator('.media-catalogue-note').innerText(),/could not load/);

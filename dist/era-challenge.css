@@ -1,0 +1,59 @@
+/* Compare the events, then read the dates of the objects separately. */
+.era-game { --era-ink:#173955; color:var(--ink); max-width:870px; margin:auto; }
+.era-game h2 { font:600 clamp(1.5rem,3.2vw,2rem)/1.18 var(--serif); margin:16px 26px 8px 0; letter-spacing:-.025em; text-wrap:balance; }
+.era-game p { margin:0; max-width:72ch; }
+.era-game .primary-button { min-height:44px; margin:0 0 4px; font-size:.94rem; }
+.era-progress { display:flex; align-items:center; flex-wrap:wrap; column-gap:16px; row-gap:6px; color:var(--era-ink); font-size:.88rem; font-variant-numeric:tabular-nums; padding-right:34px; }
+.era-progress span[aria-hidden] { display:flex; gap:4px; }
+.era-progress i { height:5px; width:18px; background:var(--line); border-radius:3px; }
+.era-progress i.hit { background:var(--era-ink); }
+.era-progress i.miss { background:repeating-linear-gradient(120deg,var(--era-ink) 0 2px,transparent 2px 4px); }
+.era-progress i.now { background:var(--accent); }
+.era-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:18px; }
+.era-option,.era-result { display:flex; flex-direction:column; text-align:left; gap:15px; padding:0 0 15px; min-width:0; color:var(--ink); }
+.era-option { border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+.era-option .era-title { margin:0 14px; }
+.era-option:hover,.era-option:focus-visible { background:var(--surface-soft); border-color:var(--era-ink); }
+.era-game .history-thumbnail { display:block; float:none; width:100%; min-width:0; height:clamp(140px,31vh,270px); margin:0; background:#eff1ef; border-radius:7px 7px 0 0; }
+.era-game .history-thumbnail img { object-fit:contain; }
+.era-game .era-result .history-thumbnail { height:126px; border-radius:4px; }
+.era-title { display:flex; gap:12px; align-items:baseline; font:600 clamp(1.02rem,1.65vw,1.23rem)/1.35 var(--serif); text-wrap:pretty; }
+.era-title b { background:var(--era-ink); color:white; font:600 .8rem/24px var(--sans); border-radius:50%; flex:none; width:24px; text-align:center; }
+.era-date { display:block; margin:0 0 4px; font-size:1rem; color:var(--accent); }
+.era-result small,.era-credits { display:block; font-size:.83rem; line-height:1.55; color:var(--muted); margin-top:6px; }
+.era-credits summary { cursor:pointer; min-height:44px; align-content:center; }
+.era-credits div { margin-bottom:10px; overflow-wrap:anywhere; }
+.era-actions { display:flex; flex-wrap:wrap; gap:0 20px; font-size:.87rem; }
+.era-actions :is(button,a) { display:inline-flex; align-items:center; min-height:44px; padding:0; font-size:inherit; }
+.era-gap { margin:14px 0 16px; }
+.era-gap>div:first-child { display:flex; justify-content:space-between; gap:8px; font-size:.85rem; color:var(--era-ink); }
+.era-scale { background:#e4eaf0; height:10px; position:relative; margin:6px 0 0; border-radius:2px; }
+.era-scale::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(to right,transparent 0 calc(20% - 1px),#fff calc(20% - 1px) 20%); }
+.era-scale span { display:block; height:100%; background:var(--era-ink); border-radius:2px; transform-origin:left; }
+.era-recap { list-style:none; padding:0; margin:16px 0 0; }
+.era-recap li { display:grid; grid-template-columns:5rem 1fr 1fr; gap:10px; border-top:1px solid var(--line); padding:12px 0; }
+.era-recap strong { font-size:.85rem; padding:6px 0; }
+.era-recap button { min-height:44px; padding:5px; text-align:left; background:transparent; color:var(--ink); line-height:1.4; font-size:.93rem; }
+.era-recap button:hover { background:var(--surface-soft); }
+.era-recap b { display:block; color:var(--accent); }
+.era-game:has(.era-recap) p { margin-bottom:14px; }
+@media (max-width:620px) {
+  .era-progress { column-gap:8px; font-size:.81rem; }
+  .era-progress i { width:10px; }
+  .era-options { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .era-option,.era-result { flex-direction:row; align-items:center; padding:9px; gap:10px; }
+  .era-option .era-title { margin:0; display:block; }
+  .era-game .history-thumbnail,.era-game .era-result .history-thumbnail { flex:none; width:clamp(70px,23vw,110px); height:110px; border-radius:4px; }
+  .era-title { display:block; }
+  .era-title b { display:inline-block; margin-right:5px; }
+  .era-result { align-items:flex-start; padding:4px 0; }
+  .era-actions { gap:0 10px; }
+  .era-recap li { grid-template-columns:58px 1fr; gap:2px; }
+  .era-recap strong { grid-row:span 2; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .era-option { transition:background-color .15s,border-color .15s,transform .15s; }
+  .era-option:active { transform:scale(.985); }
+  .era-scale span { animation:era-gap-in 360ms cubic-bezier(.22,.75,.3,1); }
+}
+@keyframes era-gap-in { from { transform:scaleX(0); } to { transform:scaleX(1); } }

@@ -8,7 +8,7 @@ export const SHARED_LAYER_KEYS = Object.freeze([
   'waterways', 'corridors', 'regions', 'occupations'
 ]);
 const HISTORY_KEY = 'atlasNavigation';
-const PANELS = new Set(['atlas', 'people', 'places', 'readings', 'timeline', 'course']);
+const PANELS = new Set(['atlas', 'people', 'places', 'readings', 'timeline', 'course', 'compare', 'pairs']);
 const SORTS = new Set(['regions', 'chronological', 'alphabetical']);
 const SPANS = new Set([300, 600, 1200]);
 

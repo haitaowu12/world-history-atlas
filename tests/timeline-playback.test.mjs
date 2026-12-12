@@ -72,8 +72,9 @@ test('actual visibility listener stops active playback only when the document is
 test('actual reduced-motion preference listener cancels active playback on change',()=>{
  const source=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');
  const listener=source.match(/motionPreference\.addEventListener\('change',[^\n]+/)[0];
- let handler,stops=0;
- const context=vm.createContext({motionPreference:{addEventListener:(name,fn)=>{assert.equal(name,'change');handler=fn;}},reducedMotion:false,stopPlayback:()=>{stops++;}});
+ let handler,stops=0,interruptions=0;
+ const context=vm.createContext({map:{interrupt(){interruptions++;}},motionPreference:{addEventListener:(name,fn)=>{assert.equal(name,'change');handler=fn;}},reducedMotion:false,stopPlayback:()=>{stops++;}});
  vm.runInContext(listener,context);handler({matches:true});assert.equal(context.reducedMotion,true);assert.equal(stops,1);
- handler({matches:false});assert.equal(context.reducedMotion,false);assert.equal(stops,1);
+ assert.equal(interruptions,1);
+ handler({matches:false});assert.equal(context.reducedMotion,false);assert.equal(stops,1);assert.equal(interruptions,1);
 });

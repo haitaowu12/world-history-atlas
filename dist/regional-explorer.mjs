@@ -46,8 +46,10 @@ export function createRegionalExplorer({historyAdditionFile='regional-history-v1
   let button=document.querySelector('#regional-reference-status');if(!enabled()||isChallenge()){button?.remove();return;}
   if(!button){button=document.createElement('button');button.id='regional-reference-status';button.className='map-status-link reference-status';button.dataset.action='regions-browse';document.querySelector('.map-bottomline').insertBefore(button,document.querySelector('#map-method'));}
   const failure=metadataError||failures.size;
-  const historical=excludeModernCountries().size>0;button.dataset.action=historical?'map-evidence':'regions-browse';
-  button.textContent=failure?text('Regional data unavailable · retry ↗','地区资料暂不可用 · 重试 ↗'):historical?text(`US/Canada divisions · ${getState().year} historical view ↗`,`美国／加拿大区划 · ${getState().year}年历史视图 ↗`):getTransform().k<REGIONAL_ZOOM?text('States & provinces · zoom in ↗','州与省区 · 放大查看 ↗'):text('Modern subdivisions · 2022 reference ↗','现代行政边界 · 2022年参照 ↗');
+  const historical=excludeModernCountries().size>0;
+  button.hidden=!failure&&getTransform().k<REGIONAL_ZOOM;
+  button.dataset.action=historical&&!failure?'map-evidence':'regions-browse';
+  button.textContent=failure?text('Regional data unavailable · retry','地区资料暂不可用 · 重试'):historical?text(`US/Canada divisions · ${getState().year}`,`美国／加拿大区划 · ${getState().year}年`):text('Modern divisions · 2022','现代行政区 · 2022年');
  }
  function renderMap(){
   const root=getRoot();if(!root)return;document.querySelector('.map-stage').classList.toggle('regional-focus',!!selectedCountry&&enabled()&&!isChallenge());updateStatus();

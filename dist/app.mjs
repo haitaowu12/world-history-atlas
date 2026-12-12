@@ -1,5 +1,13 @@
+import {locationCaption} from './pair-locations.mjs';
+import {applyReaderCorrections} from './jiangshan-corrections.mjs';
+import {createEraChallenge} from './era-challenge.mjs';
+let eraChallenge;
+import {WORLD_PAIRS} from './world-pairs.mjs';
+import {pairAt,readingChoices} from './perspective.mjs';
+import {pairedReading,pairLibrary,placeBadges,comparisonMap} from './paired-reading.mjs';
+import {createComparison} from './compare.mjs';
 import {installSearchInteractions} from './search-interactions.mjs';
-import {appendSharedMapState,readSharedMapState,boundedIndex,createNavigationHistory,navigationContext} from './navigation-state.mjs?v=1';
+import {appendSharedMapState,readSharedMapState,boundedIndex,createNavigationHistory,navigationContext} from './navigation-state.mjs?v=2';
 import {uiIcon} from './ui-icons.mjs';
 import {renderKnowledgeGraphic} from './knowledge-graphics.mjs?v=1';
 import {readerDateNote,readerFactLines,readerSourceListHTML,readerReviewLimit} from './reader-copy.mjs?v=1';
@@ -10,7 +18,7 @@ import {civilizationOverlaps} from './civilization-tracks.mjs';
 import {periodTracks,chinaTransitions,chinaTransitionSource,chinaCourtSequences} from './period-tracks.mjs?v=2';
 import {warYears,warMapFollowup} from './war-map.mjs';
 import {compactPoliticalTimeline} from './compact-timeline.mjs?v=3';
-import {createAtlasMotion} from './ui-motion.mjs?v=1';
+import {createAtlasMotion} from './ui-motion.mjs?v=2';
 import {timelineStep,playbackDelay} from './timeline-playback.mjs?v=1';
 import {buildReadingCatalog,readingRange} from './reading-catalog.mjs?v=2';
 import {createReadingBrowser} from './reading-browser.mjs?v=3';
@@ -19,7 +27,7 @@ import {installSourceNoteTranslations,sourceNoteHTML} from './source-notes.mjs?v
 import {createAmericasLoader,composeAmericasFeatures,readingStepYear,americasParentLabels} from './americas-history.mjs?v=2';
 import {DEFAULT_LAYERS,selectMapView,restoreMapLayers} from './map-views.mjs?v=2';
 import {applySearchUpdate,applyReviewedUpdate} from './upstream-intake.mjs?v=2';
-import {createRegionalExplorer} from './regional-explorer.mjs?v=28';
+import {createRegionalExplorer} from './regional-explorer.mjs?v=29';
 import {CONTENT_MANIFEST,partitionExpansion,expansionCoverage,applyEvidenceReviews,applySummaryEdits,applyChronologyEdits} from './content-expansion.mjs?v=37';
 import {waterFeatures,corridorFeatures,hydroVisible} from './inherited-geography.mjs';
 import {normalizeMapCollection} from './map-geometry.mjs';
@@ -35,15 +43,15 @@ import {composeHistoricalFeatures,outlineCaption,reviewSchematicName} from './ma
 import {politicalTimelineRecords,politicalTimelineLanes,politicalTimelineLabel} from './political-timeline.mjs?v=2';
 import {recordSearchText,relatedRecords} from './core.mjs';
 import {chinaRoutes} from './china-library.mjs?v=1';
-import {createDiscovery} from './discovery.mjs?v=31';
+import {createDiscovery} from './discovery.mjs?v=32';
 import {createHistoryReferences} from './history-reference.mjs?v=34';
 import {applyChinaReviews,linkChinaContext} from './china-review.mjs?v=2';
 import {MIN_YEAR,MAX_YEAR,REGIONS,THEMES,TIME_ANCHORS,normalizeYear,validYear,addYears,formatYear,formatPeriod,yearFromSlider,sliderFromYear,activeAt,filterRecords,contemporaries,stateFromHash,hashFromState,defaultState,validateRecords,validateNotebook,mergeNotebooks,toOrdinal,fromOrdinal} from './core.mjs';
 import {REGIONAL,KINDS,ERAS,eraAt,midpoint,representativeYear,inferKind,relatedPolityRecords,rankRecords,exactSnapshot,mapCoverage,historicalContextFeatures,featureSourceYear,featureNameAt as nameAtYear,featureCategoryAt,contemporaryFeaturesAt as selectContemporaryFeatures,reviewedIntervalContains,createFrameQueue,previousSnapshot,yearDistance,timeWindow,timelineLanes,eventsNear,greatCircleKm,nearbyHistories,quizScore,safeMapState} from './atlas-model.mjs?v=33';
 import {translations} from './i18n.mjs';
-import {journeys} from './journeys.mjs';
+import {journeys,earlySettlements} from './journeys.mjs?v=2';
 import {addMapLanguage} from './map-language.mjs';
-let searchInteraction;
+let searchInteraction,comparison,featuredPair,showPairs,compareOnMap=false;
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const viewHistory=createNavigationHistory({history,location});
 const initialNavigationContext=viewHistory.current(),directorySnapshots={person:null,place:null};
@@ -76,7 +84,7 @@ const yearFrames=createFrameQueue(year=>setYear(year),callback=>requestAnimation
 const compactViewportQuery=matchMedia('(max-width:900px)');compactViewportQuery.addEventListener('change',()=>{positionReadingControls();if(records.length)renderCompactChronology();});
 const motionPreference=matchMedia('(prefers-reduced-motion:reduce)');
 let reducedMotion=motionPreference.matches;
-motionPreference.addEventListener('change',event=>{reducedMotion=event.matches;if(reducedMotion)stopPlayback();});
+motionPreference.addEventListener('change',event=>{reducedMotion=event.matches;if(reducedMotion){stopPlayback();map?.interrupt();}});
 const uiMotion=createAtlasMotion(motionPreference);
 const t=key=>translations[state.lang][key]||translations.en[key]||key,localized=v=>typeof v==='string'?v:v?.[state.lang]||v?.en||'',regionName=id=>localized(REGIONAL[id]?.name)||id,themeName=id=>themes[id]?.[state.lang==='zh'?1:0]||id,byId=id=>recordIndex.get(id),colorFor=r=>REGIONAL[r.region]?.color||colors[r.theme]||'#6e856e';
 const sourceLink=s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a><small>${esc(s.publisher||'')}</small>${sourceNoteHTML(s,state.lang,esc)}`;
@@ -102,6 +110,8 @@ function currentViewContext(){
   directorySnapshots[entity]=context;return context;
  }
  if(directorySelection){const saved=directorySnapshots[directorySelection.kind];return navigationContext({...saved,panel:directorySelection.kind==='person'?'people':'places',scroll:dialog.scrollTop,directoryScroll:saved?.scroll});}
+ if($('#dialog .comparison, #dialog .compare-picker'))return navigationContext({panel:'compare',scroll:dialog.scrollTop});
+ if($('#dialog .pair-list'))return navigationContext({panel:'pairs',scroll:dialog.scrollTop});
  if($('#reading-catalog'))return navigationContext({panel:'readings',query:$('#reading-query')?.value,region:$('#reading-region')?.value,theme:$('#reading-theme')?.value,minutes:$('#reading-minutes')?.value,scroll:dialog.scrollTop});
  if($('#chronology-region'))return navigationContext({panel:'timeline',region:chronologyRegion,span:chronologySpan,scope:chronologyScope,scroll:dialog.scrollTop});
  const course=$('#dialog [data-action="start-journey"]');
@@ -111,9 +121,9 @@ function currentViewContext(){
 function beginNavigation(){restoreSerial++;activeRestorationKey='';lastRestorationKey='';regionalExplorer?.cancelRestore?.();viewHistory.begin(currentViewContext());}
 function captureNavigationClick(event){
  const target=event.target.closest?.('[data-action],button,[role="button"],#brand-home');if(!target||target.disabled)return;
- const actions=new Set(['select','open-dialog-story','compact-story','discovery-person','discovery-place','discovery-locate','discovery-people','discovery-places','discovery-back','browse-people','browse-places','start-journey','course-chapter','start-reading-chapter','open-route','open-person-milestones','open-course','reading-library','map-territory','territory','territory-story','trace','trace-coordinates','close-detail','close-dialog']);
- const navs=new Set(['explore-nav','people-nav','places-nav','journeys-nav','chronology-nav','chronology-open','brand-home']);
- if(actions.has(target.dataset?.action)||navs.has(target.id)||target.matches('.marker,.territory'))beginNavigation();
+ const actions=new Set(['review-comparison','leave-comparison','visit-pair','compare-pair','pair-library','compare-year','select','open-dialog-story','compact-story','discovery-person','discovery-place','discovery-locate','discovery-people','discovery-places','discovery-back','browse-people','browse-places','start-journey','course-chapter','start-reading-chapter','open-route','open-person-milestones','open-course','reading-library','map-territory','territory','territory-story','trace','trace-coordinates','close-detail','close-dialog']);
+ const navs=new Set(['compare-button','explore-nav','people-nav','places-nav','journeys-nav','chronology-nav','chronology-open','brand-home']);
+ if(actions.has(target.dataset?.action)||navs.has(target.id)||target.matches('.marker,.territory,.map-pair-pin'))beginNavigation();
 }
 function applySharedMapState(hash=location.hash){
  const shared=readSharedMapState(hash,layers,{year:state.year,warYears,focusIds:periodTracks.map(track=>track.id),warFocusAvailable:wartimeContextsAt(wartimeData,state.year).length>0});
@@ -121,6 +131,7 @@ function applySharedMapState(hash=location.hash){
  if(compactFocus&&compactRegion!=='across'&&!periodTracks.some(track=>track.id===compactFocus&&track.region===compactRegion))compactFocus='';
 }
 function updateURL(){const p=new URLSearchParams(hashFromState(state).slice(1));if(kind!=='all')p.set('kind',kind);if(route){p.set('route',route.id);if(routeIndex)p.set('stop',routeIndex);}if(journey){p.set('reading',journey.id);if(journeyIndex)p.set('step',journeyIndex);if(journeyChapter)p.set('chapter',journeyChapter);}if(territorySelection?.properties.contemporary)p.set('country',territorySelection.properties.code);if(territorySelection?.properties.sourceDataset==='cshapes-2.0')p.set('unit',territorySelection.properties.code);if(territorySelection?.properties.role==='division')p.set('division',territorySelection.properties.id);if(directorySelection)p.set(directorySelection.kind,directorySelection.id);if(regionalExplorer?.selection()&&!placeSelection)p.set('regions',regionalExplorer.selection());const trace=traceForHash(placeSelection);if(trace&&!route&&!journey&&!state.entry&&!territorySelection&&!directorySelection)p.set('trace',trace);const milestone=!route&&!journey?sharedMilestone(byId(state.entry),personIndex,state.year):'';if(milestone)p.set('milestone',milestone);appendSharedMapState(p,{layers,warMapActive,warFocusActive,compactRegion,compactFocus,compactSpan});
+ if(compareOnMap&&state.compare.length===2)p.set('compareMap','1');
  if(pendingHistoricalCountry?.year===state.year)p.set('country',pendingHistoricalCountry.code);
  const hash='#'+p.toString(),context=currentViewContext();
  // A later normal write makes an earlier restoration eligible again; an
@@ -143,7 +154,7 @@ function openDialog(html,{wide=false,nav=''}={}){
 function dismissDialogWithoutUpdate(){if($('#dialog').open){suppressDialogClose++;$('#dialog').close();}}
 function handleDialogCancel(){regionalExplorer?.cancelRestore?.();}
 function closeDialog(){handleDialogCancel();directorySelection=null;dismissDialogWithoutUpdate();setActiveNav('explore-nav');updateURL();}
-function handleDialogClose(){if(suppressDialogClose){suppressDialogClose--;return;}handleDialogCancel();directorySelection=null;setActiveNav('explore-nav');updateURL();}
+function handleDialogClose(){if(suppressDialogClose){suppressDialogClose--;return;}if($('#dialog .comparison, #dialog .compare-picker'))restoreComparisonFocus();handleDialogCancel();directorySelection=null;setActiveNav('explore-nav');updateURL();}
 function clearSelection(){directorySelection=null;pendingHistoricalCountry=null;state.entry='';territorySelection=null;placeSelection=null;selected=null;}
 function clearPaths(){personOverview=true;journey=null;journeyChapter='';route=null;routeIndex=0;}
 Object.assign(translations.en,{waterways:'East Asian waterways · zoom in',corridorLayer:'Walls, canals & corridors · zoom in',inheritedSchematic:'Inherited schematic',inheritedGeographyNote:'Inherited waterways and corridors appear when zoomed in. Their source display windows and schematic paths have not all been independently verified.',corridorEvidenceNote:'This source-defined span and schematic line are inherited reference context. They do not establish continuous operation, a surveyed alignment, or a documented personal journey.',expansionCoverage:'Regional reading paths',expansionCoverageNote:'Explore the new regional and social-history batches. Counts describe this collection, not completeness. Source notes distinguish inspected pages, indexed evidence and uncertainty.'});
@@ -197,9 +208,16 @@ function render({mapUpdate=false}={}){
  if(historicalLoader&&layers.view==='history'&&layers.territories&&!historicalLoader.ready(state.year,{includeGhost:layers.ghost})&&!historicalPending.has(historicalRequestKey(state.year,layers.ghost))&&!historicalFailures.has(historicalRequestKey(state.year,layers.ghost)))loadHistoricalGeometry(state.year,{includeGhost:layers.ghost});
  if(americasLoader&&layers.view==='history'&&!americasLoader.ready(state.year)&&!americasPending.has(state.year)&&!americasFailures.has(state.year)){const year=state.year;americasPending.add(year);americasLoader.load(year).then(()=>americasFailures.delete(year)).catch(error=>{console.warn('Dated Americas context unavailable:',error.message);americasFailures.set(year,error.message);}).finally(()=>{americasPending.delete(year);if(state.year===year){restoreDatedDivisionFromURL();render({mapUpdate:true});}});}
  const base=filterRecords(records,state,notebook.saved).filter(r=>kind==='all'||inferKind(r)===kind);visible=rankRecords(base,state.year,state.query);selected=byId(state.entry)||null;
+ showPairs=!challenge&&!warMapActive&&!selected&&!territorySelection&&!placeSelection&&!route&&!journey&&state.mode==='year'&&!state.query&&!state.savedOnly&&state.region==='all'&&state.theme==='all'&&kind==='all';
+ if(state.compare.length!==2||state.mode!=='year'||state.query||state.savedOnly||state.region!=='all'||state.theme!=='all'||kind!=='all'||challenge||warMapActive||route||journey)compareOnMap=false;
+ featuredPair=showPairs?pairAt(WORLD_PAIRS,state.year,byId):null;
+ if(showPairs&&compareOnMap)featuredPair={custom:true,sides:state.compare.map(id=>{
+  const row=byId(id);
+  return {id,name:row.title,place:locationCaption(row,state.lang),period:formatPeriod(row,state.lang),active:activeAt(row,state.year)};
+ })};
  const era=eraAt(state.year);$('#era-title').textContent=localized(era.name);$('#era-question').textContent=localized(era.question);
  $('#map-date').innerHTML=`${Math.abs(state.year).toLocaleString('en-US',{useGrouping:Math.abs(state.year)>=10000})} <span>${state.lang==='zh'?(state.year<0?'公元前':'公元'):(state.year<0?'BCE':'CE')}</span>`;
- uiMotion.update($('#map-date'),state.year,'year');
+ uiMotion.update($('#year-form'),state.year,'year');
  if(!searchInteraction?.isComposing)$('#search').value=state.query;$('#region').value=state.region;$('#theme').value=state.theme;
  for(const mode of ['year','all']){$('#mode-'+mode).classList.toggle('selected',state.mode===mode);$('#mode-'+mode).setAttribute('aria-pressed',String(state.mode===mode));}
  $('#kind-tabs').innerHTML=['all','polity','event','place','person'].map(k=>`<button data-action="kind" data-id="${k}" class="${kind===k?'selected':''}" aria-pressed="${kind===k}">${k==='all'?t('all'):localized(KINDS[k])}</button>`).join('');
@@ -287,15 +305,18 @@ function relatedReading(record){
 }
 function showRelatedReading(id,limit=48){
  const record=byId(id);if(!record)return;const related=relatedRecords(records,record);
- openDialog(`<p class="eyebrow">${t('relatedReading')}</p><h2>${esc(localized(record.title))}</h2><p>${state.lang==='zh'?'沿相互关联的事件、人物与文章继续阅读。关联用于提供历史背景，不代表每条记录发生在同一时间或地点。':'Explore linked events, people and essays. Links provide historical context; they do not imply that every entry shares a date or location.'}</p><p class="library-result-count">${related.length} ${t('records')}</p><div class="library-events">${related.slice(0,limit).map(r=>`<button class="library-event" data-action="open-dialog-story" data-id="${r.id}"><time>${formatPeriod(r,state.lang)}</time><span><strong>${esc(localized(r.title))}</strong><small>${esc(regionName(r.region))} · ${esc(localized(r.location.labelI18n)||r.location.label)}</small></span><b>↗</b></button>`).join('')}</div>${related.length>limit?`<button class="secondary-button" data-action="related-all" data-id="${id}" data-index="${limit+48}">${t('moreEntries')} · ${limit} / ${related.length}</button>`:''}`,{wide:true});
+ openDialog(`<p class="eyebrow">${t('relatedReading')}</p><h2>${esc(localized(record.title))}</h2><p>${state.lang==='zh'?'沿相互关联的事件、人物与文章继续阅读。关联用于提供历史背景，不代表每条记录发生在同一时间或地点。':'Explore linked events, people and essays. Links provide historical context; they do not imply that every entry shares a date or location.'}</p><p class="library-result-count">${related.length} ${t('records')}</p><div class="library-events">${related.slice(0,limit).map(r=>`<button class="library-event" data-action="open-dialog-story" data-id="${r.id}"><time>${formatPeriod(r,state.lang)}</time><span><strong>${esc(localized(r.title))}</strong><small>${esc(regionName(r.region))} · ${esc(locationCaption(r,state.lang))}</small></span><b>↗</b></button>`).join('')}</div>${related.length>limit?`<button class="secondary-button" data-action="related-all" data-id="${id}" data-index="${limit+48}">${t('moreEntries')} · ${limit} / ${related.length}</button>`:''}`,{wide:true});
 }
-function storyCard(r){return `<button class="story-button ${r.id===state.entry?'selected':''}" style="--region-color:${colorFor(r)}" data-action="select" data-id="${r.id}" aria-label="${esc(localized(r.title))}, ${esc(formatPeriod(r,state.lang))}" ${r.id===state.entry?'aria-current="true"':''}>${historyMedia.primary(r.id)?mediaThumbnail(historyMedia.primary(r.id),state.lang,esc):`<span class="story-glyph" aria-hidden="true">${glyphs[inferKind(r)]||'◈'}</span>`}<span class="story-main"><strong class="story-title">${esc(localized(r.title))}</strong><span class="story-period">${esc(formatPeriod(r,state.lang))}</span><span class="story-region"><i class="theme-dot" style="background:${colorFor(r)}"></i>${esc(regionName(r.region))} · ${esc(localized(KINDS[inferKind(r)]))}</span></span><span class="story-arrow" aria-hidden="true">${uiIcon('arrow')}</span></button>`;}
+function storyType(r){
+ return localized(r.summary).trim()===localized(r.title).trim()?(state.lang==='zh'?'编年条目':'Chronicle entry'):localized(KINDS[inferKind(r)]);
+}
+function storyCard(r){return `<button class="story-button ${r.id===state.entry?'selected':''}" style="--region-color:${colorFor(r)}" data-action="select" data-id="${r.id}" aria-label="${esc(localized(r.title))}, ${esc(formatPeriod(r,state.lang))}" ${r.id===state.entry?'aria-current="true"':''}>${historyMedia.primary(r.id)?mediaThumbnail(historyMedia.primary(r.id),state.lang,esc):`<span class="story-glyph" aria-hidden="true">${glyphs[inferKind(r)]||'◈'}</span>`}<span class="story-main"><strong class="story-title">${esc(localized(r.title))}</strong><span class="story-period">${esc(formatPeriod(r,state.lang))}</span><span class="story-region"><i class="theme-dot" style="background:${colorFor(r)}"></i>${esc(regionName(r.region))} · ${esc(storyType(r))}</span></span><span class="story-arrow" aria-hidden="true">${uiIcon('arrow')}</span></button>`;}
 function selectStory(id,{jump=false,focus=true,keepPath=false,fromMap=false}={}){
  const r=byId(id);if(!r)return;closeStoryBrowser(true);stopPlayback();if(!keepPath){clearPaths();endedPerson='';}challenge=null;territorySelection=null;placeSelection=null;
  if(!filterRecords(records,{...state,mode:'all'},notebook.saved).some(x=>x.id===id)||kind!=='all'&&kind!==inferKind(r)){state.region='all';state.theme='all';state.query='';state.savedOnly=false;kind='all';}
  if(jump||!activeAt(r,state.year))state.year=representativeYear(r,snapshotData.snapshots);state.entry=id;personIndex=r.milestones?.length?r.milestones.reduce((best,m,i)=>yearDistance(m.year,state.year)<yearDistance(r.milestones[best].year,state.year)?i:best,0):0;if(r.milestones?.length&&!keepPath)state.year=r.milestones[personIndex].year;render();
  if(focus)focusCurrentSelection(2.7);
- if(!fromMap){
+ if(!fromMap||compactViewportQuery.matches){
   $('.reading-pane').scrollTop=0;$('#detail h2')?.focus({preventScroll:true});
   if(matchMedia('(max-width:900px)').matches)$('.reading-pane').scrollIntoView({block:'start',behavior:'instant'});
  }
@@ -309,16 +330,46 @@ function renderDetail(){
  if(territorySelection){panel.innerHTML=close+territoryDetail(territorySelection);return;}
  if(placeSelection){panel.innerHTML=close+placeDetail(placeSelection);return;}
  const r=selected,inTime=activeAt(r,state.year),related=contemporaries(records,r,state.year,4),facts=readerFactLines(r,state.lang),milestones=r.milestones||[];
- panel.innerHTML=close+`<div class="detail-region">${esc(regionName(r.region))} · ${esc(localized(KINDS[inferKind(r)]))}</div><h2 tabindex="-1">${esc(localized(r.title))}</h2><p class="detail-period">${esc(formatPeriod(r,state.lang))}</p><button class="source-jump source-preview" data-action="read-entry-sources">${uiIcon('source')}<span><strong>${t('readSources')} · ${r.sources.length}</strong><small>${esc([...new Set(r.sources.map(source=>source.publisher).filter(Boolean))].slice(0,3).join(' · '))}</small></span><span aria-hidden="true">↓</span></button>${!inTime?`<div class="selected-outside">${t('outOfTime')} <button class="text-button" data-action="jump-period" data-id="${r.id}">${t('jumpPeriod')}</button></div>`:''}${activePersonStop(milestones[personIndex])}${entryMediaFigures(historyMedia.forRecord(r.id),state.lang,esc)}${renderKnowledgeGraphic(r,state.lang,esc)}${localized(r.summary).trim()!==localized(r.title).trim()?`<p class="detail-body">${esc(localized(r.summary))}</p>`:''}${Array.isArray(facts)&&facts.length?`<section><h3>${t('keyFacts')}</h3><ul class="key-facts">${facts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}<div class="detail-note"><strong>${t('dateContext')}</strong>${esc(readerDateNote(r,state.lang))}</div><div class="detail-actions"><button data-action="save" data-id="${r.id}" aria-pressed="${notebook.saved.includes(r.id)}">${notebook.saved.includes(r.id)?'✓ '+t('saved'):'＋ '+t('save')}</button><button data-action="compare-add" data-id="${r.id}" aria-pressed="${state.compare.includes(r.id)}">${state.compare.includes(r.id)?'✓ '+t('removeCompare'):t('addCompare')}</button><button data-action="trace" data-id="${r.id}">⌖ ${t('tracePlace')}</button>${inferKind(r)==='person'?`<button data-action="discovery-person" data-id="${r.id}">${state.lang==='zh'?'人物关联历史':'Explore this person'} ↗</button>`:''}</div>${milestones.length?`<section class="detail-section"><h3>${t('life')}</h3><p class="location-caption">${state.lang==='zh'?'节点表示选取的生平事件，不据此推断行程。':'Pins mark selected life episodes; no travel route is inferred.'}</p><ol class="milestones">${milestones.map((m,i)=>`<li class="${personIndex===i?'active':''}"><button data-action="milestone" data-id="${r.id}" data-index="${i}"><time>${esc(milestoneDate(m))}</time><strong>${esc(localized(m.title))}</strong><p>${esc(localized(m.description))}</p></button></li>`).join('')}</ol></section>`:''}<section class="detail-section"><h3 id="entry-sources" tabindex="-1">${t('readSources')}</h3>${evidenceHTML(r)}${r.reviewNote?`<p class="location-caption">${esc(localized(r.reviewNote))}</p>`:''}${readerReviewLimit(r,state.lang)?`<p class="location-caption">${esc(readerReviewLimit(r,state.lang))}</p>`:''}${readerSourceListHTML(r,state.lang,sourceLink)}<p class="location-caption">${t('location')}: ${esc(localized(r.location.labelI18n)||r.location.label)}<br>${sourceReviewLabel(r)}</p></section>${relatedReading(r)}<section class="detail-section"><h3>${t('elsewhere')} · ${esc(formatYear(state.year,state.lang))}</h3>${related.map(x=>`<button class="elsewhere-card" data-action="select" data-id="${x.id}"><span><strong>${esc(localized(x.title))}</strong><small>${esc(regionName(x.region))}</small></span><span>↗</span></button>`).join('')||`<p class="location-caption">${t('noElsewhere')}</p>`}</section><section class="detail-section"><label class="note-label" for="story-note">${t('personalNote')} · ${t('noteLimit')}</label><textarea class="note-input" id="story-note" maxlength="3000" data-id="${r.id}" placeholder="${esc(t('noteHint'))}">${esc(notebook.notes[r.id]||'')}</textarea><span class="note-state" id="note-state">${storageOK?t('noteSaved'):t('noteFailed')}</span></section>`;
+ panel.innerHTML=close+`<div class="detail-region">${esc(regionName(r.region))} · ${esc(storyType(r))}</div><h2 tabindex="-1">${esc(localized(r.title))}</h2><p class="detail-period">${esc(formatPeriod(r,state.lang))}</p><button class="source-jump source-preview" data-action="read-entry-sources">${uiIcon('source')}<span><strong>${t('readSources')} · ${r.sources.length}</strong><small>${esc([...new Set(r.sources.map(source=>source.publisher).filter(Boolean))].slice(0,3).join(' · '))}</small></span><span aria-hidden="true">↓</span></button>${!inTime?`<div class="selected-outside">${t('outOfTime')} <button class="text-button" data-action="jump-period" data-id="${r.id}">${t('jumpPeriod')}</button></div>`:''}${activePersonStop(milestones[personIndex])}${entryMediaFigures(historyMedia.forRecord(r.id),state.lang,esc)}${renderKnowledgeGraphic(r,state.lang,esc)}${localized(r.summary).trim()!==localized(r.title).trim()?`<p class="detail-body">${esc(localized(r.summary))}</p>`:''}${Array.isArray(facts)&&facts.length?`<section><h3>${t('keyFacts')}</h3><ul class="key-facts">${facts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}<div class="detail-note"><strong>${t('dateContext')}</strong>${esc(readerDateNote(r,state.lang))}</div><div class="detail-actions"><button data-action="save" data-id="${r.id}" aria-pressed="${notebook.saved.includes(r.id)}">${notebook.saved.includes(r.id)?'✓ '+t('saved'):'＋ '+t('save')}</button><button data-action="compare-add" data-id="${r.id}" aria-pressed="${state.compare.includes(r.id)}">${state.compare.includes(r.id)?'✓ '+t('removeCompare'):t('addCompare')}</button><button data-action="trace" data-id="${r.id}">⌖ ${t('tracePlace')}</button>${inferKind(r)==='person'?`<button data-action="discovery-person" data-id="${r.id}">${state.lang==='zh'?'人物关联历史':'Explore this person'} ↗</button>`:''}</div>${milestones.length?`<section class="detail-section"><h3>${t('life')}</h3><p class="location-caption">${state.lang==='zh'?'节点表示选取的生平事件，不据此推断行程。':'Pins mark selected life episodes; no travel route is inferred.'}</p><ol class="milestones">${milestones.map((m,i)=>`<li class="${personIndex===i?'active':''}"><button data-action="milestone" data-id="${r.id}" data-index="${i}"><time>${esc(milestoneDate(m))}</time><strong>${esc(localized(m.title))}</strong><p>${esc(localized(m.description))}</p></button></li>`).join('')}</ol></section>`:''}<section class="detail-section"><h3 id="entry-sources" tabindex="-1">${t('readSources')}</h3>${evidenceHTML(r)}${r.reviewNote?`<p class="location-caption">${esc(localized(r.reviewNote))}</p>`:''}${readerReviewLimit(r,state.lang)?`<p class="location-caption">${esc(readerReviewLimit(r,state.lang))}</p>`:''}${readerSourceListHTML(r,state.lang,sourceLink)}<p class="location-caption">${t('location')}: ${esc(locationCaption(r,state.lang))}<br>${sourceReviewLabel(r)}</p></section>${relatedReading(r)}<section class="detail-section"><h3>${t('elsewhere')} · ${esc(formatYear(state.year,state.lang))}</h3>${related.map(x=>`<button class="elsewhere-card" data-action="select" data-id="${x.id}"><span><strong>${esc(localized(x.title))}</strong><small>${esc(regionName(x.region))}</small></span><span>↗</span></button>`).join('')||`<p class="location-caption">${t('noElsewhere')}</p>`}</section><section class="detail-section"><label class="note-label" for="story-note">${t('personalNote')} · ${t('noteLimit')}</label><textarea class="note-input" id="story-note" maxlength="3000" data-id="${r.id}" placeholder="${esc(t('noteHint'))}">${esc(notebook.notes[r.id]||'')}</textarea><span class="note-state" id="note-state">${storageOK?t('noteSaved'):t('noteFailed')}</span></section>`;
 }
 function toggleSave(id){notebook.saved=notebook.saved.includes(id)?notebook.saved.filter(x=>x!==id):[...notebook.saved,id];persist();render();if(!storageOK)toast(t('noteFailed'));}
-function toggleCompare(id){if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<2)state.compare.push(id);else{toast(t('compareFull'));showCompare();return;}render();if(state.compare.length===2)showCompare();}
+function toggleCompare(id){if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<2)state.compare.push(id);else{toast(t('compareFull'));showCompare();return;}render();if(state.compare.includes(id))showCompare();}
 function renderReadingStart(){
- const open=!$('#detail').hidden;$('#reading-start').hidden=open;
+ const start=$('#reading-start'),open=!$('#detail').hidden;
+ start.hidden=open;
  $('#browse-stories').textContent=t('browseStories')+' · '+visible.length;
- if(open)return;const regions=new Set(),choices=[];for(const r of visible){if(!regions.has(r.region)){choices.push(r);regions.add(r.region);}if(choices.length===5)break;}
+ if(open){start.dataset.key='';return;}
+ const excluded=featuredPair?.sides.map(side=>side.id)||[];
+ const choices=readingChoices(state.query?visible:visible.filter(r=>localized(r.summary).trim()!==localized(r.title).trim()),excluded);
+ if(choices.length<5)choices.push(...readingChoices(visible,[...excluded,...choices.map(r=>r.id)],5-choices.length));
+ const key=JSON.stringify([compareOnMap,layers.markers,state.lang,state.year,state.query,state.mode,visible.length,showPairs,excluded,choices.map(r=>r.id),state.compare]);
+ // A second pass after the boundary files load must not drop focus on the reader.
+ if(start.dataset.key===key)return;
+ const previous=start.dataset.key;
+ start.dataset.key=key;
  const queryChip=state.query?`<button class="search-chip" data-action="clear-search"><span>${state.lang==='zh'?'搜索：':'Search: '}${esc(state.query)}</span><span aria-hidden="true">×</span><span class="sr-only">${clearSearchLabel()}</span></button>`:'';
- $('#reading-start').innerHTML=`<div class="reading-intro"><h1 tabindex="-1">${state.mode==='year'?(state.lang==='zh'?'此时的故事':'Stories at')+' '+formatYear(state.year,state.lang):t('allTime')}</h1>${queryChip}<p>${state.lang==='zh'?'选择地图上的地点或下列条目，开始阅读。':'Select a place on the map or a story to start reading.'}</p></div>${choices.map(storyCard).join('')}${!choices.length?`<p class="empty-state">${t('empty')}</p>`:''}<button class="text-button" data-action="open-story-browser">${t('browseStories')} · ${visible.length} →</button>`;
+ const heading=state.mode==='year'?(state.lang==='zh'?'此时的故事 · ':'Stories in ')+formatYear(state.year,state.lang):t('allTime');
+ const origins=showPairs&&!compareOnMap&&state.year<-3300?`<button class="origins-link" data-action="start-journey" data-id="${earlySettlements.id}">
+  <strong>${esc(localized(earlySettlements.title))}</strong><span>${state.lang==='zh'?'开始阅读 · 七处遗址':'Follow seven early sites'} ${uiIcon('arrow')}</span></button>`:'';
+ const feature=featuredPair?.custom?comparisonMap({sides:featuredPair.sides,locator:id=>readingMapPreview({stops:[id]}),lang:state.lang,year:state.year,esc,historyMedia,markers:layers.markers}):showPairs?pairedReading({pair:featuredPair,pairs:WORLD_PAIRS,locator:id=>readingMapPreview({stops:[id]}),year:state.year,lang:state.lang,esc,historyMedia,compare:state.compare}):'';
+ const intro=featuredPair?`<h2 class="more-stories">${state.lang==='zh'?'同一时期的更多故事':'More from this time'}</h2>`:
+    `<div class="reading-intro"><h1 tabindex="-1">${heading}</h1>${queryChip}</div>`;
+ start.innerHTML=feature+intro+origins+choices.map(storyCard).join('')+
+   (!choices.length&&!featuredPair?`<p class="empty-state">${t('empty')}</p>`:'')+
+   `<button class="text-button" data-action="open-story-browser">${t('browseStories')} · ${visible.length} →</button>`;
+ if(previous && featuredPair && !timer)uiMotion.reveal(start.querySelector('.pair-feature'),'pair');
+}
+function visitPair(year,direction){
+ if(!WORLD_PAIRS.some(p=>p.year===year))return;
+ if($('#dialog').open)closeDialog();
+ clearSelection();setYear(year);resetMap();
+ $('.reading-pane').scrollTop=0;
+ const target=direction?$('#reading-start [data-direction="'+direction+'"]'):$('#reading-start h1');
+ target?.focus({preventScroll:true});
+ if(!direction&&compactViewportQuery.matches)$('.map-stage').scrollIntoView({block:'start',behavior:'instant'});
+}
+function markSide(side) {
+ for(const item of document.querySelectorAll('.map-pair-pin, .pair-side'))item.classList.toggle('is-linked',item.dataset.side===side);
 }
 function renderCompactChronology(){
  const zh=state.lang==='zh',rowStep=compactViewportQuery.matches?46:34,view=compactPoliticalTimeline(records,{year:state.year,region:compactRegion,span:compactSpan,selectedId:state.entry,focusId:compactFocus});
@@ -362,8 +413,12 @@ function renderMoments(){
 }
 function initializeMap(){
  map=d3.select('#world-map');const defs=map.append('defs'),hatch=defs.append('pattern').attr('id','disputed-hatch').attr('patternUnits','userSpaceOnUse').attr('width',5).attr('height',5).attr('patternTransform','rotate(35)');hatch.append('line').attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',5).attr('stroke','#705d54').attr('stroke-width',1.2);for(const [authority,color] of [['germany','#8c3549'],['axis','#98733d'],['western-allies','#286e81'],['soviet','#70468b'],['japan','#a45826']]){const p=defs.append('pattern').attr('id','occupation-'+authority).attr('patternUnits','userSpaceOnUse').attr('width',7).attr('height',7).attr('patternTransform','rotate(40)');p.append('rect').attr('width',7).attr('height',7).attr('fill',color).attr('fill-opacity',.40);p.append('line').attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',7).attr('stroke',color).attr('stroke-opacity',.95).attr('stroke-width',2);}root=map.append('g');root.append('path').attr('class','ocean-sphere');root.append('path').attr('class','graticule');root.append('g').attr('class','land-layer');root.append('g').attr('class','ghost-layer');territoryLayer=root.append('g');occupationAreaLayer=root.append('g').attr('class','occupation-area-layer');administrativeLayer=root.append('g').attr('class','administrative-layer');root.append('g').attr('class','river-layer');root.append('g').attr('class','inherited-water-layer');root.append('g').attr('class','inherited-water-label-layer');root.append('g').attr('class','inherited-corridor-layer');root.append('g').attr('class','modern-layer');root.append('g').attr('class','disputed-area-layer');root.append('g').attr('class','disputed-layer');labelsLayer=root.append('g').attr('aria-hidden','true');territoryLabelLayer=root.append('g').attr('aria-hidden','true');routeLayer=root.append('g');settlementLayer=root.append('g').attr('class','settlement-layer');markerLayer=root.append('g');occupationPointLayer=root.append('g').attr('class','occupation-point-layer');quizLayer=root.append('g');
+ map.append('g').attr('class','pair-pins');
+ const water=defs.append('radialGradient').attr('id','ocean-ink').attr('r','65%');
+ water.append('stop').attr('stop-color','#e0eef2');
+ water.append('stop').attr('offset','1').attr('stop-color','#b8d3e1');
  projection=d3.geoEqualEarth();path=d3.geoPath(projection);transform=d3.zoomIdentity;
- zoom=d3.zoom().scaleExtent([1,16]).on('zoom',event=>{transform=event.transform;root.attr('transform',transform);renderTerritoryLabels();renderMarkers();renderOccupationPlaces();renderGeographicLabels();renderRoutes();renderChinaMapDetail();renderInheritedGeography();regionalExplorer?.render();renderQuizMap();});
+ zoom=d3.zoom().scaleExtent([1,16]).on('zoom',event=>{transform=event.transform;root.attr('transform',transform);renderMarkers();renderOccupationPlaces();renderRoutes();renderChinaMapDetail();renderInheritedGeography();regionalExplorer?.render();renderQuizMap();});
  map.call(zoom).on('dblclick.zoom',null).on('dblclick',event=>{if(challenge)return;const xy=transform.invert(d3.pointer(event,map.node())),p=projection.invert(xy);if(p&&p.every(Number.isFinite)&&Math.abs(p[1])<=90){stopPlayback();clearPaths();clearSelection();placeSelection={lon:p[0],lat:p[1],label:state.lang==='zh'?'所选地点':'Selected place'};render();}}).on('click',event=>{if(!challenge||challenge.answered||challenge.finished)return;const xy=transform.invert(d3.pointer(event,map.node())),p=projection.invert(xy);if(p&&p.every(Number.isFinite)&&Math.abs(p[1])<=90&&Math.abs(p[0])<=180)guessPlace({lon:p[0],lat:p[1]});});
  map.on('keydown',event=>{if(event.target!==map.node())return;const moves={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]};if(moves[event.key]){event.preventDefault();map.call(zoom.translateBy,moves[event.key][0]/transform.k,moves[event.key][1]/transform.k);}else if(['+','='].includes(event.key)){event.preventDefault();zoomBy(1.5);}else if(event.key==='-'){event.preventDefault();zoomBy(1/1.5);}else if(event.key==='Home'){event.preventDefault();resetMap();}});
  new ResizeObserver(resizeMap).observe($('#map-wrap'));resizeMap();
@@ -372,11 +427,16 @@ function resizeMap(){
  const rect=$('#map-wrap').getBoundingClientRect();if(!rect.width||!rect.height)return;const oldWidth=width,oldHeight=height;width=rect.width;height=rect.height;map.attr('viewBox',`0 0 ${width} ${height}`);projection.fitExtent([[16,22],[width-16,height-22]],{type:'Sphere'});projectionRevision++;
  root.select('.ocean-sphere').attr('d',path({type:'Sphere'}));root.select('.graticule').attr('d',path(d3.geoGraticule10()));root.select('.land-layer').selectAll('path').data(land.features).join('path').attr('class','land').attr('d',path).attr('aria-hidden','true');
  root.select('.river-layer').selectAll('path').data(rivers.features||[]).join('path').attr('class','river').attr('d',path);root.select('.modern-layer').selectAll('path').data(countries.features||[]).join('path').attr('class','modern-border').attr('d',path);
- zoom.extent([[0,0],[width,height]]).translateExtent([[-width,-height],[width*2,height*2]]);const changed=oldWidth!==width||oldHeight!==height;if(changed){map.interrupt();map.call(zoom.transform,d3.zoomIdentity);}renderTerritories();renderGeographicLabels();regionalExplorer?.render();renderMarkers();renderRoutes();renderChinaMapDetail();if(changed&&(state.entry||route||territorySelection||placeSelection))focusCurrentSelection();
+ zoom.extent([[0,0],[width,height]]).translateExtent([[-width,-height],[width*2,height*2]]);const changed=oldWidth!==width||oldHeight!==height;if(changed){map.interrupt();map.call(zoom.transform,d3.zoomIdentity);}renderTerritories();renderMarkers();regionalExplorer?.render();renderRoutes();renderChinaMapDetail();if(changed&&(state.entry||route||territorySelection||placeSelection))focusCurrentSelection();
 }
 function renderGeographicLabels(){
  if(!labelsLayer)return;const labels=[{en:'NORTH AMERICA',zh:'北美洲',lon:-108,lat:47},{en:'SOUTH AMERICA',zh:'南美洲',lon:-62,lat:-20},{en:'AFRICA',zh:'非洲',lon:18,lat:2},{en:'EUROPE',zh:'欧洲',lon:20,lat:58},{en:'ASIA',zh:'亚洲',lon:93,lat:54},{en:'OCEANIA',zh:'大洋洲',lon:137,lat:-24},{en:'Atlantic Ocean',zh:'大西洋',lon:-31,lat:6,ocean:true},{en:'Indian Ocean',zh:'印度洋',lon:76,lat:-18,ocean:true},{en:'Pacific Ocean',zh:'太平洋',lon:-143,lat:0,ocean:true}];
- labelsLayer.selectAll('text').data(layers.labels?labels:[]).join('text').attr('class',d=>d.ocean?'ocean-label':'continent-label').attr('transform',d=>{const a=projection([d.lon,d.lat]);return `translate(${a[0]},${a[1]}) scale(${1/(transform.k||1)})`;}).attr('x',0).attr('y',0).text(d=>d[state.lang]);
+ labelsLayer.selectAll('text').data(layers.labels?labels:[]).join('text').attr('class',d=>d.ocean?'ocean-label':'continent-label').attr('transform',d=>{const a=projection([d.lon,d.lat]);return `translate(${a[0]},${a[1]}) scale(${1/(transform.k||1)})`;}).attr('x',0).attr('y',0).text(d=>d[state.lang])
+ .attr('visibility',d=>{
+  const [x,y]=transform.apply(projection([d.lon,d.lat]));
+  const half=d[state.lang].length*(state.lang==='zh'?7:4.5);
+  return markerLabelBoxes.some(b=>x+half>b.x&&x-half<b.x+b.w&&y+5>b.y&&y-13<b.y+b.h)?'hidden':null;
+ });
 }
 function countryPeriodFeaturesAt(year){return composeCountryPeriodContext(selectCshapesAt(cshapesData,year),territories.features,year);}
 function historicalRequestKey(year,includeGhost=false){return `${year}:${includeGhost?'ghost':'base'}`;}
@@ -529,7 +589,7 @@ function renderTerritories(){
  }else{
   $('#territory-legend').innerHTML=`<div class="legend-heading"><span>${t('mapEntities')}</span><button class="legend-toggle" data-action="legend-toggle" aria-expanded="${$('#territory-legend').classList.contains('legend-expanded')}" aria-label="${state.lang==='zh'?'展开或收起疆域图例':'Expand or collapse territory legend'}">${features.length} ⌄</button></div>`+features.map(f=>`<button data-action="territory" data-id="${f.properties.id}"><i class="legend-swatch ${f.properties.kind==='culture'?'cultural-swatch':''} ${f.properties.visualTreatment==='influence-sphere'?'influence-swatch':''}" style="background:${palette.get(f.properties.id)}"></i>${esc(localized(featureNameAt(f)))}</button>`).join('')+`<p>${t('neutralLand')}</p>`;
  }
- renderTerritoryLabels();renderGeographicLabels();renderChinaMapDetail();
+ renderChinaMapDetail();
 }
 function occupationVisible(){return layers.view==='history'&&layers.territories&&layers.occupations&&!challenge;}
 function renderOccupationAreas(features){
@@ -557,7 +617,7 @@ function showOccupationDetail(id){
 }
 function renderTerritoryLabels(){
  if(!territoryLabelLayer)return;
- const k=transform.k||1,features=layers.territories&&layers.labels&&historicalLoader.ready(state.year)&&!challenge?[...currentMapFeatures().filter(f=>f.properties.role!=='division'&&!f.properties.hideMapLabel),...americasParentLabels(americasLoader?.peek(state.year)||[],d3.geoArea)]:[],boxes=[];
+ const k=transform.k||1,features=layers.territories&&layers.labels&&historicalLoader.ready(state.year)&&!challenge?[...currentMapFeatures().filter(f=>f.properties.role!=='division'&&!f.properties.hideMapLabel),...americasParentLabels(americasLoader?.peek(state.year)||[],d3.geoArea)]:[],boxes=[...markerObstacles];
  const routeStopsForLabels=route?routeStops(route):selected?.milestones?.length?personStops(selected):[],activeStop=route?routeIndex:personIndex;
  for(const [i,s] of routeStopsForLabels.entries()){
   const [x,y]=transform.apply(projection([s.lon,s.lat]));boxes.push({x:x-11,y:y-11,w:22,h:22,routeStopId:s.id});
@@ -571,28 +631,66 @@ function renderTerritoryLabels(){
   const name=localized(featureNameAt(d.f));
   const [sx,sy]=transform.apply(d.point),font=d.priority?13:d.area>.08?12:10.5,w=Math.min(180,name.length*(state.lang==='zh'?font:font*.52)),b={x:sx-w/2,y:sy-9,w,h:18};
   if(sx<-20||sx>width+20||sy<0||sy>height)continue;
-  if(!d.priority&&(d.area*Math.pow(projection.scale()*k,2)<(features.length<30?15:75)||boxes.some(a=>b.x<a.x+a.w+4&&b.x+b.w+4>a.x&&b.y<a.y+a.h&&b.y+b.h>a.y)))continue;
+  if(!d.priority&&((width<550&&k<1.5)||d.area*Math.pow(projection.scale()*k,2)<(features.length<30?15:75)||boxes.some(a=>b.x<a.x+a.w+4&&b.x+b.w+4>a.x&&b.y<a.y+a.h&&b.y+b.h>a.y)))continue;
   boxes.push(b);accepted.push({...d,name,font});
  }
  territoryLabelBoxes=boxes;
  territoryLabelLayer.selectAll('g').data(accepted,d=>d.f.properties.code||d.f.properties.polityId||d.f.properties.id).join(enter=>{const g=enter.append('g');g.append('text').attr('class','territory-label');return g;})
   .attr('transform',d=>`translate(${d.point[0]},${d.point[1]}) scale(${1/k})`).select('text').text(d=>d.name).classed('priority-label',d=>d.priority).style('font-size',d=>`${d.font}px`);
 }
+function renderPairPins(){
+ const layer=map.select('.pair-pins');
+ const points=(!layers.markers||!featuredPair?[]:featuredPair.sides).map((s,i)=>{
+  const r=byId(s.id),[x,y]=transform.apply(projection([r.location.lon,r.location.lat]));
+  const name=localized(s.name),limit=state.lang==='zh'?10:18;
+  return {id:s.id,name:name.length>limit?name.slice(0,limit-1)+'…':name,x,y,i,active:s.active!==false};
+ }).filter(p=>p.active&&p.x>=0&&p.x<=width&&p.y>=0&&p.y<=height);
+ const compact=width<530||!layers.labels;
+ const boxes=placeBadges(points,width,height,compact);
+ points.forEach((p,i)=>p.box=boxes[i]);
+ const nodes=layer.selectAll('g').data(points,p=>p.id).join(enter=>{
+  const g=enter.append('g').attr('class','map-pair-pin').attr('role','button').attr('tabindex',0);
+  g.append('path');g.append('circle').attr('r',5);
+  g.append('rect').attr('rx',15).attr('height',30);
+  g.append('text').attr('class','pin-letter').attr('text-anchor','middle');
+  g.append('text').attr('class','pin-label');
+  return g;
+ });
+ nodes.attr('data-side',p=>p.i).attr('aria-label',p=>'AB'[p.i]+' · '+p.name)
+  .on('click',(e,p)=>{e.stopPropagation();selectStory(p.id,{keepPath:true});})
+  .on('keydown',(e,p)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectStory(p.id,{keepPath:true});}})
+  .on('mouseenter focus',(e,p)=>markSide(String(p.i))).on('mouseleave blur',()=>markSide(null));
+ nodes.select('path').attr('d',p=>`M${p.x},${p.y}L${p.box.x+p.box.w/2},${p.box.y+15}`);
+ nodes.select('circle').attr('cx',p=>p.x).attr('cy',p=>p.y);
+ nodes.select('rect').attr('x',p=>p.box.x).attr('y',p=>p.box.y).attr('width',p=>p.box.w);
+ nodes.select('.pin-letter').attr('x',p=>p.box.x+15).attr('y',p=>p.box.y+19).text(p=>'AB'[p.i]);
+ nodes.select('.pin-label').attr('x',p=>p.box.x+30).attr('y',p=>p.box.y+19).text(p=>compact?'':p.name);
+ return [...boxes,...points.map(p=>({x:p.x-7,y:p.y-7,w:14,h:14}))];
+}
 function renderMarkers(){
- if(!markerLayer)return;const k=transform.k||1,groups=[],source=challenge||warMapActive||!layers.markers?[]:[...visible];if(!warMapActive&&selected&&!source.some(r=>r.id===selected.id)&&!challenge)source.unshift(selected);
+ if(!markerLayer)return;const k=transform.k||1,groups=[],source=challenge||warMapActive||!layers.markers?[]:visible.filter(r=>!featuredPair?.sides.some(s=>s.id===r.id));if(!warMapActive&&selected&&!source.some(r=>r.id===selected.id)&&!challenge)source.unshift(selected);
  for(const r of source){const [x,y]=projection([r.location.lon,r.location.lat]);if(!Number.isFinite(x)||!Number.isFinite(y))continue;const match=groups.find(g=>Math.hypot(g.x-x,g.y-y)*k<(width<600&&k<5?32:22)&&!g.records.some(q=>q.id===state.entry)&&r.id!==state.entry);if(match)match.records.push(r);else groups.push({x,y,records:[r]});}
- markerObstacles=groups.map(g=>{const [x,y]=transform.apply([g.x,g.y]),radius=g.records.length>1?11:7;return {x:x-radius,y:y-radius,w:radius*2,h:radius*2};});
+ markerObstacles=groups.map(g=>{const [x,y]=transform.apply([g.x,g.y]),radius=g.records.length>1?12:7;return {x:x-radius,y:y-radius,w:radius*2,h:radius*2};});
+ const pinBoxes=renderPairPins();
+ markerObstacles.push(...pinBoxes);
+ renderTerritoryLabels();
  const markers=markerLayer.selectAll('g.marker').data(groups,g=>g.records.map(r=>r.id).sort().join('|')).join(enter=>{const g=enter.append('g').attr('class','marker').attr('role','button').attr('tabindex',0);g.append('circle').attr('class','marker-halo');g.append('circle').attr('class','marker-core');g.append('text').attr('class','cluster-count');g.append('text').attr('class','marker-label');return g;});
  markers.attr('transform',g=>`translate(${g.x},${g.y}) scale(${1/k})`).classed('selected',g=>g.records[0].id===state.entry).attr('aria-label',g=>g.records.length>1?`${g.records.length} ${t('cluster')}: ${g.records.slice(0,4).map(r=>shortTitle(r)).join(', ')}`:localized(g.records[0].title)).on('click',(event,g)=>{event.stopPropagation();activateMarker(g);}).on('keydown',(event,g)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activateMarker(g);}}).on('mouseenter',(event,g)=>showTooltip(event,g.records.length>1?`${g.records.length} ${t('cluster')} · ${g.records.slice(0,3).map(shortTitle).join(', ')}`:localized(g.records[0].title))).on('mousemove',(event,g)=>showTooltip(event,g.records.length>1?`${g.records.length} ${t('cluster')}`:localized(g.records[0].title))).on('mouseleave',hideTooltip);
  markers.select('.marker-halo').attr('r',g=>g.records.length>1?17:g.records[0].id===state.entry?18:12).attr('fill',g=>colorFor(g.records[0]));markers.select('.marker-core').attr('r',g=>g.records.length>1?10:g.records[0].id===state.entry?6:4).attr('fill',g=>g.records.length>1?'#2e5b85':g.records[0].id===state.entry?'#8b572e':colorFor(g.records[0]));markers.select('.cluster-count').text(g=>g.records.length>1?g.records.length:'');
- const boxes=[...territoryLabelBoxes,...chinaPlaceLabelBoxes];markers.select('.marker-label').attr('x',10).attr('y',3).text(g=>{if(g.records.length>1||!layers.labels)return '';const r=g.records[0];if(k<1.5&&(r.importance||3)<4&&r.id!==state.entry)return '';if(route&&k<2)return '';const full=shortTitle(r),label=full.length>23?full.slice(0,22)+'…':full,[sx,sy]=transform.apply([g.x,g.y]),b={x:sx+9,y:sy-10,w:label.length*(state.lang==='zh'?10:5.5),h:18};if(boxes.some(a=>b.x<a.x+a.w&&b.x+b.w>a.x&&b.y<a.y+a.h&&b.y+b.h>a.y)&&r.id!==state.entry)return '';boxes.push(b);return label;});markerLabelBoxes=boxes;
+ const boxes=[...territoryLabelBoxes,...chinaPlaceLabelBoxes];markers.select('.marker-label').attr('x',10).attr('y',3).text(g=>{if(g.records.length>1||!layers.labels)return '';const r=g.records[0];if(k<1.5&&((r.importance||3)<4||width<550)&&r.id!==state.entry)return '';if(route&&k<2)return '';const full=shortTitle(r),label=full.length>23?full.slice(0,22)+'…':full,[sx,sy]=transform.apply([g.x,g.y]),b={x:sx+9,y:sy-10,w:label.length*(state.lang==='zh'?10:5.5),h:18};if((b.x<0||b.x+b.w>width||boxes.some(a=>b.x<a.x+a.w&&b.x+b.w>a.x&&b.y<a.y+a.h&&b.y+b.h>a.y))&&r.id!==state.entry)return '';boxes.push(b);return label;});markerLabelBoxes=boxes;
+ renderGeographicLabels();
 }
-function activateMarker(group){hideTooltip();if(group.records.length===1){selectStory(group.records[0].id,{fromMap:true});return;}if(transform.k<7){map.transition().duration(reducedMotion?0:350).call(zoom.transform,d3.zoomIdentity.translate(width*.5,height*.55).scale(Math.min(16,transform.k*2.4)).translate(-group.x,-group.y));}else{openDialog(`<p class="eyebrow">${t('throughTime')}</p><h2>${group.records.length} ${t('cluster')}</h2><div class="notebook-list">${group.records.map(r=>`<div class="notebook-row"><div><strong>${esc(localized(r.title))}</strong><small>${esc(formatPeriod(r,state.lang))}</small></div><button class="secondary-button" data-action="open-dialog-story" data-id="${r.id}">${t('openStory')}</button></div>`).join('')}</div>`);}}
+function activateMarker(group){hideTooltip();if(group.records.length===1){selectStory(group.records[0].id,{fromMap:true});return;}if(transform.k<7){mapMotion(350).call(zoom.transform,d3.zoomIdentity.translate(width*.5,height*.55).scale(Math.min(16,transform.k*2.4)).translate(-group.x,-group.y));}else{openDialog(`<p class="eyebrow">${t('throughTime')}</p><h2>${group.records.length} ${t('cluster')}</h2><div class="notebook-list">${group.records.map(r=>`<div class="notebook-row"><div><strong>${esc(localized(r.title))}</strong><small>${esc(formatPeriod(r,state.lang))}</small></div><button class="secondary-button" data-action="open-dialog-story" data-id="${r.id}">${t('openStory')}</button></div>`).join('')}</div>`);}}
 function showTooltip(event,text){const el=$('#map-tooltip'),rect=$('#map-wrap').getBoundingClientRect();el.textContent=text;el.hidden=false;el.style.left=Math.max(8,Math.min(rect.width-250,event.clientX-rect.left+13))+'px';el.style.top=Math.max(8,Math.min(rect.height-65,event.clientY-rect.top+12))+'px';}
 function hideTooltip(){$('#map-tooltip').hidden=true;}
-function zoomBy(factor){map?.transition().duration(reducedMotion?0:250).call(zoom.scaleBy,factor);}
-function resetMap(){regionalExplorer?.clearMapSelection();map?.transition().duration(reducedMotion?0:400).call(zoom.transform,d3.zoomIdentity);}
-function focusLocation(location,scale=2.8,exact=false){if(!map)return;const [x,y]=projection([location.lon,location.lat]),k=Math.min(9,exact?scale:Math.max(transform.k,scale));map.transition().duration(reducedMotion?0:450).call(zoom.transform,d3.zoomIdentity.translate(width*.5,height*.5).scale(k).translate(-x,-y));}
+function mapMotion(duration){
+ if(!map)return null;
+ map.interrupt();
+ return reducedMotion?map:map.transition().duration(duration).ease(d3.easeCubicOut);
+}
+function zoomBy(factor){mapMotion(250)?.call(zoom.scaleBy,factor);}
+function resetMap(){regionalExplorer?.clearMapSelection();mapMotion(400)?.call(zoom.transform,d3.zoomIdentity);}
+function focusLocation(location,scale=2.8,exact=false){if(!map)return;const [x,y]=projection([location.lon,location.lat]),k=Math.min(9,exact?scale:Math.max(transform.k,scale));mapMotion(480).call(zoom.transform,d3.zoomIdentity.translate(width*.5,height*.5).scale(k).translate(-x,-y));}
 function focusCurrentSelection(scale=2.8){if(isPersonPath()&&personOverview){fitPersonPath();return;}if(territorySelection){const c=featureMetrics(territorySelection).anchor||d3.geoCentroid(territorySelection);focusLocation({lon:c[0],lat:c[1]},scale);return;}if(placeSelection){focusLocation(placeSelection,scale);return;}const r=byId(state.entry),location=route?routeStops(route)[routeIndex]:r?.milestones?.[personIndex]?.location||r?.location;if(location)focusLocation(location,scale);else resetMap();}
 function focusRegion(id){const r=REGIONAL[id];if(!r)return;focusLocation({lon:r.center[0],lat:r.center[1]},r.zoom);}
 function persistLayers(){try{localStorage.setItem('world-history-atlas-layers-v2',JSON.stringify(layers));}catch{}}
@@ -672,7 +770,7 @@ function readingMapPreview(reading){
   const p=d3.geoEqualEarth().fitExtent([[7,7],[253,113]],{type:'Sphere'}),draw=d3.geoPath(p);
   const dots=[];for(const id of reading.stops){const r=byId(id);if(!r)continue;const point=p([r.location.lon,r.location.lat]);if(point.every(Number.isFinite)&&!dots.some(d=>Math.hypot(d[0]-point[0],d[1]-point[1])<4))dots.push(point);}
   graphic=`<path class="reading-map-sphere" d="${draw({type:'Sphere'})}"></path><path class="reading-map-land" d="${draw(land)}"></path>${dots.map(([x,y])=>`<circle class="reading-map-halo" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="5"></circle><circle class="reading-map-point" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.5"></circle>`).join('')}`;
-  readingMapCache.set(reading.id,graphic);
+  if(reading.id)readingMapCache.set(reading.id,graphic);
  }
  const label=state.lang==='zh'?'阅读条目的代表地点，并非旅行路线':'Representative reading locations, not a travel route';
  return `<svg class="reading-map" viewBox="0 0 260 120" role="img" aria-label="${label}">${graphic}</svg>`;
@@ -774,19 +872,22 @@ function showChronology(){
 }
 function setChronologyYear(year){state.year=normalizeYear(year,state.year);clearSelection();render();showChronology();$('#chronology-slider').focus({preventScroll:true});}
 function shiftChronology(direction){const w=timeWindow(state.year,typeof chronologySpan==='number'?chronologySpan||undefined:3000),n=Math.round((toOrdinal(w.end)-toOrdinal(w.start))/2);state.year=fromOrdinal(Math.max(toOrdinal(MIN_YEAR),Math.min(toOrdinal(MAX_YEAR),toOrdinal(state.year)+direction*n)));clearSelection();render();showChronology();document.querySelector(`[data-action="chronology-shift"][data-direction="${direction}"]`)?.focus({preventScroll:true});}
-function showChallengeIntro(){openDialog(`<p class="eyebrow">${t('challenge')}</p><h2>${t('challengeTitle')}</h2><p>${t('challengeIntro')}</p><p>${t('challengeApprox')}</p><div class="button-row"><button class="primary-button" data-action="challenge-start">${t('startChallenge')}</button></div>`,{nav:'challenge-nav'});}
-function startChallenge(){if($('#dialog').open)closeDialog();clearPaths();clearSelection();state.query='';state.region='all';state.theme='all';kind='all';const pool=['angkor','great-zimbabwe','cahokia','mohenjo-daro','teotihuacan','persepolis','caral','nan-madol','timbuktu','gobekli-tepe','quanzhou','rome-imperial-city'].map(byId).filter(Boolean);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}challenge={entries:pool.slice(0,5),index:0,results:[],answered:false,finished:false};state.year=midpoint(challenge.entries[0]);render();resetMap();$('.map-stage').scrollIntoView({block:'start',behavior:'smooth'});}
+function showChallengeIntro(){openDialog(`<p class="eyebrow">${t('challenge')}</p>
+ <h2>${state.lang==='zh'?'哪件事发生得更早？':'Which came first?'}</h2>
+ <p>${state.lang==='zh'?'每轮比较两件事，猜猜先后，再从史料中找出答案。共五轮。':'Choose the earlier event in five rounds. Check the dates and read the evidence after each guess.'}</p>
+ <button class="primary-button" data-action="era-start">${state.lang==='zh'?'开始年代挑战':'Start time challenge'}</button>
+ <h3>${t('challengeTitle')}</h3><p>${t('challengeIntro')}</p><p>${t('challengeApprox')}</p><div class="button-row"><button class="primary-button" data-action="challenge-start">${t('startChallenge')}</button></div>`,{nav:'challenge-nav'});}
+function startChallenge(){if($('#dialog').open)closeDialog();clearPaths();clearSelection();state.query='';state.region='all';state.theme='all';kind='all';const pool=['angkor','great-zimbabwe','cahokia','mohenjo-daro','teotihuacan','persepolis','caral','nan-madol','timbuktu','gobekli-tepe','quanzhou','rome-imperial-city'].map(byId).filter(Boolean);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}challenge={entries:pool.slice(0,5),index:0,results:[],answered:false,finished:false};state.year=midpoint(challenge.entries[0]);render();resetMap();$('.map-stage').scrollIntoView({block:'start',behavior:reducedMotion?'instant':'smooth'});}
 function renderChallenge(){const panel=$('#challenge-panel');panel.hidden=!challenge;$('.map-stage').classList.toggle('challenge-mode',!!challenge);if(!challenge){renderQuizMap();return;}const c=challenge,r=c.entries[c.index],points=c.results.reduce((sum,x)=>sum+x.score,0);let body='';if(c.finished){body=`<h2>${t('challengeComplete')}</h2><div class="challenge-score">${points.toLocaleString()} / ${c.entries.length*1000}</div><p>${t('challengeApprox')}</p>${c.results.map(x=>`<button class="elsewhere-card" data-action="quiz-study" data-id="${x.id}"><span><strong>${esc(shortTitle(byId(x.id)))}</strong><small>${Math.round(x.km).toLocaleString()} km · ${x.score} / 1000</small></span>↗</button>`).join('')}<div class="button-row"><button class="primary-button" data-action="challenge-start">${t('playAgain')}</button></div>`;}else{const result=c.results[c.index];body=`<p class="challenge-progress">${t('round')} ${c.index+1} / ${c.entries.length} · ${t('score')} ${points}</p><h2>${esc(shortTitle(r))}</h2><p>${formatPeriod(r,state.lang)} · ${esc(regionName(r.region))}</p>${c.answered?`<div class="challenge-score">${result.score} / 1000</div><p>${Math.round(result.km).toLocaleString()} km ${t('distance')}</p><p>${esc(localized(r.summary).split(/[。.!?]/)[0])}.</p><a class="text-button" href="${esc(r.sources[0].url)}" target="_blank" rel="noopener noreferrer">${t('viewSource')}</a><div class="button-row"><button class="primary-button" data-action="quiz-next">${c.index===c.entries.length-1?t('finishChallenge'):t('nextRound')}</button></div>`:`<p>${t('challengeHint')}</p><details><summary>${t('keyboardGuess')}</summary><form id="guess-form"><label>${t('latitude')}<input name="lat" type="number" step="any" min="-90" max="90" required aria-label="${t('latitude')}"></label><label>${t('longitude')}<input name="lon" type="number" step="any" min="-180" max="180" required aria-label="${t('longitude')}"></label><button type="submit">${t('submitGuess')}</button></form></details>`}`;}panel.innerHTML=`<button class="detail-close" data-action="quiz-close" aria-label="${t('close')}">×</button>`+body;$('#guess-form')?.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.currentTarget),lat=Number(data.get('lat')),lon=Number(data.get('lon'));if(Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180)guessPlace({lat,lon});});renderQuizMap();}
 function guessPlace(guess){if(!challenge||challenge.answered||challenge.finished)return;const r=challenge.entries[challenge.index],km=greatCircleKm(guess,r.location);challenge.results.push({id:r.id,km,score:quizScore(km),guess,target:r.location});challenge.answered=true;renderChallenge();}
 function nextQuiz(){if(!challenge)return;if(challenge.index===challenge.entries.length-1){challenge.finished=true;renderChallenge();return;}challenge.index++;challenge.answered=false;state.year=midpoint(challenge.entries[challenge.index]);render();resetMap();}
 function renderQuizMap(){if(!quizLayer)return;const result=challenge?.answered&&!challenge.finished?challenge.results[challenge.index]:null,k=transform.k||1;quizLayer.selectAll('path').data(result?[result]:[]).join('path').attr('class','quiz-line').attr('d',d=>path({type:'LineString',coordinates:[[d.guess.lon,d.guess.lat],[d.target.lon,d.target.lat]]}));const points=result?[{...result.guess,type:'guess'},{...result.target,type:'target'}]:[];quizLayer.selectAll('circle').data(points).join('circle').attr('class',d=>'quiz-point '+d.type).attr('cx',d=>projection([d.lon,d.lat])[0]).attr('cy',d=>projection([d.lon,d.lat])[1]).attr('r',6/k).attr('stroke-width',2/k);quizLayer.selectAll('text').data(points).join('text').attr('class','marker-label').attr('x',d=>projection([d.lon,d.lat])[0]+10/k).attr('y',d=>projection([d.lon,d.lat])[1]+4/k).attr('font-size',11/k).attr('stroke-width',3/k).text(d=>d.type==='guess'?t('yourGuess'):t('target'));}
 
-function showCompare(){
-  const choices=state.compare.map(byId).filter(Boolean);
-  let overlap='';
-  if(choices.length===2){const start=Math.max(...choices.map(r=>r.start)),end=Math.min(...choices.map(r=>r.end));overlap=`<p class="comparison-note">${start<=end?`${t('compareAt')}: ${esc(formatPeriod({start,end},state.lang))}.`:t('compareNotAt')+'.'} ${t('compareCaution')}</p>`;}
-  openDialog(`<h2>${t('compareTitle')}</h2><p>${t('compareIntro')}</p>${overlap}<div class="compare-grid">${choices.map(r=>`<section class="compare-column"><p class="eyebrow">${esc(regionName(r.region))}</p><h3>${esc(localized(r.title))}</h3><p class="comparison-year">${esc(formatPeriod(r,state.lang))}</p>${mediaFigures(historyMedia.forRecord(r.id).slice(0,1),state.lang,esc)}<p>${esc(localized(r.summary))}</p><p><strong>${t('dateContext')}</strong><br>${esc(readerDateNote(r,state.lang))}</p>${readerSourceListHTML(r,state.lang,sourceLink)}<button class="text-button" data-action="compare-remove-dialog" data-id="${r.id}">${t('removeCompareAction')}</button></section>`).join('')}${choices.length<2?`<section class="compare-column"><p>${t('compareEmpty')}</p><button class="primary-button" data-action="close-dialog">${t('explore')}</button></section>`:''}</div>`);
+function showCompare(){comparison.show();}
+function restoreComparisonFocus(){
+ if(!$('#dialog').open&&document.activeElement===document.body)$('#compare-button').focus({preventScroll:true});
 }
+function showPairLibrary(){openDialog(pairLibrary(WORLD_PAIRS,featuredPair?.year??state.year,state.lang,esc));}
 function showNotebook(){
   setActiveNav('notebook-nav');
   const ids=[...new Set([...notebook.saved,...Object.keys(notebook.notes).filter(k=>notebook.notes[k].trim())])];
@@ -809,9 +910,12 @@ async function shareView(){updateURL();const url=location.href;try{await navigat
 function filterChanged(){stopPlayback();clearPaths();pendingHistoricalCountry=null;territorySelection=null;placeSelection=null;if(state.entry&&!filterRecords(records,state,notebook.saved).some(r=>r.id===state.entry))state.entry='';if(state.entry&&kind!=='all'&&inferKind(byId(state.entry))!==kind)state.entry='';render();}
 function positionReadingControls(){const strip=$('#journey-strip');const pane=$('.reading-pane');if(compactViewportQuery.matches||isPersonPath()){if(strip.parentElement!==pane)pane.prepend(strip);}else if(strip.parentElement!==$('.map-stage'))$('.map-stage').insertBefore(strip,$('#challenge-panel'));}
 function wireEvents(){
+ for(const type of ['pointerover','pointerout','focusin','focusout'])$('#reading-start').addEventListener(type,event=>{
+  const side=event.target.closest('.pair-side');if(side&&(!event.relatedTarget||!side.contains(event.relatedTarget)))markSide(type.endsWith('out')?null:side.dataset.side);
+ });
  $('#retry-map').addEventListener('click',()=>{historicalFailures.delete(historicalRequestKey(state.year,layers.ghost));render();});
  document.addEventListener('click',captureNavigationClick,true);
- document.addEventListener('keydown',event=>{if(!event.isComposing&&['Enter',' '].includes(event.key)&&event.target.matches?.('.marker,.territory'))beginNavigation();},true);
+ document.addEventListener('keydown',event=>{if(!event.isComposing&&['Enter',' '].includes(event.key)&&event.target.matches?.('.marker,.territory,.map-pair-pin'))beginNavigation();},true);
  $('#visuals-nav').addEventListener('click',()=>visualLibrary.browse());
  positionReadingControls();
  $('#browse-stories').addEventListener('click',openStoryBrowser);$('#stories-close').addEventListener('click',()=>closeStoryBrowser());
@@ -838,12 +942,12 @@ function wireEvents(){
  $('#language').addEventListener('click',async event=>{stopPlayback();const button=event.currentTarget,previous=state.lang,target=previous==='en'?'zh':'en';button.disabled=true;try{if(target==='zh')await ensureChineseSourceNotes();if(state.lang!==previous)return;state.lang=target;applyLanguage();render();}finally{button.disabled=false;}});
  $('#zoom-in').addEventListener('click',()=>zoomBy(1.5));$('#zoom-out').addEventListener('click',()=>zoomBy(1/1.5));$('#zoom-reset').addEventListener('click',resetMap);$('#world-reset').addEventListener('click',()=>{resetMap();state.region='all';render();});
  $('#layer-menu-button').addEventListener('click',()=>{const open=$('#layer-menu').hidden;$('#layer-menu').hidden=!open;$('#layer-menu-button').setAttribute('aria-expanded',String(open));if(open)$('#layer-menu button')?.focus();});
- $('#explore-nav').addEventListener('click',()=>{if($('#dialog').open)closeDialog();challenge=null;render();$('.map-stage').scrollIntoView({block:'start',behavior:'smooth'});});$('#chronology-nav').addEventListener('click',showChronology);$('#chronology-open').addEventListener('click',()=>{chronologyRegion=compactRegion==='across'?'all':compactRegion;chronologySpan=compactSpan;showChronology();});$('#journeys-nav').addEventListener('click',()=>showJourneys('reading'));$('#people-nav').addEventListener('click',showPeople);$('#challenge-nav').addEventListener('click',showChallengeIntro);$('#notebook-nav').addEventListener('click',showNotebook);$('#about-nav').addEventListener('click',showAbout);$('#map-method').addEventListener('click',showMapEvidence);$('#compare-button').addEventListener('click',showCompare);$('#share').addEventListener('click',shareView);
+ $('#explore-nav').addEventListener('click',()=>{if($('#dialog').open)closeDialog();challenge=null;render();$('.map-stage').scrollIntoView({block:'start',behavior:reducedMotion?'instant':'smooth'});});$('#chronology-nav').addEventListener('click',showChronology);$('#chronology-open').addEventListener('click',()=>{chronologyRegion=compactRegion==='across'?'all':compactRegion;chronologySpan=compactSpan;showChronology();});$('#journeys-nav').addEventListener('click',()=>showJourneys('reading'));$('#people-nav').addEventListener('click',showPeople);$('#challenge-nav').addEventListener('click',showChallengeIntro);$('#notebook-nav').addEventListener('click',showNotebook);$('#about-nav').addEventListener('click',showAbout);$('#map-method').addEventListener('click',showMapEvidence);$('#compare-button').addEventListener('click',showCompare);$('#share').addEventListener('click',shareView);
  $('#brand-home').addEventListener('click',event=>{event.preventDefault();stopPlayback();clearPaths();clearSelection();challenge=null;kind='all';state={...defaultState(),lang:state.lang};applyLanguage();render();resetMap();});$('.skip').addEventListener('click',event=>{event.preventDefault();openStoryBrowser();});
  $('#dialog').addEventListener('cancel',handleDialogCancel);$('#dialog').addEventListener('close',handleDialogClose);$('#dialog').addEventListener('click',event=>{if(event.target===$('#dialog')){const r=$('#dialog').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog();}});
  document.addEventListener('change',event=>{const key=event.target.dataset.layer;if(key&&Object.hasOwn(layers,key)){layers[key]=event.target.checked;if(key==='regions')warFocusActive=false;persistLayers();render();}});
  document.addEventListener('error',handleHistoryImageError,true);
- document.addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(!button)return;const id=button.dataset.id,index=Number(button.dataset.index);if(visualLibrary?.handle(button.dataset.action,id)||regionalExplorer?.handle(button.dataset.action,id)||discovery?.handle(button.dataset.action,id)||historyReferences?.handle(button.dataset.action,id))return;switch(button.dataset.action){
+ document.addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(!button)return;const id=button.dataset.id,index=Number(button.dataset.index);if(eraChallenge?.handle(button.dataset.action,id)||visualLibrary?.handle(button.dataset.action,id)||regionalExplorer?.handle(button.dataset.action,id)||discovery?.handle(button.dataset.action,id)||historyReferences?.handle(button.dataset.action,id))return;switch(button.dataset.action){
  case 'open-story-browser':openStoryBrowser();break;
  case 'regional-jump':$('#regional-panel').scrollIntoView({block:'start',behavior:'instant'});$('#regional-heading').focus({preventScroll:true});break;
  case 'compact-period':showCompactPeriod(id);break;
@@ -873,11 +977,11 @@ function wireEvents(){
  case 'export-people':{const url=URL.createObjectURL(new Blob([JSON.stringify(people,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='world-history-people.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break;}
  case 'export-atlas':exportAtlasData();break;
  case 'chronology-library':showChronology();break;
- case 'select':endedPerson='';selectStory(id);break;
+ case 'select':endedPerson='';selectStory(id,{keepPath:button.classList.contains('pair-side')});break;
  case 'course-chapter':startJourney(id,index,button.dataset.chapter);break;
  case 'start-reading-chapter':startJourney(id,0,button.dataset.chapter);break;
  case 'open-dialog-story':closeDialog();clearPaths();state.region='all';state.theme='all';state.query='';state.savedOnly=false;kind='all';endedPerson='';selectStory(id);break;
- case 'close-detail':{clearSelection();clearPaths();render();$('#browse-stories').focus({preventScroll:true});if(matchMedia('(max-width:900px)').matches)$('.map-stage').scrollIntoView({block:'start',behavior:'instant'});break;}
+ case 'close-detail':{clearSelection();clearPaths();render();if(featuredPair)resetMap();$('.reading-pane').scrollTop=0;$('#browse-stories').focus({preventScroll:true});if(matchMedia('(max-width:900px)').matches)$('.map-stage').scrollIntoView({block:'start',behavior:'instant'});break;}
  case 'close-dialog':closeDialog();break;
  case 'browse-all':state.mode='all';resetFilters();break;
  case 'clear-search':{
@@ -899,6 +1003,20 @@ function wireEvents(){
  case 'event-year':{const r=byId(id);if(r){state.year=r.start;state.mode='year';selectStory(id);}break;}
  case 'jump-period':state.mode='year';setYear(midpoint(byId(id)));selectStory(id);break;
  case 'save':toggleSave(id);break;
+ case 'pair-library':showPairLibrary();break;
+ case 'visit-pair':visitPair(Number(id),button.dataset.direction);break;
+ case 'review-comparison':showCompare();break;
+ case 'leave-comparison':compareOnMap=false;render();$('#reading-start h1')?.focus({preventScroll:true});break;
+ case 'compare-pair':if(featuredPair){state.compare=featuredPair.sides.map(s=>s.id);render();showCompare();}break;
+ case 'compare-pick':
+  if(byId(id)&&!state.compare.includes(id)&&state.compare.length<2){state.compare.push(id);render();showCompare();}break;
+ case 'compare-year':{
+  const y=Number(button.dataset.year);if(!validYear(y))break;
+  closeDialog();clearSelection();kind='all';
+  Object.assign(state,{query:'',savedOnly:false,theme:'all',region:'all'});warMapActive=false;compareOnMap=true;
+  setYear(y);resetMap();$('.reading-pane').scrollTop=0;
+  $('.map-stage').scrollIntoView({block:'start',behavior:'instant'});$('#year-input').focus({preventScroll:true});break;
+ }
  case 'compare-add':toggleCompare(id);break;
  case 'compare-remove-dialog':state.compare=state.compare.filter(x=>x!==id);render();showCompare();break;
  case 'start-journey':readingBrowser.remember(id);startJourney(id);break;
@@ -985,6 +1103,8 @@ function restoreViewContext(context=initialNavigationContext){
   }else if(current.kind==='person')discovery.person(current.id);else discovery.place(current.id);
  }else if(target.panel==='people')discovery.showPeople(target);
  else if(target.panel==='places')discovery.showPlaces(target);
+ else if(target.panel==='compare')showCompare();
+ else if(target.panel==='pairs')showPairLibrary();
  else if(target.panel==='readings'){readingBrowser.restoreFilters(target);showJourneys('reading');}
  else if(target.panel==='timeline'){chronologyRegion=target.region;chronologySpan=target.span;chronologyScope=target.scope;showChronology();}
  else if(target.panel==='course'&&readingPaths().some(path=>path.id===target.id))showCourse(target.id);
@@ -992,7 +1112,7 @@ function restoreViewContext(context=initialNavigationContext){
 }
 function resolvePlace(query,year){const q=String(query||'').normalize('NFKC').toLocaleLowerCase();if(!q)return [];return records.filter(r=>recordSearchText(r).includes(q)).sort((a,b)=>(activeAt(b,year)?1:0)-(activeAt(a,year)?1:0)||a.start-b.start);}
 function restoreDatedDivisionFromURL(){const id=new URLSearchParams(location.hash.slice(1)).get('division');if(id&&/^americas-(usa|can)-division-\d+$/.test(id)){const feature=americasLoader?.peek(state.year).find(f=>f.properties.id===id);if(feature){territorySelection=feature;placeSelection=null;state.entry='';}}}
-function readURL(){directorySelection=null;pendingHistoricalCountry=null;endedPerson='';state=stateFromHash(location.hash,records);const extra=safeMapState(location.hash);kind=extra.kind;route=resolveRoute(extra.route)||null;routeIndex=route?boundedIndex(new URLSearchParams(location.hash.slice(1)).get('stop'),route.stops.length):0;const p=new URLSearchParams(location.search);if(!location.hash&&p.size){state.year=normalizeYear(p.get('year'),state.year);state.lang=p.get('lang')==='zh'?'zh':'en';const r=byId(p.get('person'))||resolvePlace(p.get('person')||p.get('place'),state.year)[0];if(r)state.entry=r.id;}const hp=new URLSearchParams(location.hash.slice(1));for(const key of ['person','place']){const value=hp.get(key)||(!location.hash?p.get(key):null);if(value){const entity=resolveDirectoryEntity(key,value);if(entity){directorySelection={kind:key,id:entity.id};if(!route)state.entry='';}}}journey=route?null:readingPaths().find(j=>j.id===hp.get('reading'))||null;journeyChapter='';if(journey){const range=readingRange(journey,hp.get('chapter'));journeyChapter=range.id;journeyIndex=boundedIndex(hp.get('step'),range.end,range.start,range.start);state.entry=journey.stops[journeyIndex];state.mode='year';state.year=journey.year??readingStepYear(journey,byId(state.entry),activeAt(byId(state.entry),state.year)?state.year:midpoint(byId(state.entry)));}const unit=hp.get('unit');if(unit){territorySelection=selectCshapesAt(cshapesData,state.year).find(f=>f.properties.sourceDataset==='cshapes-2.0'&&f.properties.code===unit)||null;if(territorySelection)state.entry='';}const requestedView=hp.get('view');if(['history','reference'].includes(requestedView))layers=selectMapView(layers,requestedView);const r=byId(state.entry);if(r?.milestones?.length){personIndex=r.milestones.reduce((best,m,i)=>yearDistance(m.year,state.year)<yearDistance(r.milestones[best].year,state.year)?i:best,0);if(!route&&!journey)personIndex=milestoneFromHash(hp.get('milestone'),r,state.year,personIndex);}restoreHistoricalCountryFromURL();const trace=traceFromHash(hp.get('trace'));if(trace&&!state.entry&&!territorySelection&&!route&&!journey&&!directorySelection&&!hp.has('division')&&!hp.has('regions'))placeSelection={...trace,label:state.lang==='zh'?'所选地点':'Selected place'};applySharedMapState();}
+function readURL(){directorySelection=null;pendingHistoricalCountry=null;endedPerson='';state=stateFromHash(location.hash,records);const extra=safeMapState(location.hash);kind=extra.kind;route=resolveRoute(extra.route)||null;routeIndex=route?boundedIndex(new URLSearchParams(location.hash.slice(1)).get('stop'),route.stops.length):0;const p=new URLSearchParams(location.search);if(!location.hash&&p.size){state.year=normalizeYear(p.get('year'),state.year);state.lang=p.get('lang')==='zh'?'zh':'en';const r=byId(p.get('person'))||resolvePlace(p.get('person')||p.get('place'),state.year)[0];if(r)state.entry=r.id;}const hp=new URLSearchParams(location.hash.slice(1));compareOnMap=state.compare.length===2&&hp.get('compareMap')==='1';for(const key of ['person','place']){const value=hp.get(key)||(!location.hash?p.get(key):null);if(value){const entity=resolveDirectoryEntity(key,value);if(entity){directorySelection={kind:key,id:entity.id};if(!route)state.entry='';}}}journey=route?null:readingPaths().find(j=>j.id===hp.get('reading'))||null;journeyChapter='';if(journey){const range=readingRange(journey,hp.get('chapter'));journeyChapter=range.id;journeyIndex=boundedIndex(hp.get('step'),range.end,range.start,range.start);state.entry=journey.stops[journeyIndex];state.mode='year';state.year=journey.year??readingStepYear(journey,byId(state.entry),activeAt(byId(state.entry),state.year)?state.year:midpoint(byId(state.entry)));}const unit=hp.get('unit');if(unit){territorySelection=selectCshapesAt(cshapesData,state.year).find(f=>f.properties.sourceDataset==='cshapes-2.0'&&f.properties.code===unit)||null;if(territorySelection)state.entry='';}const requestedView=hp.get('view');if(['history','reference'].includes(requestedView))layers=selectMapView(layers,requestedView);const r=byId(state.entry);if(r?.milestones?.length){personIndex=r.milestones.reduce((best,m,i)=>yearDistance(m.year,state.year)<yearDistance(r.milestones[best].year,state.year)?i:best,0);if(!route&&!journey)personIndex=milestoneFromHash(hp.get('milestone'),r,state.year,personIndex);}restoreHistoricalCountryFromURL();const trace=traceFromHash(hp.get('trace'));if(trace&&!state.entry&&!territorySelection&&!route&&!journey&&!directorySelection&&!hp.has('division')&&!hp.has('regions'))placeSelection={...trace,label:state.lang==='zh'?'所选地点':'Selected place'};applySharedMapState();}
 function resolveDirectoryEntity(kind,value){
  if(!discovery||!value)return null;const index=kind==='person'?discovery.index.personById:discovery.index.placeById;
  return index.get(value)||(kind==='person'?discovery.searchPeople(value):discovery.searchPlaces(value))[0]||null;
@@ -1011,7 +1131,7 @@ async function inspectAtlasAsync({year=state.year,place}={}){
  finally{
   adoptHistoricalGeometry();
   // An API read may finish a visible request, but never changes its navigation.
-  if(root?.node()?.isConnected&&layers.view==='history'&&layers.territories&&historicalLoader.ready(state.year))renderTerritories();
+  if(root?.node()?.isConnected&&layers.view==='history'&&layers.territories&&historicalLoader.ready(state.year)){renderTerritories();renderTerritoryLabels();}
  }
  return inspectAtlas({year:y,place});
 }
@@ -1074,7 +1194,7 @@ async function init(){try{
  const baseline=applyChinaReviews(eventChunks.flat(),chinaData,chinaReviews);chinaData=applySearchUpdate(baseline.library,searchUpdate);
  const reviewed=applyReviewedUpdate(baseline.events,people,chinaData,reviewedUpdate);const followup=applyReviewedUpdate(reviewed.events,reviewed.people,reviewed.library,followupUpdate);const latest=applyReviewedUpdate(followup.events,followup.people,followup.library,latestUpdate);
  const visualReviewed=expansionManifest.chinaReviewsFile?applyChinaReviews(latest.events,latest.library,await loadJSON('./data/'+expansionManifest.chinaReviewsFile)):latest;
- people=latest.people;chinaData=visualReviewed.library;chinaEvents=linkChinaContext(visualReviewed.events,[...histories,...people]);chinaSettlements=settlementChunks.flat();routes.push(...chinaRoutes(chinaData,chinaManifest));
+ people=latest.people;chinaData=visualReviewed.library;chinaEvents=applyReaderCorrections(linkChinaContext(visualReviewed.events,[...histories,...people]));chinaSettlements=settlementChunks.flat();routes.push(...chinaRoutes(chinaData,chinaManifest));
  [chinaContextIndex,cshapesData]=await Promise.all([loadJSON('./data/china-context-index-v7.json'),loadJSON('./data/cshapes-periods-v7.geojson')]);cshapesData=normalizeMapCollection(cshapesData,d3.geoArea);chinaContextLoader=createChinaContextLoader(chinaContextIndex,async file=>normalizeMapCollection(await loadJSON('./data/'+file),d3.geoArea));
  // Phase metadata remains available for period guides; retired polygons are never loaded.
  const countryLayers=contemporaryData.layers.filter(layer=>layer.role==='countries'||layer.file.startsWith('contemporary-world'));
@@ -1091,13 +1211,15 @@ async function init(){try{
  records=applyChronologyEdits(applySummaryEdits(applyPlaceLabelTranslations([...histories,...people,...chinaEvents],placeLabels),summaryEdits),chronologyEdits);recordIndex=new Map(records.map(r=>[r.id,r]));people=people.map(person=>recordIndex.get(person.id));const errors=validateRecords(records);if(errors.length)throw new Error(errors.slice(0,3).join('; '));if(!window.d3||land.type!=='FeatureCollection')throw new Error('The map renderer or land geometry is unavailable.');
 
  try{mediaCatalog=await loadJSON('./data/'+(expansionManifest.mediaFile||'history-media.json'));historyMedia=createHistoryMedia(mediaCatalog);}catch(error){mediaLoadFailed=true;console.warn('Historical images unavailable:',error.message);}
+ eraChallenge=createEraChallenge({openDialog,byId,lang:()=>state.lang,historyMedia,esc});
+ comparison=createComparison({getState:()=>state,records,byId,openDialog,regionName,historyMedia,esc,t,sourceLink,sourceReviewLabel,pairs:WORLD_PAIRS});
  visualLibrary=createVisualLibrary({catalog:mediaCatalog,records,getLanguage:()=>state.lang,regions:REGIONS,regionName,openDialog,openStory:id=>{closeDialog();selectStory(id);},escape:esc});
  discovery=createDiscovery({media:historyMedia,mediaLoadFailed,library:chinaData,manifest:chinaManifest,settlements:chinaSettlements,records,people,regions:REGIONAL,byId,getState:()=>state,openDialog,escape:esc,openStory:id=>{closeDialog();selectStory(id);},openRoute,openPlace:location=>{closeDialog();stopPlayback();clearPaths();clearSelection();placeSelection=location;render();focusLocation(location,4);},onNavigate:selection=>{directorySelection=selection;updateURL();}});
  historyReferences=createHistoryReferences({library:chinaData,manifest:chinaManifest,records,routes,eras:ERAS,regions:REGIONAL,getState:()=>state,openDialog,escape:esc,openRoute,browsePeriod:period=>{closeDialog();clearPaths();clearSelection();state.mode='year';state.region=period.region||'all';state.theme='all';state.query='';state.savedOnly=false;kind='all';state.year=normalizeYear(period.year||period.start);render();resetMap();}});
 
  americasIndex=await loadJSON('./data/americas-history.json');americasLoader=createAmericasLoader(americasIndex,async file=>normalizeMapCollection(await loadJSON('./data/'+file),d3.geoArea));
  const readingAnchors=await loadJSON('./data/reading-map-anchors.json');for(const course of courses)if(readingAnchors.paths[course.id])course.mapYears={...course.mapYears,...readingAnchors.paths[course.id].years};
- readingCatalog=buildReadingCatalog(journeys,courses,recordIndex);readingBrowser=createReadingBrowser({paths:readingPaths,getLanguage:()=>state.lang,openDialog,escape:esc,regionName,regions:REGIONS,themeNames:themes,mapPreview:readingMapPreview});
+ readingCatalog=buildReadingCatalog([...journeys,earlySettlements],courses,recordIndex);readingBrowser=createReadingBrowser({paths:readingPaths,getLanguage:()=>state.lang,openDialog,escape:esc,regionName,regions:REGIONS,themeNames:themes,mapPreview:readingMapPreview});
  readURL();await sourceNotesReady;if(state.lang==='zh')await ensureChineseSourceNotes();try{const raw=localStorage.getItem('world-history-atlas-notebook-v1');if(raw)notebook=validateNotebook(JSON.parse(raw),records);const savedLayers=JSON.parse(localStorage.getItem('world-history-atlas-layers-v2')||'{}');layers=restoreMapLayers(savedLayers);}catch{storageOK=false;}
  applySharedMapState();
  if(territorySelection?.properties.contemporary)layers=selectMapView(layers,'history');

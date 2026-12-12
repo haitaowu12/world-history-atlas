@@ -1,3 +1,4 @@
+import {locationCaption} from './pair-locations.mjs';
 import {normalizeSearch, searchTerms} from './search-text.mjs';
 // Civil chronology: negative years are BCE; positive years are CE. There is no year zero.
 export const MIN_YEAR = -13000;
@@ -41,7 +42,7 @@ export function sliderFromYear(year) {
 export const activeAt = (record, year) => validYear(year) && validYear(record?.start) && validYear(record?.end) && record.start <= year && record.end >= year;
 const searchTextCache = new WeakMap();
 export function recordSearchText(record) {
-  if (!searchTextCache.has(record)) searchTextCache.set(record, normalizeSearch([record.id,record.title?.en,record.title?.zh,record.summary?.en,record.summary?.zh,record.location?.label,record.location?.labelI18n?.en,record.location?.labelI18n?.zh,record.name?.en,record.name?.zh,...(record.aliases||[])].filter(Boolean).join(' ')));
+  if (!searchTextCache.has(record)) searchTextCache.set(record, normalizeSearch([record.id,record.title?.en,record.title?.zh,record.summary?.en,record.summary?.zh,record.location?.label,record.location?.labelI18n?.en,locationCaption(record,'zh'),record.name?.en,record.name?.zh,...(record.aliases||[])].filter(Boolean).join(' ')));
   return searchTextCache.get(record);
 }
 export function filterRecords(records, state, saved = []) {
