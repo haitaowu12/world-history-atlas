@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {loadAtlasRecords,loadReaderRecords,loadReaderMedia,readAtlasData} from '../scripts/lib/atlas-records.mjs';
+import {loadAtlasRecords,loadFieldRecords,loadReaderMedia,readAtlasData} from '../scripts/lib/atlas-records.mjs';
 import {activeAt,filterRecords,validateRecords} from '../dist/core.mjs';
 import {fieldCourses,fieldFiles,fieldMediaFile} from '../dist/field-edition.mjs';
 import {scenes,fieldContext} from '../dist/field-guide.mjs';
@@ -13,7 +13,7 @@ import {createHistoryMedia,auditHistoryMedia} from '../dist/history-media.mjs';
 import {journeys,earlySettlements} from '../dist/journeys.mjs';
 import {buildReadingCatalog,filterReadings} from '../dist/reading-catalog.mjs';
 
-const base=loadAtlasRecords(),{manifest,records,courses,people}=loadReaderRecords();
+const base=loadAtlasRecords(),{manifest,records,courses,people}=loadFieldRecords();
 const additions=fieldFiles.flatMap(readAtlasData);
 const byId=new Map(records.map(r=>[r.id,r]));
 const languages=['en','zh'];

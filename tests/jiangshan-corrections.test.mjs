@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fieldFiles} from '../dist/field-edition.mjs';
-import {loadAtlasRecords,loadReaderRecords,readAtlasData} from '../scripts/lib/atlas-records.mjs';
+import {loadAtlasRecords,loadFieldRecords,readAtlasData} from '../scripts/lib/atlas-records.mjs';
 import {applyReaderCorrections} from '../dist/jiangshan-corrections.mjs';
 import {relatedRecords,validateRecords} from '../dist/core.mjs';
 import {localizedSourceNote} from '../dist/source-notes.mjs';
 
 const frozen=loadAtlasRecords().records;
-const live=loadReaderRecords().records;
+const live=loadFieldRecords().records;
 const byId=new Map(live.map(row=>[row.id,row]));
 const canal='china-event-sui-006', temple='china-landmark-375', cities='china-landmark-467';
 

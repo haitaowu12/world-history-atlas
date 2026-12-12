@@ -1,0 +1,772 @@
+[
+  {
+    "id": "cotton-fibre",
+    "title": {
+      "en": "Whose cotton was worth growing?",
+      "zh": "谁的棉花值得种？"
+    },
+    "shortTitle": {
+      "en": "A farmer’s choice in Dharwar",
+      "zh": "达尔瓦尔农户的选择"
+    },
+    "start": 1840,
+    "end": 1880,
+    "region": "south-asia",
+    "theme": "exchange",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 15.46,
+      "lon": 75.01,
+      "label": "Dharwar district, western India, around present-day Dharwad",
+      "labelI18n": {
+        "en": "Dharwar district, western India, around present-day Dharwad",
+        "zh": "印度西部达尔瓦尔地区，今达尔瓦德一带"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "A grower in Dharwar could separate local Kumta cotton from its seeds with a foot roller. Colonial officials wanted farmers to grow the New Orleans variety, whose fibres clung to the seeds under the same roller. Farmers had to carry their harvest to merchants who controlled the imported machinery.\n\nRainfall made a difference, too. In 1847–48 the south-west monsoon failed and the American variety produced almost no cotton. The local variety thrived on later rain. Officials wanted long fibres for mills. Families also had to think about the cost of cleaning the cotton, seed for cattle and room for food crops.",
+      "zh": "达尔瓦尔的农户用脚踏滚轴就能给本地的库姆塔棉去籽。换上殖民官员推广的新奥尔良棉，纤维紧紧附在棉籽上。农户只好把收成运到掌握进口轧棉机的商人那里。\n\n连降雨的早晚也左右着选择。1847至1848年，西南季风雨没来，美国品种几乎绝收，本地棉却靠后来的雨水长得很好。官员想给纱厂供应长纤维，农家还要盘算轧棉费用、喂牲口的棉籽，以及留下多少地种口粮。"
+    },
+    "dateNote": {
+      "en": "1840–1880 is the period covered by the district study. The rainfall comparison concerns the 1847–48 season.",
+      "zh": "1840至1880年是这项地区研究的范围。两种棉花受降雨影响的对比取自1847至1848年这个种植季。"
+    },
+    "relatedIds": [
+      "cotton-thread",
+      "cotton-mills",
+      "cotton-atlantic"
+    ],
+    "sources": [
+      {
+        "title": "Cotton, climate and colonialism in Dharwar, western India, 1840–1880",
+        "publisher": "Sandip Hazareesingh · Journal of Historical Geography",
+        "url": "https://oro.open.ac.uk/30685/12/Hazareesingh-final.pdf#page=1",
+        "evidenceNote": "The account compares ginning tools, transport, monsoon timing and cultivators’ responses, including the contrasting 1847–48 crops.",
+        "evidenceNoteZh": "研究比较了轧棉工具、运输、季风时间和农户的反应，并记述两种棉花在1847至1848年的不同收成。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Role of Dharwad in the Socio Economic Reconstruction of North Karnataka · pp. 5–6",
+        "publisher": "Anil Mudbidri · Centre for Multi-disciplinary Development Research, Monograph 16",
+        "url": "https://cmdr.ac.in/wp-content/uploads/monographs/Mono-16.pdf#page=6",
+        "evidenceNote": "The local history records experimental farms, seed purchases and five ginning houses by September 1843. Its account of growing prosperity reflects a different assessment of the programme.",
+        "evidenceNoteZh": "当地史料记载试验农场、购种安排，以及截至1843年9月设立的五处轧棉厂。作者对计划带来繁荣的评价与农户的经历形成对照。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SA2"
+      ],
+      "sourceReview": "Compared project records and a district environmental history, distinguishing export priorities from household risk.",
+      "reviewLimit": {
+        "en": "The comparison comes from one district. A single difficult season cannot predict yields everywhere or explain every household’s choice.",
+        "zh": "材料来自一个地区。一个不利的种植季无法说明各地棉花的产量或每户人家的选择。"
+      }
+    }
+  },
+  {
+    "id": "cotton-thread",
+    "title": {
+      "en": "Why spin before the dew dries?",
+      "zh": "为什么趁露水未干纺纱？"
+    },
+    "shortTitle": {
+      "en": "Dhaka’s fine spinners",
+      "zh": "达卡的细纱纺工"
+    },
+    "start": 1851,
+    "end": 1851,
+    "region": "south-asia",
+    "theme": "knowledge",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 23.81,
+      "lon": 90.41,
+      "label": "Dhaka and surrounding muslin-producing communities, Bengal",
+      "labelI18n": {
+        "en": "Dhaka and surrounding muslin-producing communities, Bengal",
+        "zh": "孟加拉地区的达卡及周边细棉布产地"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "An 1851 account of Dhaka muslin takes us inside a spinner’s workbasket. There is a roll of local cotton, a slender iron spindle, a piece of shell set in clay and a little chalk for the fingers. The spinner rests the spindle tip in the shell. One hand turns it while the other draws out fibres.\n\nThe women described in the account saved the finest work for the damp hours of early morning. In dry air, some spun over a shallow dish of water. A piece of cloth could bring together several families’ work, from cleaning cotton to spinning yarn and weaving it.",
+      "zh": "1851年的一篇达卡细棉布报道，带我们看见纺纱人的小篮子。一卷本地棉、一根细铁纺锤、一片嵌在泥里的贝壳，还有一点抹在手指上的白垩粉。纺工把锤尖支在贝壳凹处，一手转动纺锤，另一手抽出棉纤维。\n\n报道中的女工把最精细的活儿留给空气湿润的清晨。天气干燥时，有人就在一浅盘水上方纺纱。从清棉、纺纱到织布，一匹布有时凝聚了几户人家的劳动。"
+    },
+    "dateNote": {
+      "en": "The map year dates the report published on 11 October 1851. The craft had a much longer history.",
+      "zh": "图上年份指1851年10月11日刊出的报道。这门手艺的历史远比这更长。"
+    },
+    "relatedIds": [
+      "cotton-fibre",
+      "cotton-loom",
+      "china-song-textile-households"
+    ],
+    "sources": [
+      {
+        "title": "The Economist · 11 October 1851, “The Spinning”",
+        "publisher": "The Economist · vol. 9, issue 424, digitized issue",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/The_Economist_1851-10-11-_Vol_9_Iss_424_%28IA_sim_economist_1851-10-11_9_424%29.pdf#page=15",
+        "evidenceNote": "The report describes women working with a weighted spindle, shell and chalk. It notes the use of a water dish in dry conditions. The account is an observer’s description.",
+        "evidenceNoteZh": "报道描述女工使用配重纺锤、贝壳和白垩粉，空气干燥时还用到水盘。这篇文章反映的是观察者的视角。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Muslin",
+        "publisher": "Banglapedia · Asiatic Society of Bangladesh",
+        "url": "https://en.banglapedia.org/index.php/Muslin",
+        "evidenceNote": "The entry locates production in Dhaka and its surrounding districts and describes cooperation among families in cleaning, spinning and weaving.",
+        "evidenceNoteZh": "条目给出达卡城内外的生产地点，说明各家如何在清棉、纺纱和织布环节协作。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SA2"
+      ],
+      "sourceReview": "Read the 1851 report alongside Banglapedia’s regional account. Did not repeat the periodical’s claim that skill was innate.",
+      "reviewLimit": {
+        "en": "The report gives no spinner’s own words. Its description cannot establish that every workshop followed one routine.",
+        "zh": "报道没有记录纺工本人的讲述，无法据此认定每处作坊都按同一套日程劳动。"
+      }
+    }
+  },
+  {
+    "id": "cotton-loom",
+    "title": {
+      "en": "A flower that grows on the loom",
+      "zh": "织机上长出的花"
+    },
+    "shortTitle": {
+      "en": "Jamdani near Dhaka",
+      "zh": "达卡附近的贾姆达尼织艺"
+    },
+    "start": 2012,
+    "end": 2013,
+    "region": "south-asia",
+    "theme": "culture",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 23.79,
+      "lon": 90.54,
+      "label": "Rupganj, Narayanganj District, near Dhaka, Bangladesh",
+      "labelI18n": {
+        "en": "Rupganj, Narayanganj District, near Dhaka, Bangladesh",
+        "zh": "孟加拉国达卡附近纳拉扬甘杰县鲁普甘杰"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Look at the edge of a flower on a length of jamdani, a sheer figured cotton muslin. A ground thread crosses the cloth. A second, shorter thread passes through only the part of the warp where a petal belongs. By changing its reach from one row to the next, the weavers build a curve as they weave the cloth.\n\nWho keeps this skill alive? In 2012 an association representing weavers and helpers in three areas near Dhaka put its support for heritage recognition in writing. Its members wanted the recognition to help sustain their profession.",
+      "zh": "看一看轻薄的贾姆达尼提花细棉布上，一朵花的边缘。底纬横贯整幅布，另一段短短的花纬只穿过花瓣所在的那几根经线。织工逐行改变花纬跨过的宽度，布面织出来时，花瓣的弧线也渐渐成形。\n\n谁在传承这门手艺？2012年，代表达卡附近三个地区织工和助手的协会，写下了支持申报非物质文化遗产的声明。成员们希望获得认可后，这门行当能够延续下去。"
+    },
+    "dateNote": {
+      "en": "The association signed on 24 March 2012. UNESCO inscribed the tradition in 2013. Both dates concern recognition.",
+      "zh": "协会于2012年3月24日签署声明。联合国教科文组织于2013年将这门技艺列入名录。两个年份都与申遗有关。"
+    },
+    "relatedIds": [
+      "cotton-thread",
+      "cotton-pattern",
+      "taquile-textile-transmission"
+    ],
+    "sources": [
+      {
+        "title": "Jamdani · Living Traditions, pp. 353–354",
+        "publisher": "Bangladesh inventory submitted to UNESCO",
+        "url": "https://ich.unesco.org/doc/src/18731-EN.pdf?v=1357808770#page=7",
+        "evidenceNote": "Technical descriptions explain how a short supplementary weft forms a motif between passes of the ground weft. The accounts describe several tools.",
+        "evidenceNoteZh": "技术记录说明如何在底纬穿梭之间用短花纬织出纹样。不同记述提到多种工具。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Consent of the Jamdani Shilpa Community",
+        "publisher": "Jamdani Shilpa Community · UNESCO nomination 00879",
+        "url": "https://ich.unesco.org/doc/src/18730.pdf#page=2",
+        "evidenceNote": "The association identifies Rupganj, Sonargaon and Siddhirganj and states what its representatives hoped the nomination would bring.",
+        "evidenceNoteZh": "协会在声明中列出鲁普甘杰、索纳尔冈和锡迪尔甘杰三个地方，并陈述代表们对申遗的期望。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Traditional art of Jamdani weaving",
+        "publisher": "UNESCO · Intangible Cultural Heritage",
+        "url": "https://ich.unesco.org/en/RL/traditional-art-of-jamdani-weaving-00879?lang=en",
+        "evidenceNote": "The indexed listing records the 2013 inscription and identifies the Dhaka area. The nomination documents supply the detailed evidence.",
+        "evidenceNoteZh": "名录的检索文本载明2013年入选，并指出达卡一带的产地。具体工艺和团体声明见申报文件。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "indexed-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SA3"
+      ],
+      "sourceReview": "Compared the inventory descriptions with the association’s written consent and the indexed UNESCO listing.",
+      "reviewLimit": {
+        "en": "The curve is a teaching example. An inscription date cannot supply the date when the first jamdani was woven.",
+        "zh": "花瓣弧线是教学示例。列入名录的日期无法说明第一匹贾姆达尼织物的年代。"
+      }
+    }
+  },
+  {
+    "id": "cotton-pattern",
+    "title": {
+      "en": "How many places can fit on one bedcover?",
+      "zh": "一条床罩能装下多少地方？"
+    },
+    "shortTitle": {
+      "en": "A quilt for the Dutch market",
+      "zh": "销往荷兰的绗缝床罩"
+    },
+    "start": 1720,
+    "end": 1720,
+    "region": "south-asia",
+    "theme": "culture",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 13.08,
+      "lon": 80.27,
+      "label": "Coromandel Coast, southeastern India, represented near Chennai",
+      "labelI18n": {
+        "en": "Coromandel Coast, southeastern India, represented near Chennai",
+        "zh": "印度东南部科罗曼德尔海岸，以金奈附近为代表点"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Step back from the flowers on a quilted cotton hanging made on the Coromandel Coast around 1720. Across more than two metres of cloth, the whole design takes the shape of a carpet. Come closer and European and Indian floral designs share the surface. Painters used areas that resisted dye to help keep the colours apart.\n\nThe Metropolitan Museum of Art identifies a Dutch market for this palampore. Compare another hanging in the Royal Ontario Museum, also from southeast India. Its imagery draws on Japanese designs. How far would a single flower get you in identifying where either cloth was made?",
+      "zh": "退后几步，看看约1720年科罗曼德尔海岸出产的一幅绗缝棉布。两米多宽的布面上，花纹的整体布局像一张地毯。走近些，又能看到欧洲和印度的花卉图案交织在一起。画工利用局部防染，让相邻色块保持分明。\n\n大都会艺术博物馆把这件可作床罩或壁挂的织物归为销往荷兰的产品。再看皇家安大略博物馆收藏的另一幅印度东南部挂布，上面的图案却借鉴了日本风格。只凭一朵花，能判断出布是在哪里做的吗？"
+    },
+    "dateNote": {
+      "en": "About 1720 is the museum’s estimate for the quilt. The second hanging dates to about 1725–1750 and appears here for comparison.",
+      "zh": "约1720年是馆方对绗缝织物的断代。用作对照的另一幅挂布约制于1725至1750年。"
+    },
+    "relatedIds": [
+      "coromandel-painted-cotton-workshops",
+      "cotton-islands",
+      "cotton-fustat",
+      "china-ming-porcelain-workshops"
+    ],
+    "sources": [
+      {
+        "title": "Quilted palampore for the Dutch market · 2026.237",
+        "publisher": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/930371",
+        "evidenceNote": "The catalogue describes the carpet-like arrangement, mixed floral sources, painting and resist dyeing. It gives a size of 253.4 × 241.3 cm.",
+        "evidenceNoteZh": "馆藏说明介绍地毯式布局、不同来源的花卉纹样、手绘和防染工艺，尺寸为253.4 × 241.3厘米。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "The Cloth that Changed the World · wall or bed hanging 963.13",
+        "publisher": "Royal Ontario Museum",
+        "url": "https://www.rom.on.ca/sites/default/files/2024-11/thecloththatchangedtheworld_largeprintguide_en.pdf",
+        "evidenceNote": "The label for 963.13 identifies Japanese influence, southeast Indian manufacture and a Western market, probably Dutch. The buyer remains unknown.",
+        "evidenceNoteZh": "编号963.13的展签指出图像受日本影响，产地在印度东南部，面向西方市场，可能销往荷兰。买主身份不详。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SA2"
+      ],
+      "sourceReview": "Compared two furnishing textiles and kept the museums’ distinct levels of certainty about destination.",
+      "reviewLimit": {
+        "en": "A design can travel separately from the fabric. The regional pin does not locate either workshop or identify an individual painter.",
+        "zh": "图案可以独立于布匹流传。地图只标产区，无法确定具体作坊或画工。"
+      }
+    }
+  },
+  {
+    "id": "cotton-islands",
+    "title": {
+      "en": "What makes a cloth a family treasure in Sulawesi?",
+      "zh": "在苏拉威西，一块布怎样成为传家宝？"
+    },
+    "shortTitle": {
+      "en": "Toraja ceremonial cloth",
+      "zh": "托拉查人的仪式用布"
+    },
+    "start": 1900,
+    "end": 1925,
+    "region": "southeast-asia",
+    "theme": "culture",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": -2.98,
+      "lon": 119.9,
+      "label": "Toraja highlands, Sulawesi, Indonesia",
+      "labelI18n": {
+        "en": "Toraja highlands, Sulawesi, Indonesia",
+        "zh": "印度尼西亚苏拉威西岛托拉查高地"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Two herders drive long-horned buffalo through a gate into a round enclosure. Look beyond them and circles repeat along the border. Toraja makers in Sulawesi combined stamping and painting on handwoven cotton to make this mawa. Families valued such cloths in ceremonies marking birth, fertility or death.\n\nSome cottons imported from India could become mawa too. One made in western India for Sulawesi carries a Dutch East India Company stamp and patterns borrowed from Indian silk weaving. The buffalo cloth came from local hands. What the two shared was a place in Toraja life.",
+      "zh": "两个牧人把长角水牛赶过大门，进入圆形围栏。再往外看，一圈圈圆纹沿着布边铺开。苏拉威西岛的托拉查工匠在手织棉布上盖印、绘画，制成这件称为 mawa 的织物。家族珍藏这类布，在与出生、生育或死亡有关的仪式上使用。\n\n有些从印度运来的棉布也能成为 mawa。为苏拉威西市场制作的一件印度西部棉布，盖有荷兰东印度公司的印记，花纹却借自印度丝织品。水牛图由本地工匠制作。这两块来历不同的布，都在托拉查人的生活中占有一席之地。"
+    },
+    "dateNote": {
+      "en": "The Powerhouse dates its buffalo cloth to 1900–1925. The imported example belongs to the eighteenth or nineteenth century.",
+      "zh": "澳大利亚动力博物馆将水牛纹织物定为1900至1925年。用作对照的进口织物属于18或19世纪。"
+    },
+    "relatedIds": [
+      "cotton-pattern",
+      "cotton-fustat",
+      "batavia-company-capital",
+      "taquile-textile-transmission"
+    ],
+    "sources": [
+      {
+        "title": "Mawa textile by Toraja people · A10704",
+        "publisher": "Powerhouse Collection",
+        "url": "https://collection.powerhouse.com.au/object/170568",
+        "evidenceNote": "The object description identifies the herders, buffalo, border and techniques. Its notes describe local ceremonial uses and the value of some imported Indian cloth.",
+        "evidenceNoteZh": "藏品说明记述牧人、水牛、边饰与制作技法，并提及本地的仪式用途，以及部分印度进口棉布在当地的地位。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "The Cloth that Changed the World · Toraja maa’ imitating patola",
+        "publisher": "Royal Ontario Museum",
+        "url": "https://www.rom.on.ca/sites/default/files/2024-11/thecloththatchangedtheworld_largeprintguide_en.pdf",
+        "evidenceNote": "A separate exhibition label identifies a western Indian cotton for Sulawesi, patterned after woven silk and stamped by the Dutch East India Company.",
+        "evidenceNoteZh": "另一件展品的说明指出，这块仿丝织纹样的棉布产于印度西部，销往苏拉威西，并带有荷兰东印度公司印记。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SE3"
+      ],
+      "sourceReview": "Compared a locally made mawa with an earlier western Indian cotton for Sulawesi. The Coromandel example in the preceding chapter has a separate market.",
+      "reviewLimit": {
+        "en": "A shared ceremonial name gives no evidence of a shared workshop. The two examples do not establish the practices of every Toraja family.",
+        "zh": "同为仪式用布，不足以证明出自同一作坊。两个例子也无法代表每个托拉查家族的惯例。"
+      }
+    }
+  },
+  {
+    "id": "cotton-atlantic",
+    "title": {
+      "en": "What the cotton scales meant to Patsey",
+      "zh": "棉花过秤，对帕齐意味着什么？"
+    },
+    "shortTitle": {
+      "en": "The scales at Bayou Bœuf",
+      "zh": "伯夫河畔的秤"
+    },
+    "start": 1850,
+    "end": 1853,
+    "region": "north-america",
+    "theme": "exchange",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 30.97,
+      "lon": -92.23,
+      "label": "Bayou Bœuf area, Avoyelles Parish, Louisiana, United States",
+      "labelI18n": {
+        "en": "Bayou Bœuf area, Avoyelles Parish, Louisiana, United States",
+        "zh": "美国路易斯安那州阿沃耶尔堂区伯夫河一带"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "At the end of a day picking cotton, enslaved people carried their baskets to the gin house. Solomon Northup remembered approaching the scales in fear. A person’s speed could become the next day’s minimum. Patsey picked so skilfully that, in Northup’s account, their enslaver expected twice as much from her as from him. Falling short meant risking a beating.\n\nCompare the names in his account with the 1850 census page for Edwin Epps. The census names the enslaver. Those he enslaved appear as numbered lines. Northup’s account gives one of those workers a voice and tells us about others, including Patsey.",
+      "zh": "一天的采棉劳动结束，被奴役的人提着篮子来到轧棉房。所罗门·诺瑟普回忆，走近秤时，他心里满是恐惧。一个人采得快，当天的成绩就可能成为以后的最低定额。帕齐采棉熟练，按诺瑟普的说法，奴隶主给她定下的采棉量是他本人的两倍。达不到定额就可能挨打。\n\n再看看1850年人口普查中埃德温·埃普斯所在的那一页。表上写出了奴隶主的姓名，被他奴役的人却只占一行行编号。诺瑟普的回忆让我们听见其中一人的声音，也让我们认识了帕齐等人。"
+    },
+    "dateNote": {
+      "en": "The interval links the October 1850 census page to the 1853 publication of Northup’s narrative. He described recurring work over a longer period.",
+      "zh": "时间范围从1850年10月的人口普查表到1853年诺瑟普回忆录出版。他描述的劳动在更长时间里反复发生。"
+    },
+    "relatedIds": [
+      "cotton-mills",
+      "cotton-lowell",
+      "liverpool-slavery-port-infrastructure",
+      "virginia-racial-slavery"
+    ],
+    "sources": [
+      {
+        "title": "Twelve Years a Slave · chapter XII",
+        "publisher": "Solomon Northup, 1853 · Library of Congress",
+        "url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/twelveyearsslave00nort/twelveyearsslave00nort.pdf#page=183",
+        "evidenceNote": "Northup describes individual picking quotas, Patsey’s skill and the fear of punishment at weighing. His comparison applies to the people he knew.",
+        "evidenceNoteZh": "诺瑟普记述每人的采棉定额、帕齐的熟练程度，以及过秤时对惩罚的恐惧。比较限于他所熟悉的人。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Slave Inhabitants in the Parish of Avoyelles, State of Louisiana · 1850",
+        "publisher": "US National Archives · DocsTeach",
+        "url": "https://docsteach.org/document/slave-inhabitants-avoyelles/",
+        "evidenceNote": "The archive identifies the page listing Epps, also spelled Eppes, and associates one unnamed entry with Northup. The record does not name Patsey.",
+        "evidenceNoteZh": "档案馆指出这页上有埃普斯的姓名，亦拼作 Eppes，并将一条未署名记录与诺瑟普联系起来。表上没有写出帕齐的姓名。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Edwin Epps House · National Register documentation",
+        "publisher": "National Park Service",
+        "url": "https://npgallery.nps.gov/GetAsset/dcd8c1a4-f886-4675-bb1a-44462ada3c01",
+        "evidenceNote": "The historic description places the original plantation house by Bayou Bœuf and documents its relocation. The map gives only a regional marker.",
+        "evidenceNoteZh": "历史建筑档案指出原种植园宅屋位于伯夫河畔，并记载了建筑迁移经过。地图只标出大致区域。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "NA3"
+      ],
+      "sourceReview": "Read chapter XII against the census description and checked regional geography against the record of the relocated Epps house.",
+      "reviewLimit": {
+        "en": "Northup witnessed these conditions. His account cannot substitute for Patsey’s own testimony or trace a particular bale to a mill.",
+        "zh": "诺瑟普亲历了这种劳动环境。他的记述无法替代帕齐本人的证言，也无法追踪某一包棉花最终送往哪家工厂。"
+      }
+    }
+  },
+  {
+    "id": "cotton-mills",
+    "title": {
+      "en": "When the cotton stopped, who spoke for the mill hands?",
+      "zh": "棉花供应中断时，谁代表纺织工人发言？"
+    },
+    "shortTitle": {
+      "en": "Manchester’s cotton crisis",
+      "zh": "曼彻斯特的棉荒"
+    },
+    "start": 1862,
+    "end": 1862,
+    "region": "europe",
+    "theme": "exchange",
+    "kind": "event",
+    "importance": 4,
+    "location": {
+      "lat": 53.48,
+      "lon": -2.24,
+      "label": "Manchester, historic Lancashire, England",
+      "labelI18n": {
+        "en": "Manchester, historic Lancashire, England",
+        "zh": "英格兰历史上的兰开夏郡曼彻斯特"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "When the American Civil War disrupted raw cotton supplies, mill families in Lancashire lost work. In July 1862 members of Parliament debated how to fund relief. One speaker urged workers to ask for help without shame. A shortage of fibre had become a question of who would pay to feed families.\n\nOn 31 December a meeting at Manchester’s Free Trade Hall backed Abraham Lincoln’s emancipation policy. Supporting emancipation and needing the mills to reopen could pull people in different directions. Read the address as evidence of what that meeting endorsed. Who else would you need to hear from to understand the whole district?",
+      "zh": "美国内战打乱了原棉供应，兰开夏郡许多工人失去了纺织厂的工作。1862年7月，英国议员讨论如何筹措救济款。一位发言者劝工人放心求助，无须感到羞耻。缺少棉花，让人不得不问，谁来出钱，帮这些家庭填饱肚子？\n\n12月31日，曼彻斯特自由贸易大厅的一场集会支持林肯的解放奴隶政策。支持解放奴隶与盼望工厂尽快复工，可能使人陷入两难。集会通过的文告让我们知道与会者赞成什么。若想了解整个地区的意见，还需要听谁的声音？"
+    },
+    "dateNote": {
+      "en": "The markers are the Commons debate of 24 July and the Manchester meeting of 31 December 1862. The supply crisis lasted beyond that year.",
+      "zh": "两个时间点分别是1862年7月24日的下院辩论和12月31日的曼彻斯特集会。原料供应危机延续到此后数年。"
+    },
+    "relatedIds": [
+      "cotton-atlantic",
+      "cotton-fibre",
+      "cotton-bombay",
+      "liverpool-slavery-port-infrastructure"
+    ],
+    "sources": [
+      {
+        "title": "House of Commons · second reading, 24 July 1862",
+        "publisher": "UK Parliament · Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1862/jul/24/second-reading",
+        "evidenceNote": "The debate records opinions on borrowing for relief, the blockade, job loss and the stigma workers faced when asking for assistance.",
+        "evidenceNoteZh": "辩论记载议员对借款救济、封锁、失业，以及工人在求助时受到的偏见所持的意见。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Myth, Manchester, and the Battle of British Public Opinion during the American Civil War",
+        "publisher": "David Brown · University of Manchester Research Explorer",
+        "url": "https://research.manchester.ac.uk/en/publications/myth-manchester-and-the-battle-of-british-public-opinion-during-t/",
+        "evidenceNote": "The abstract dates the Free Trade Hall address and explains why historians dispute how far the speakers represented British workers.",
+        "evidenceNoteZh": "摘要给出自由贸易大厅集会的日期，并说明历史学家为何对发言者在多大程度上代表英国工人存在争议。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-abstract"
+      },
+      {
+        "title": "Henry W. Lord to William H. Seward · 16 September 1864",
+        "publisher": "Abraham Lincoln Papers · Library of Congress",
+        "url": "https://tile.loc.gov/storage-services/service/mss/mal/363/3637200/3637200.pdf#page=1",
+        "evidenceNote": "The American consul recalls reporting the proceedings of Manchester workers in a letter sent on 1 January 1863. This is his later recollection.",
+        "evidenceNoteZh": "美国领事回忆，自己曾在1863年1月1日写信报告曼彻斯特工人的集会情况。这是他事后的追述。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "EU3"
+      ],
+      "sourceReview": "Compared a parliamentary debate, a retrospective diplomatic letter and the abstract of the study on the meeting’s representativeness.",
+      "reviewLimit": {
+        "en": "Parliamentary speeches and meeting resolutions preserve public positions. They cannot establish how each worker would have voted.",
+        "zh": "议会发言和集会决议记录的是公开立场，无法说明每位工人会怎样投票。"
+      }
+    }
+  },
+  {
+    "id": "cotton-fustat",
+    "title": {
+      "en": "How did a red vine survive near Cairo?",
+      "zh": "开罗附近，一枝红色藤蔓怎样留存至今？"
+    },
+    "shortTitle": {
+      "en": "Cotton scraps near Fustat",
+      "zh": "福斯塔特附近的棉布残片"
+    },
+    "start": 1201,
+    "end": 1400,
+    "region": "africa",
+    "theme": "exchange",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 30,
+      "lon": 31.24,
+      "label": "Near Fustat, in present-day Cairo, Egypt",
+      "labelI18n": {
+        "en": "Near Fustat, in present-day Cairo, Egypt",
+        "zh": "埃及今开罗的福斯塔特附近"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "A red tendril loops between medallions and leaves with six points. This small piece of cotton survived near Fustat in Egypt, where the dry ground helped preserve both the fibres and their colour. The Metropolitan Museum of Art places its manufacture far away in Gujarat, western India. Curators compare the forms on the cloth with designs in Jain manuscripts and buildings there.\n\nAnother, later fragment from near Fustat has blue outlines and dotted diamonds. Together the scraps offer two glimpses of the textile trade through the Red Sea. Neither supplies a ship’s name or a customer’s address.",
+      "zh": "一段红色卷藤把团花和有六个尖角的叶子连在一起。这小块棉布留存在埃及福斯塔特附近，干燥的土壤帮助保存了纤维和色彩。大都会艺术博物馆把它的产地定在遥远的印度西部古吉拉特。馆员还将布上的图案与当地耆那教手抄本和建筑中的纹样作了比较。\n\n福斯塔特附近出土的另一块较晚的布片，带有蓝色轮廓和点线组成的菱形。两块残片让我们得以一窥经红海往来的纺织品贸易。至于运布的船叫什么、买主住在哪里，布片没有留下答案。"
+    },
+    "dateNote": {
+      "en": "The red fragment is dated broadly to the thirteenth or fourteenth century. The blue comparison piece dates to the fifteenth or sixteenth century. The map follows the red fragment.",
+      "zh": "红色残片的断代范围是13或14世纪，对照用的蓝色残片属于15或16世纪。地图采用红色残片的年代。"
+    },
+    "relatedIds": [
+      "cotton-pattern",
+      "cotton-islands",
+      "indian-ocean-port-exchange"
+    ],
+    "sources": [
+      {
+        "title": "Textile Fragment · collection record 448518",
+        "publisher": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/448518",
+        "evidenceNote": "The entry identifies Gujarat, the find area near Fustat and the dry conditions that preserved the red design. The catalogue allows printing or painting, or both.",
+        "evidenceNoteZh": "馆方标明古吉拉特产地、福斯塔特附近的出土区域和保存红色纹样的干燥条件。工艺可能包括印花、手绘，或两者兼用。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Textile Fragment · collection record 448530",
+        "publisher": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/448530",
+        "evidenceNote": "A later Gujarati piece found near Fustat has blue outlines and dotted diamonds. Its date and description are separate from the red fragment’s.",
+        "evidenceNoteZh": "在福斯塔特附近发现的另一块古吉拉特织物，纹样带蓝色轮廓和点线菱形。它的年代和形制与红色残片有别。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "AF3"
+      ],
+      "sourceReview": "Compared two distinct catalogue objects from one museum. The second is a later example, not an independent dating of the first.",
+      "reviewLimit": {
+        "en": "Production and find areas are distinct. A broad manufacturing date cannot establish when the fabric arrived in Egypt.",
+        "zh": "产地与出土地是两处不同的地方。宽泛的制作年代无法确定布匹何时抵达埃及。"
+      }
+    }
+  },
+  {
+    "id": "cotton-lowell",
+    "title": {
+      "en": "When a room charge cuts a wage",
+      "zh": "食宿费怎样变成了减薪？"
+    },
+    "shortTitle": {
+      "en": "Lowell workers walk out",
+      "zh": "洛厄尔女工走出工厂"
+    },
+    "start": 1836,
+    "end": 1836,
+    "region": "north-america",
+    "theme": "cities",
+    "kind": "event",
+    "importance": 4,
+    "location": {
+      "lat": 42.65,
+      "lon": -71.31,
+      "label": "Lowell, Massachusetts, United States",
+      "labelI18n": {
+        "en": "Lowell, Massachusetts, United States",
+        "zh": "美国马萨诸塞州洛厄尔"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "A boardinghouse bill helps explain why women left the cotton mills of Lowell in October 1836. The companies had been paying 25 cents a week towards each worker’s board. Harriet Hanson Robinson remembered a plan to shift that cost onto the workers just as wages were being cut. Room and board were part of the bargain that had brought young women into the city.\n\nRobinson recalled hearing that the workers upstairs had walked out. In her own room the women hesitated. She set off and looked back to find a line behind her. Her account, written decades later, captures a decision few company ledgers would record.",
+      "zh": "一张寄宿费账单，能帮助我们理解1836年10月洛厄尔棉纺厂女工为何离厂罢工。公司原来每周为每人补贴25美分伙食费。哈丽雅特·汉森·罗宾逊回忆，厂方打算把这笔钱转由女工承担，同时又要减薪。食宿待遇原本正是吸引年轻女性进城做工的条件之一。\n\n罗宾逊记得，楼上的女工已经走出工厂。她所在车间的同伴还在犹豫。她率先往外走，回头一看，身后已经跟着一长队人。几十年后写下的回忆，留住了一个在公司账簿中很难找到的决定。"
+    },
+    "dateNote": {
+      "en": "The strike took place in October 1836. Robinson published her recollection in 1898.",
+      "zh": "罢工发生在1836年10月，罗宾逊在1898年出版了这段回忆。"
+    },
+    "relatedIds": [
+      "cotton-atlantic",
+      "cotton-bombay",
+      "cotton-mills"
+    ],
+    "sources": [
+      {
+        "title": "The Lowell Mill Girls Go on Strike, 1836 · excerpt from Loom and Spindle",
+        "publisher": "Harriet Hanson Robinson · History Matters, George Mason University",
+        "url": "https://www.historymatters.gmu.edu/d/5714.html",
+        "evidenceNote": "The memoir gives the weekly contribution to board and describes how people in the room decided to join the walkout. The editorial introduction dates publication.",
+        "evidenceNoteZh": "回忆录记述每周的伙食补贴以及车间同伴如何决定加入罢工。编者导言给出出版年份。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "The Mill Girls of Lowell",
+        "publisher": "Lowell National Historical Park · National Park Service",
+        "url": "https://home.nps.gov/lowe/learn/historyculture/the-mill-girls-of-lowell.htm",
+        "evidenceNote": "The park describes recruitment from New England towns and farms, cash pay, boardinghouses and the extent of company supervision.",
+        "evidenceNoteZh": "公园史料说明了工厂怎样从新英格兰村镇和农场招工，并介绍现金工资、寄宿制度与公司的监督范围。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "NA3"
+      ],
+      "sourceReview": "Distinguished the worker’s later account of one room from the park’s account of the wider employment system.",
+      "reviewLimit": {
+        "en": "The recollection represents one participant. Other women could weigh the costs of joining a strike differently.",
+        "zh": "回忆反映一名参与者的经历。其他女工衡量罢工代价时，可能会有不同的考虑。"
+      }
+    }
+  },
+  {
+    "id": "cotton-bombay",
+    "title": {
+      "en": "A neighbourhood set its clocks by the mill siren",
+      "zh": "跟着纱厂汽笛过日子的街区"
+    },
+    "shortTitle": {
+      "en": "Bombay’s textile strike",
+      "zh": "孟买纺织工人大罢工"
+    },
+    "start": 1982,
+    "end": 1983,
+    "region": "south-asia",
+    "theme": "cities",
+    "kind": "event",
+    "importance": 4,
+    "location": {
+      "lat": 18.99,
+      "lon": 72.84,
+      "label": "Girangaon mill district, Bombay, today Mumbai, India",
+      "labelI18n": {
+        "en": "Girangaon mill district, Bombay, today Mumbai, India",
+        "zh": "印度孟买吉兰冈纺织厂区"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "In Girangaon, the sound of a mill shift reached into homes. A local theatre organiser, Nerale, remembered hurrying to school as a child when the seven o’clock siren sounded. Mill schedules helped a whole neighbourhood tell time.\n\nOn 18 January 1982 textile workers across Bombay began a strike that stretched into 1983. A dispute over bonuses had sharpened a question about representation. Mill owners bargained with a recognised union that many workers distrusted. Workers sought new leadership and a say in who negotiated for them. How far beyond the factory gates did a dispute like this reach?",
+      "zh": "在吉兰冈，工厂换班的声音传进了千家万户。当地戏剧活动组织者内拉莱回忆，小时候一听到早上七点的汽笛就赶去上学。整个街区都能靠纺织厂的作息掌握时间。\n\n1982年1月18日，孟买各处的纺织工人开始罢工，一直延续到1983年。奖金争议让工人代表权成了焦点。谁能代表工人？厂主只同获承认的工会谈判，许多工人却对它缺乏信任。他们寻求新的领导人，希望自己也能决定由谁出面谈判。这场争议的影响，会越过厂门传到多远？"
+    },
+    "dateNote": {
+      "en": "The map follows the 1982–83 strike. The dispute over the bonus agreement began in 1981. Nerale’s memory of school describes earlier neighbourhood life.",
+      "zh": "图上标出1982至1983年的罢工。有关奖金协议的争议始于1981年。内拉莱的上学回忆讲述的是更早的街区生活。"
+    },
+    "relatedIds": [
+      "cotton-lowell",
+      "cotton-mills",
+      "cotton-fibre"
+    ],
+    "sources": [
+      {
+        "title": "Recalling the Bombay Textile Workers’ Strike, 1982",
+        "publisher": "Babu P. Remesh · Labour File, 2007",
+        "url": "https://www.labourfile.com/section-detail.php?aid=417",
+        "evidenceNote": "This retrospective account dates the start, traces the bonus dispute and describes the challenges to the recognised union’s bargaining role.",
+        "evidenceNoteZh": "这篇回顾文章给出罢工开始的日期，追溯奖金争议，并介绍获承认工会的谈判地位为何受到挑战。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Death of an Industrial City · testimony of Nerale, p. 15",
+        "publisher": "Hemant Babu · V. V. Giri National Labour Institute, 2001",
+        "url": "https://indianlabourarchives.org/jspui/bitstream/20.500.14121/2287/1/NLI%20Research%20Studies%20Series%20-%20Death%20of%20an%20Industrial%20City.pdf",
+        "evidenceNote": "The study locates Girangaon and preserves Nerale’s recollection of the mill siren, school and local theatre. It gives a longer view of neighbourhood life.",
+        "evidenceNoteZh": "研究标明吉兰冈的位置，保留了内拉莱对纺织厂汽笛、上学和当地戏剧的回忆，让人看见罢工前更长时期的街区生活。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Understanding the Bombay Textile Strike of 1982–1983",
+        "publisher": "Ravi Ghadge · Workers of the World, 2016",
+        "url": "https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00042557/ghadge_workers_8_2016.pdf",
+        "evidenceNote": "The article places the dispute in a longer history of industrial change and asks what it meant to workers. The effects extended beyond the strike years.",
+        "evidenceNoteZh": "文章把这场争议放在长期工业变迁中，探讨其对工人的意义。影响延续至罢工结束之后。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SA3"
+      ],
+      "sourceReview": "Joined the workplace chronology to a clearly separated childhood recollection and a study of long-term employment effects.",
+      "reviewLimit": {
+        "en": "The siren memory helps explain daily routines. It cannot tell us what every mill did on the first morning of the strike.",
+        "zh": "汽笛的回忆有助于了解日常作息，无法据此推断罢工首日上午每家工厂的情况。"
+      }
+    }
+  }
+]

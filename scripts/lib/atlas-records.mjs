@@ -1,4 +1,5 @@
 // Node-side assembly for audits and release builders; mirrors the reader's reviews.
+import {collections,connectedFiles,depthFile,applyDepth} from '../../dist/connected-edition.mjs';
 import fs from 'node:fs';
 import {fieldFiles,fieldCourses,addFieldMedia,fieldMediaFile} from '../../dist/field-edition.mjs';
 import {CONTENT_MANIFEST, partitionExpansion, applyEvidenceReviews, applySummaryEdits, applyChronologyEdits} from '../../dist/content-expansion.mjs';
@@ -11,13 +12,15 @@ const root=new URL('../../',import.meta.url);
 export const readAtlasData=file=>JSON.parse(fs.readFileSync(new URL('dist/data/'+file,root),'utf8'));
 // Named releases replay exactly. Use loadReaderRecords for the current app,
 // which also applies the post-release historical corrections.
-export const loadReaderRecords=()=>loadAtlasRecords(CONTENT_MANIFEST,{readerCorrections:true});
+export const loadFieldRecords=()=>loadAtlasRecords(CONTENT_MANIFEST,{readerCorrections:true});
+export const loadReaderRecords=()=>loadAtlasRecords(CONTENT_MANIFEST,{readerCorrections:true,connected:true});
 export const loadReaderMedia=()=>addFieldMedia(readAtlasData(readAtlasData(CONTENT_MANIFEST).mediaFile),readAtlasData(fieldMediaFile));
-export function loadAtlasRecords(manifestFile=CONTENT_MANIFEST,{chinaReviewsFile,readerCorrections=false}={}){
+export function loadAtlasRecords(manifestFile=CONTENT_MANIFEST,{chinaReviewsFile,readerCorrections=false,connected=false}={}){
  const manifest=typeof manifestFile==='string'?readAtlasData(manifestFile):manifestFile,chinaManifest=readAtlasData('china-import-manifest.json');
  let library=readAtlasData('china-library.json');
  for(const file of library.placeFiles||[])Object.assign(library,readAtlasData(file.path||file.file));
  const fieldRows=readerCorrections?fieldFiles.flatMap(readAtlasData):[];
+ if(connected)fieldRows.push(...connectedFiles.flatMap(readAtlasData));
  const additions=partitionExpansion([...manifest.files.flatMap(file=>readAtlasData(file.file)),...fieldRows]);
  let histories=['history.json','china-depth-v7.json','china-donor-stories.json','civilization-stories.json','world-depth-v7.json','modern-continuity-v7.json'].flatMap(readAtlasData);
  histories.push(...additions.histories);
@@ -32,7 +35,9 @@ export function loadAtlasRecords(manifestFile=CONTENT_MANIFEST,{chinaReviewsFile
  if(reviewFile){const updated=applyChinaReviews(current.events,current.library,readAtlasData(reviewFile));current={...current,...updated};}
  const captions=manifest.placeLabelsFile?readAtlasData(manifest.placeLabelsFile):{items:[]};
  const events=linkChinaContext(current.events,[...histories,...current.people]);
- const records=applyChronologyEdits(applySummaryEdits(applyPlaceLabelTranslations([...histories,...current.people,...(readerCorrections?applyReaderCorrections(events):events)],captions),manifest.summaryEditsFile?readAtlasData(manifest.summaryEditsFile):{items:[]}),manifest.chronologyEditsFile?readAtlasData(manifest.chronologyEditsFile):{items:[]});
+ const edited=readerCorrections?applyReaderCorrections(events):events;
+ const activeEvents=connected?applyDepth(edited,readAtlasData(depthFile)):edited;
+ const records=applyChronologyEdits(applySummaryEdits(applyPlaceLabelTranslations([...histories,...current.people,...activeEvents],captions),manifest.summaryEditsFile?readAtlasData(manifest.summaryEditsFile):{items:[]}),manifest.chronologyEditsFile?readAtlasData(manifest.chronologyEditsFile):{items:[]});
  if(new Set(records.map(record=>record.id)).size!==records.length)throw new Error('Duplicate assembled atlas identity');
- return {manifest,records,people:records.filter(record=>record.kind==='person'),library:current.library,courses:[...readAtlasData('courses.json'),...readAtlasData(manifest.coursesFile),...(readerCorrections?fieldCourses:[])]};
+ return {manifest,records,people:records.filter(record=>record.kind==='person'),library:current.library,courses:[...readAtlasData('courses.json'),...readAtlasData(manifest.coursesFile),...(readerCorrections?fieldCourses:[]),...(connected?collections:[])]};
 }

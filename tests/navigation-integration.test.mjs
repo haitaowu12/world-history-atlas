@@ -1,3 +1,4 @@
+import {investigationContext} from '../dist/connected-edition.mjs';
 import {fieldContext} from '../dist/field-guide.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +18,7 @@ function appFunction(name){
  const rest=source.slice(start),next=rest.slice(1).search(/\n(?:async )?function /);
  return next<0?rest:rest.slice(0,next+1);
 }
-function load(names,values){const context=vm.createContext({fieldContext,fieldGuide:null,...values});for(const name of names)vm.runInContext(appFunction(name),context);return context;}
+function load(names,values){const context=vm.createContext({fieldContext,fieldGuide:null,connectedReader:null,investigationContext,...values});for(const name of names)vm.runInContext(appFunction(name),context);return context;}
 const plain=value=>JSON.parse(JSON.stringify(value));
 const deferred=()=>{let resolve,reject;const promise=new Promise((done,fail)=>{resolve=done;reject=fail;});return {promise,resolve,reject};};
 
@@ -288,4 +289,20 @@ test('an older country geometry restoration cannot override a newer Back or shar
  assert.equal(f.context.pendingHistoricalCountry,null);
  assert.deepEqual(f.renders.map(state=>state.year),[1942]);
  assert.equal(new URLSearchParams(f.context.location.hash.slice(1)).has('country'),false);
+});
+
+test('Escape followed immediately by a reading link cannot be overwritten by the delayed close event',()=>{
+ let hash='ming',prevented=false,returnCount=0;
+ const dialog={open:true,close(){this.open=false;}};
+ const context=load(['cancelDialog','closeDialog','handleDialogCancel','dismissDialogWithoutUpdate','handleDialogClose'],{
+  $:s=>s==='#dialog'?dialog:null,suppressDialogClose:0,directorySelection:null,
+  setActiveNav(){},updateURL(){hash='map';},restoreComparisonFocus(){returnCount++;},regionalExplorer:null
+ });
+ context.cancelDialog({cancelable:true,preventDefault(){prevented=true;}});
+ assert.ok(prevented&&!dialog.open);
+ assert.equal(hash,'map');
+ hash='silver';dialog.open=true;
+ context.handleDialogClose();
+ assert.equal(hash,'silver');
+ assert.equal(returnCount,0);
 });

@@ -36,7 +36,9 @@ try{
   browser=await chromium.launch(process.env.ATLAS_CHROME_EXECUTABLE?{executablePath:process.env.ATLAS_CHROME_EXECUTABLE}:{channel:'chrome'});
   evidence.browser=await browser.version();
   const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
-  await context.tracing.start({screenshots:true,snapshots:true,sources:true});
+  // A full trace retains snapshots of the map and its layers for each interaction.
+  const trace=process.env.ATLAS_BROWSER_TRACE!=='0';
+  if(trace)await context.tracing.start({screenshots:true,snapshots:true,sources:true});
   const page=await context.newPage(),errors=[],unexpected=[];
   page.on('pageerror',error=>errors.push(String(error)));
   page.on('response',response=>{if(response.status()>=400)unexpected.push({url:response.url(),status:response.status()});});
@@ -214,7 +216,7 @@ try{
   await checkPerspective({page,goto,mark,output});
   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
   mark('Normal browsing has no page exceptions or failed HTTP responses');
-  await context.tracing.stop({path:path.join(output,'normal-browsing-trace.zip')});
+  if(trace)await context.tracing.stop({path:path.join(output,'normal-browsing-trace.zip')});
   await context.close();
 
   const failureContext=await browser.newContext({viewport:{width:375,height:812},reducedMotion:'reduce'});

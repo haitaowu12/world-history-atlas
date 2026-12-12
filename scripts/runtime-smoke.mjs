@@ -62,7 +62,7 @@ try{
  await wait(()=>window.atlasAPI,'App failed to initialize: '+document.querySelector('#atlas-load-status').textContent);
  assert.equal(document.querySelector('#atlas-load-status').hidden,true);
  assert.equal(window.atlasAPI.version,'0.25.0');
- assert.equal(window.atlasAPI.contentCoverage().total,2118);
+ assert.equal(window.atlasAPI.contentCoverage().total,2148);
  assert.equal(window.atlasAPI.contentCoverage().biographies,290);
  mark('Actual app initializes and exposes its content API');
 

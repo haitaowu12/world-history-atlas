@@ -1,3 +1,4 @@
+import {collections} from '../dist/connected-edition.mjs';
 import test from 'node:test';
 import {fieldCourses} from '../dist/field-edition.mjs';
 import assert from 'node:assert/strict';
@@ -68,7 +69,7 @@ test('recommendations respect membership, fill a single-region list and break a 
 
 test('the additional early path is searchable, monotonic and in bounds with no changes to released journeys',()=>{
   const all=buildReadingCatalog([...journeys,earlySettlements],courses,index);
-  assert.equal(all.length,manifest.runtimeCounts.guidedReadings+1+fieldCourses.length);
+  assert.equal(all.length,manifest.runtimeCounts.guidedReadings+1+fieldCourses.length+collections.length);
   const p=earlySettlements;
   let previous=-Infinity;
   for(const id of p.stops){

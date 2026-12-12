@@ -1,3 +1,7 @@
+import {collections,connectedFiles,applyDepth,depthFile,investigationContext} from './connected-edition.mjs';
+import {createConnectedReader,invitation,connectedIndex} from './connected-reader.mjs';
+import {showMing} from './connected-ming-map.mjs';
+let connectedReader;
 import {fieldFiles,fieldCourses,addFieldMedia,fieldMediaFile,fieldEdition} from './field-edition.mjs';
 import {createFieldGuide,fieldTeaser,fieldContext} from './field-guide.mjs';
 let fieldGuide;
@@ -12,7 +16,7 @@ import {pairAt,readingChoices} from './perspective.mjs';
 import {pairedReading,pairLibrary,placeBadges,comparisonMap} from './paired-reading.mjs';
 import {createComparison} from './compare.mjs';
 import {installSearchInteractions} from './search-interactions.mjs';
-import {appendSharedMapState,readSharedMapState,boundedIndex,createNavigationHistory,navigationContext} from './navigation-state.mjs?v=3';
+import {appendSharedMapState,readSharedMapState,boundedIndex,createNavigationHistory,navigationContext} from './navigation-state.mjs?v=4';
 import {uiIcon} from './ui-icons.mjs';
 import {renderKnowledgeGraphic} from './knowledge-graphics.mjs?v=1';
 import {readerDateNote,readerFactLines,readerSourceListHTML,readerReviewLimit} from './reader-copy.mjs?v=1';
@@ -59,7 +63,7 @@ import {addMapLanguage} from './map-language.mjs';
 let searchInteraction,comparison,featuredPair,showPairs,compareOnMap=false;
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const viewHistory=createNavigationHistory({history,location});
-const initialNavigationContext=fieldContext(location.hash,viewHistory.current()),directorySnapshots={person:null,place:null};
+const initialNavigationContext=investigationContext(location.hash,fieldContext(location.hash,viewHistory.current())),directorySnapshots={person:null,place:null};
 let suppressDialogClose=0,restoreSerial=0,activeRestorationKey='',lastRestorationKey='',pendingHistoricalCountry=null;
 Object.assign(translations.en,{explore:'Atlas',chronology:'Timeline',people:'People',challenge:'Challenge',share:'Share ↗',explorer:'EXPLORE THE PAST',allTime:'All history',reset:'Reset',worldView:'◎ World view',layers:'▧ Map layers',mapNote:'Map & sources ↗',mapHint:'Drag to pan · Scroll to zoom · Double-click to trace a place',parallel:'▤ Compare regional timelines',compare:'Compare entries',search:'Places, people, empires…',all:'All',kind:'Type',records:'entries',stories:'entries',story:'entry',allRegions:'All regions',allThemes:'All themes',savedFilter:'Show saved entries',physical:'Physical geography · representative places',territories:'Historical territories',modern:'Modern country outlines',rivers:'Major rivers',labels:'Place & territory labels',ghost:'Previous snapshot outlines',snapshot:'Territory snapshot',snapshotBefore:'before the selected year',territoryMethod:'Selected approximate territories. Each map shows one dated source snapshot; borders do not interpolate between years.',modernMethod:'Modern geography is for orientation, not a historical border claim.',noSnapshot:'No reviewed territory snapshot for this date.',legend:'Selected territories',neutralLand:'Uncolored land is not uninhabited or ungoverned.',nearby:'Nearby turning points',tracePlace:'History near this place',traceIntro:'Explore records with representative points within 400 km. Proximity does not establish continuous settlement or political succession.',throughTime:'Through time',keyFacts:'What to notice',life:'Life milestones',followLife:'Follow this life',routeIntro:'Follow documented journeys and explore historical networks. Lines connect cited locations schematically; they do not reconstruct exact paths.',routesTab:'Journeys & networks',readingTab:'Guided reading',routeTitle:'History moves across the map.',routeCaution:'Schematic connections, not exact travel tracks.',network:'Historical network',documentedJourney:'Historical journey',biography:'Biographical milestones',stops:'places',readSequence:'Guided reading',open:'Explore →',routeEvidence:'Route evidence & dating',chronologyTitle:'Many histories. A shared timeline.',chronologyIntro:'Compare the recorded spans of societies, states, places, and people across regions. Select any bar to open its story on the map.',chronologyNote:'Bars show each entry’s focus period, not continuous control. Short events have a minimum visible width. Empty lanes mean no matching entries in this collection.',chronologyWindow:'Time window',wholeTimeline:'Entire timeline',years:'years',notShown:'more overlapping entries not drawn',atMoment:'AT THIS MOMENT',traceEmpty:'There are no other entries within this radius yet.',challengeTitle:'How well do you know the historical world?',challengeIntro:'Five places, one world map. Read a clue and place a pin. Your score reflects the distance to the representative site, not a historical border.',startChallenge:'Start map challenge',round:'Round',score:'Score',yourGuess:'Your guess',target:'Historical place',distance:'from the representative point',nextRound:'Next place →',finishChallenge:'See results',challengeComplete:'Your journey in perspective.',challengeHint:'Select a point on the map.',keyboardGuess:'Enter coordinates instead',latitude:'Latitude',longitude:'Longitude',submitGuess:'Place pin',playAgain:'Play again',studyPlace:'Explore this place',challengeApprox:'Locations are representative. This is a learning exercise, not a precision survey.',viewSource:'Read the source ↗',peopleTitle:'History, through human lives.',peopleIntro:'Follow scholars, navigators, writers, organizers, and rulers through dated milestones. Each biography links its evidence and distinguishes uncertainty.',sourceChecked:'Source checks are recorded per entry',coverage:'A growing, sourced atlas. Coverage is selective, with dates and uncertainty visible.',aboutTitle:'A world atlas for learning history.',aboutIntro:'An independent global companion inspired by Jiangshan Map: historical territory snapshots, regional chronologies, biographies, journeys, and source-backed stories.',bordersHeading:'Historical territories and uncertainty',bordersMethod:'The territory layer combines curated historical-basemaps snapshots, the Ancient World Mapping Center’s 200 CE Roman outline, and three attributed Jiangshan schematics. Names and broad chronology were checked against cited historical sources, and known anachronisms were excluded. The border lines have not been independently reconstructed. Each snapshot retains its actual year; no border interpolation is claimed. Uncolored land does not imply absence of people or political organization.',scopeHeading:'Coverage and interpretation',scopeMethod:'The collection combines states and events with archaeological places, social and intellectual history, and individual lives. It remains selective. Date ranges are editorial focus periods where indicated; the end of an entry does not mean a people or culture disappeared.',mapMethod:'Physical land and rivers use Natural Earth reference geometry. Historical territories are approximate source polygons, explicitly dated. Modern boundaries are optional orientation only. Location markers are representative points. Nearby markers cluster; use the entry list when places overlap.',copyright:'Original code: MIT. Original narratives: CC BY 4.0. Map datasets retain separate GPL-3.0, ODbL-1.0, and upstream Jiangshan notices. Natural Earth: public domain. D3: ISC. External source pages retain their rights.'});
 Object.assign(translations.zh,{explore:'地图',chronology:'时间线',people:'人物',challenge:'挑战',share:'分享 ↗',explorer:'探索世界的过去',allTime:'所有时期',reset:'重置',worldView:'◎ 世界视角',layers:'▧ 地图图层',mapNote:'地图与来源 ↗',mapHint:'拖动平移 · 滚动缩放 · 双击追溯地点',parallel:'▤ 对照各地时间线',compare:'对照条目',search:'搜索地点、人物、帝国……',all:'全部',kind:'类型',records:'条记录',stories:'条记录',story:'条记录',allRegions:'所有地区',allThemes:'所有主题',savedFilter:'仅看收藏',physical:'地理参照 · 代表地点',territories:'历史疆域',modern:'当代国家轮廓',rivers:'主要河流',labels:'地点与政权名称',ghost:'上一快照的边界',snapshot:'疆域快照',snapshotBefore:'早于所选年份',territoryMethod:'精选的近似疆域。每幅图采用有明确年份的资料快照，不在年份之间推算边界。',modernMethod:'当代地理仅用于定位，不表示历史疆界。',noSnapshot:'此时尚无经过筛选的疆域快照。',legend:'精选历史疆域',neutralLand:'未着色地区不代表无人居住或没有政治组织。',nearby:'附近的历史转折',tracePlace:'追溯此地附近历史',traceIntro:'查看代表点位于400公里内的条目。地理相近不表示连续定居或政治继承。',throughTime:'历时探索',keyFacts:'值得留意',life:'生平节点',followLife:'沿地图阅读生平',routeIntro:'跟随有据可查的旅行，探索历史网络。线条仅示意所引地点之间的联系，不复原精确行程。',routesTab:'旅程与网络',readingTab:'主题阅读',routeTitle:'历史，在地图上展开。',routeCaution:'连接线仅为示意，并非精确行走路线。',network:'历史网络',documentedJourney:'历史旅程',biography:'生平节点',stops:'处地点',readSequence:'主题阅读',open:'开始探索 →',routeEvidence:'路线依据与年代',chronologyTitle:'多地历史，同一时间线。',chronologyIntro:'把各地区的社会、国家、地点与人物放在一起比较。点击任意条带，在地图上阅读。',chronologyNote:'条带表示条目的关注时段，不表示始终拥有政治控制。短时事件使用最小可见宽度。空白表示本资料集中尚无符合条件的条目。',chronologyWindow:'时间范围',wholeTimeline:'整个时间轴',years:'年',notShown:'条重叠记录未绘出',atMoment:'此时此刻',traceEmpty:'此范围内暂时没有其他条目。',challengeTitle:'你对历史世界了解多少？',challengeIntro:'五个地点，一张世界地图。阅读线索并落下图钉，得分取决于距代表遗址的距离。',startChallenge:'开始地图挑战',round:'第',score:'得分',yourGuess:'你的落点',target:'历史地点',distance:'距代表地点',nextRound:'下一个地点 →',finishChallenge:'查看成绩',challengeComplete:'回顾你的地图探索。',challengeHint:'点击地图，选择一个位置。',keyboardGuess:'也可输入经纬度',latitude:'纬度',longitude:'经度',submitGuess:'落下图钉',playAgain:'再试一次',studyPlace:'了解这个地点',challengeApprox:'使用的是代表地点，这是学习练习，并非精密测绘。',viewSource:'阅读来源 ↗',peopleTitle:'通过人生，走进历史。',peopleIntro:'沿着有年代依据的节点，认识学者、航海者、作家、组织者与统治者。每篇人物记录都链接证据，并说明年代的不确定性。',sourceChecked:'来源查阅记录见各条目',coverage:'持续扩充、有来源的历史地图；清楚展示年代与不确定性。',aboutTitle:'一张用来学习历史的世界地图。',aboutIntro:'受「江山时序」启发而独立开发的世界历史地图，结合疆域快照、区域年表、人物生平、旅程与有来源的叙事。',bordersHeading:'历史疆域与不确定性',bordersMethod:'疆域图层结合经过筛选的 historical-basemaps 快照、古代世界制图中心的公元200年罗马轮廓，以及三幅注明出处的江山时序示意图。名称与大致历史年代经过所引资料核对，已排除发现的时代错置。边界线本身未经独立重建。每幅图保留实际快照年份，不在年份之间推算疆界。未着色地区不代表无人居住或没有政治组织。',scopeHeading:'覆盖范围与解释',scopeMethod:'资料结合国家与事件、考古地点、社会和思想史以及人物生平，仍属精选内容。注明的年代范围可能只是编辑选取的关注时期。条目结束并不表示相关民族或文化消失。',mapMethod:'陆地与河流采用 Natural Earth 地理参照。历史疆域是明确标注年代的近似数据。当代国家轮廓只在开启时用作定位。标记表示代表地点，相近标记会合并；也可通过列表选择。',copyright:'原创代码：MIT；原创叙事：CC BY 4.0；历史地图数据分别保留 GPL-3.0、ODbL-1.0 与江山时序原始声明；Natural Earth：公有领域；D3：ISC。外部页面保留各自权利。'});
@@ -111,6 +115,7 @@ function toast(message){$('#toast').textContent=message;$('#toast').hidden=false
 function persist(){try{localStorage.setItem('world-history-atlas-notebook-v1',JSON.stringify(notebook));storageOK=true;}catch{storageOK=false;}return storageOK;}
 function currentViewContext(){
  const dialog=$('#dialog');if(!dialog?.open)return navigationContext({panel:'atlas'});
+ const connected=connectedReader?.context();if(connected)return navigationContext({...connected,scroll:dialog.scrollTop});
  const guide=$('#field-guide');
  if(guide)return navigationContext({panel:'illustration',id:guide.dataset.scene,frame:guide.dataset.frame,scroll:dialog.scrollTop});
  if($('#discovery-results')){
@@ -130,7 +135,7 @@ function currentViewContext(){
 function beginNavigation(){restoreSerial++;activeRestorationKey='';lastRestorationKey='';regionalExplorer?.cancelRestore?.();viewHistory.begin(currentViewContext());}
 function captureNavigationClick(event){
  const target=event.target.closest?.('[data-action],button,[role="button"],#brand-home');if(!target||target.disabled)return;
- const actions=new Set(['field-scene','review-comparison','leave-comparison','visit-pair','compare-pair','pair-library','compare-year','select','open-dialog-story','compact-story','discovery-person','discovery-place','discovery-locate','discovery-people','discovery-places','discovery-back','browse-people','browse-places','start-journey','course-chapter','start-reading-chapter','open-route','open-person-milestones','open-course','reading-library','map-territory','territory','territory-story','trace','trace-coordinates','close-detail','close-dialog']);
+ const actions=new Set(['open-investigation','connected-map','ming-places','field-scene','review-comparison','leave-comparison','visit-pair','compare-pair','pair-library','compare-year','select','open-dialog-story','compact-story','discovery-person','discovery-place','discovery-locate','discovery-people','discovery-places','discovery-back','browse-people','browse-places','start-journey','course-chapter','start-reading-chapter','open-route','open-person-milestones','open-course','reading-library','map-territory','territory','territory-story','trace','trace-coordinates','close-detail','close-dialog']);
  const navs=new Set(['compare-button','explore-nav','people-nav','places-nav','journeys-nav','chronology-nav','chronology-open','brand-home']);
  if(actions.has(target.dataset?.action)||navs.has(target.id)||target.matches('.marker,.territory,.map-pair-pin'))beginNavigation();
 }
@@ -143,6 +148,7 @@ function updateURL(){const p=new URLSearchParams(hashFromState(state).slice(1));
  if(compareOnMap&&state.compare.length===2)p.set('compareMap','1');
  if(pendingHistoricalCountry?.year===state.year)p.set('country',pendingHistoricalCountry.code);
  const context=currentViewContext();
+ if(context.panel==='investigation'){p.set('investigation',context.id);p.set('chapterIndex',context.stop);p.set('lens',context.view);p.set('phase',context.frame);}
  if(context.panel==='illustration'){p.set('illustration',context.id);if(context.frame)p.set('frame',context.frame);}
  const hash='#'+p.toString();
  // A later normal write makes an earlier restoration eligible again; an
@@ -152,7 +158,7 @@ function updateURL(){const p=new URLSearchParams(hashFromState(state).slice(1));
 }
 function setActiveNav(id){document.querySelectorAll('.nav-button').forEach(el=>{el.classList.toggle('active',el.id===id);if(el.id===id)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});}
 function openDialog(html,{wide=false,nav=''}={}){
- fieldGuide?.stop();
+ fieldGuide?.stop();connectedReader?.stop();
  stopPlayback();directorySelection=null;const dialog=$('#dialog');
  dialog.classList.toggle('chronology-dialog',wide);
  $('#dialog-content').innerHTML=`<div class="dialog-inner"><button class="dialog-close" aria-label="${t('close')}" data-action="close-dialog">×</button>${html}</div>`;
@@ -163,9 +169,18 @@ function openDialog(html,{wide=false,nav=''}={}){
  if(nav)setActiveNav(nav);
  updateURL();
 }
-function dismissDialogWithoutUpdate(){fieldGuide?.stop();if($('#dialog').open){suppressDialogClose++;$('#dialog').close();}}
-function handleDialogCancel(){fieldGuide?.stop();regionalExplorer?.cancelRestore?.();}
+function dismissDialogWithoutUpdate(){fieldGuide?.stop();connectedReader?.stop();if($('#dialog').open){suppressDialogClose++;$('#dialog').close();}}
+function handleDialogCancel(){fieldGuide?.stop();connectedReader?.stop();regionalExplorer?.cancelRestore?.();}
 function closeDialog(){handleDialogCancel();directorySelection=null;dismissDialogWithoutUpdate();setActiveNav('explore-nav');updateURL();}
+// ESC can be followed immediately by a new deep link. Commit the dismissal now
+// and consume its queued close event, as for the explicit close button.
+function cancelDialog(event){
+ if(!event.cancelable){handleDialogCancel();return;}
+ event.preventDefault();
+ const comparison=!!$('#dialog .comparison, #dialog .compare-picker');
+ closeDialog();
+ if(comparison)restoreComparisonFocus();
+}
 function handleDialogClose(){if(suppressDialogClose){suppressDialogClose--;return;}if($('#dialog .comparison, #dialog .compare-picker'))restoreComparisonFocus();handleDialogCancel();directorySelection=null;setActiveNav('explore-nav');updateURL();}
 function clearSelection(){directorySelection=null;pendingHistoricalCountry=null;state.entry='';territorySelection=null;placeSelection=null;selected=null;}
 function clearPaths(){personOverview=true;journey=null;journeyChapter='';route=null;routeIndex=0;}
@@ -348,7 +363,7 @@ function renderDetail(){
  if(territorySelection){panel.innerHTML=close+territoryDetail(territorySelection);return;}
  if(placeSelection){panel.innerHTML=close+placeDetail(placeSelection);return;}
  const r=selected,inTime=activeAt(r,state.year),related=contemporaries(records,r,state.year,4),facts=readerFactLines(r,state.lang),milestones=r.milestones||[];
- panel.innerHTML=close+`<div class="detail-region">${esc(regionName(r.region))} · ${esc(storyType(r))}</div><h2 tabindex="-1">${esc(localized(r.title))}</h2><p class="detail-period">${esc(formatPeriod(r,state.lang))}</p><button class="source-jump source-preview" data-action="read-entry-sources">${uiIcon('source')}<span><strong>${t('readSources')} · ${r.sources.length}</strong><small>${esc([...new Set(r.sources.map(source=>source.publisher).filter(Boolean))].slice(0,3).join(' · '))}</small></span><span aria-hidden="true">↓</span></button>${!inTime?`<div class="selected-outside">${t('outOfTime')} <button class="text-button" data-action="jump-period" data-id="${r.id}">${t('jumpPeriod')}</button></div>`:''}${activePersonStop(milestones[personIndex])}${fieldTeaser(state.lang,r.id,'detail')}${entryMediaFigures(historyMedia.forRecord(r.id),state.lang,esc)}${renderKnowledgeGraphic(r,state.lang,esc)}${localized(r.summary).trim()!==localized(r.title).trim()?`<p class="detail-body">${esc(localized(r.summary))}</p>`:''}${Array.isArray(facts)&&facts.length?`<section><h3>${t('keyFacts')}</h3><ul class="key-facts">${facts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}<div class="detail-note"><strong>${t('dateContext')}</strong>${esc(readerDateNote(r,state.lang))}</div><div class="detail-actions"><button data-action="save" data-id="${r.id}" aria-pressed="${notebook.saved.includes(r.id)}">${notebook.saved.includes(r.id)?'✓ '+t('saved'):'＋ '+t('save')}</button><button data-action="compare-add" data-id="${r.id}" aria-pressed="${state.compare.includes(r.id)}">${state.compare.includes(r.id)?'✓ '+t('removeCompare'):t('addCompare')}</button><button data-action="trace" data-id="${r.id}">⌖ ${t('tracePlace')}</button>${inferKind(r)==='person'?`<button data-action="discovery-person" data-id="${r.id}">${state.lang==='zh'?'人物关联历史':'Explore this person'} ↗</button>`:''}</div>${milestones.length?`<section class="detail-section"><h3>${t('life')}</h3><p class="location-caption">${state.lang==='zh'?'节点表示选取的生平事件，不据此推断行程。':'Pins mark selected life episodes; no travel route is inferred.'}</p><ol class="milestones">${milestones.map((m,i)=>`<li class="${personIndex===i?'active':''}"><button data-action="milestone" data-id="${r.id}" data-index="${i}"><time>${esc(milestoneDate(m))}</time><strong>${esc(localized(m.title))}</strong><p>${esc(localized(m.description))}</p></button></li>`).join('')}</ol></section>`:''}<section class="detail-section"><h3 id="entry-sources" tabindex="-1">${t('readSources')}</h3>${evidenceHTML(r)}${r.reviewNote?`<p class="location-caption">${esc(localized(r.reviewNote))}</p>`:''}${readerReviewLimit(r,state.lang)?`<p class="location-caption">${esc(readerReviewLimit(r,state.lang))}</p>`:''}${readerSourceListHTML(r,state.lang,sourceLink)}<p class="location-caption">${t('location')}: ${esc(locationCaption(r,state.lang))}<br>${sourceReviewLabel(r)}</p></section>${relatedReading(r)}<section class="detail-section"><h3>${t('elsewhere')} · ${esc(formatYear(state.year,state.lang))}</h3>${related.map(x=>`<button class="elsewhere-card" data-action="select" data-id="${x.id}"><span><strong>${esc(localized(x.title))}</strong><small>${esc(regionName(x.region))}</small></span><span>↗</span></button>`).join('')||`<p class="location-caption">${t('noElsewhere')}</p>`}</section><section class="detail-section"><label class="note-label" for="story-note">${t('personalNote')} · ${t('noteLimit')}</label><textarea class="note-input" id="story-note" maxlength="3000" data-id="${r.id}" placeholder="${esc(t('noteHint'))}">${esc(notebook.notes[r.id]||'')}</textarea><span class="note-state" id="note-state">${storageOK?t('noteSaved'):t('noteFailed')}</span></section>`;
+ panel.innerHTML=close+`<div class="detail-region">${esc(regionName(r.region))} · ${esc(storyType(r))}</div><h2 tabindex="-1">${esc(localized(r.title))}</h2><p class="detail-period">${esc(formatPeriod(r,state.lang))}</p><button class="source-jump source-preview" data-action="read-entry-sources">${uiIcon('source')}<span><strong>${t('readSources')} · ${r.sources.length}</strong><small>${esc([...new Set(r.sources.map(source=>source.publisher).filter(Boolean))].slice(0,3).join(' · '))}</small></span><span aria-hidden="true">↓</span></button>${!inTime?`<div class="selected-outside">${t('outOfTime')} <button class="text-button" data-action="jump-period" data-id="${r.id}">${t('jumpPeriod')}</button></div>`:''}${activePersonStop(milestones[personIndex])}${pausedReading()}${invitation(state.lang,r.id,true)}${fieldTeaser(state.lang,r.id,'detail')}${entryMediaFigures(historyMedia.forRecord(r.id),state.lang,esc)}${renderKnowledgeGraphic(r,state.lang,esc)}${localized(r.summary).trim()!==localized(r.title).trim()?`<p class="detail-body">${esc(localized(r.summary))}</p>`:''}${Array.isArray(facts)&&facts.length?`<section><h3>${t('keyFacts')}</h3><ul class="key-facts">${facts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}<div class="detail-note"><strong>${t('dateContext')}</strong>${esc(readerDateNote(r,state.lang))}</div><div class="detail-actions"><button data-action="save" data-id="${r.id}" aria-pressed="${notebook.saved.includes(r.id)}">${notebook.saved.includes(r.id)?'✓ '+t('saved'):'＋ '+t('save')}</button><button data-action="compare-add" data-id="${r.id}" aria-pressed="${state.compare.includes(r.id)}">${state.compare.includes(r.id)?'✓ '+t('removeCompare'):t('addCompare')}</button><button data-action="trace" data-id="${r.id}">⌖ ${t('tracePlace')}</button>${inferKind(r)==='person'?`<button data-action="discovery-person" data-id="${r.id}">${state.lang==='zh'?'人物关联历史':'Explore this person'} ↗</button>`:''}</div>${milestones.length?`<section class="detail-section"><h3>${t('life')}</h3><p class="location-caption">${state.lang==='zh'?'节点表示选取的生平事件，不据此推断行程。':'Pins mark selected life episodes; no travel route is inferred.'}</p><ol class="milestones">${milestones.map((m,i)=>`<li class="${personIndex===i?'active':''}"><button data-action="milestone" data-id="${r.id}" data-index="${i}"><time>${esc(milestoneDate(m))}</time><strong>${esc(localized(m.title))}</strong><p>${esc(localized(m.description))}</p></button></li>`).join('')}</ol></section>`:''}<section class="detail-section"><h3 id="entry-sources" tabindex="-1">${t('readSources')}</h3>${evidenceHTML(r)}${r.reviewNote?`<p class="location-caption">${esc(localized(r.reviewNote))}</p>`:''}${readerReviewLimit(r,state.lang)?`<p class="location-caption">${esc(readerReviewLimit(r,state.lang))}</p>`:''}${readerSourceListHTML(r,state.lang,sourceLink)}<p class="location-caption">${t('location')}: ${esc(locationCaption(r,state.lang))}<br>${sourceReviewLabel(r)}</p></section>${relatedReading(r)}<section class="detail-section"><h3>${t('elsewhere')} · ${esc(formatYear(state.year,state.lang))}</h3>${related.map(x=>`<button class="elsewhere-card" data-action="select" data-id="${x.id}"><span><strong>${esc(localized(x.title))}</strong><small>${esc(regionName(x.region))}</small></span><span>↗</span></button>`).join('')||`<p class="location-caption">${t('noElsewhere')}</p>`}</section><section class="detail-section"><label class="note-label" for="story-note">${t('personalNote')} · ${t('noteLimit')}</label><textarea class="note-input" id="story-note" maxlength="3000" data-id="${r.id}" placeholder="${esc(t('noteHint'))}">${esc(notebook.notes[r.id]||'')}</textarea><span class="note-state" id="note-state">${storageOK?t('noteSaved'):t('noteFailed')}</span></section>`;
 }
 function toggleSave(id){notebook.saved=notebook.saved.includes(id)?notebook.saved.filter(x=>x!==id):[...notebook.saved,id];persist();render();if(!storageOK)toast(t('noteFailed'));}
 function toggleCompare(id){if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<2)state.compare.push(id);else{toast(t('compareFull'));showCompare();return;}render();if(state.compare.includes(id))showCompare();}
@@ -372,8 +387,8 @@ function renderReadingStart(){
  const feature=featuredPair?.custom?comparisonMap({sides:featuredPair.sides,locator:id=>readingMapPreview({stops:[id]}),lang:state.lang,year:state.year,esc,historyMedia,markers:layers.markers}):showPairs?pairedReading({pair:featuredPair,pairs:WORLD_PAIRS,locator:id=>readingMapPreview({stops:[id]}),year:state.year,lang:state.lang,esc,historyMedia,compare:state.compare}):'';
  const intro=featuredPair?`<h2 class="more-stories">${state.lang==='zh'?'同一时期的更多故事':'More from this time'}</h2>`:
     `<div class="reading-intro"><h1 tabindex="-1">${heading}</h1>${queryChip}</div>`;
- const featureLink=showPairs&&!compareOnMap?fieldTeaser(state.lang):'';
- start.innerHTML=feature+featureLink+intro+origins+choices.map(storyCard).join('')+
+ const featureLink=showPairs&&!compareOnMap?invitation(state.lang)+fieldTeaser(state.lang):'';
+ start.innerHTML=feature+pausedReading()+featureLink+intro+origins+choices.map(storyCard).join('')+
    (!choices.length&&!featuredPair?`<p class="empty-state">${t('empty')}</p>`:'')+
    `<button class="text-button" data-action="open-story-browser">${t('browseStories')} · ${visible.length} →</button>`;
  if(previous && featuredPair && !timer)uiMotion.reveal(start.querySelector('.pair-feature'),'pair');
@@ -637,6 +652,10 @@ function renderTerritories(){
  if(layers.view==='history'&&layers.territories&&historicalLoader.ready(state.year)&&!challenge&&state.year>=-403&&state.year<1886&&([400,500].includes(state.year)||!features.some(f=>['warring-regional','qin-warring','han-warring','zhao-warring','yan-warring','wei-warring','chu-warring','qi-warring','han','western-jin','sixteen-kingdoms-region','northern-wei','sui','tang','song','liao','southern-song','jin-jurchen','yuan','ming','qing'].includes(f.properties.polityId)))){
   $('#map-snapshot').insertAdjacentHTML('beforeend',`<div class="map-load-notice">${state.lang==='zh'?'此年中国边界资料尚不完整。':'China boundary coverage is incomplete for this year.'} <button class="map-status-link" data-action="map-evidence">${state.lang==='zh'?'来源与说明':'Sources & context'} ↗</button></div>`);
  }
+ if(state.year===1600&&layers.view==='history'&&!challenge){
+  const host=$('#map-snapshot .map-load-notice')||$('#map-snapshot .map-evidence-readout');
+  host.insertAdjacentHTML('beforeend',` <button class="map-status-link" data-action="ming-places">${state.lang==='zh'?'明代七城 · 1600':'Seven Ming cities · 1600'} ↗</button>`);
+ }
  $('#map-snapshot').classList.toggle('coverage-gap',coverage.mode==='gap'&&layers.territories);
  $('#territory-legend').hidden=!features.length||!!challenge;
  if(layers.territories&&!challenge&&historicalLoader.ready(state.year)&&features.length===0){
@@ -829,7 +848,7 @@ function routeTypeLabel(r){if(r.narrativeType==='person-events')return state.lan
 function showJourneys(tab='routes'){
  const real=tab==='routes';
  const tabs=`<div class="dialog-tabs"><button class="${real?'active':''}" ${real?'aria-current="page"':''} data-action="route-library">${t('routesTab')} · ${routes.length}</button><button class="${!real?'active':''}" ${!real?'aria-current="page"':''} data-action="reading-library">${t('readingTab')} · ${readingPaths().length}</button><button data-action="reference-corridors">${t('corridors')}</button></div>`;
- if(!real){readingBrowser.show(tabs+fieldTeaser(state.lang,'','reading'));return;}
+ if(!real){readingBrowser.show(tabs+connectedIndex(state.lang)+fieldTeaser(state.lang,'','reading'));return;}
  const cards=[...routes].sort((a,b)=>a.start-b.start||localized(a.title).localeCompare(localized(b.title))).map(r=>`<button class="route-card" data-action="open-route" data-id="${r.id}">${routeMini(r)}<span class="eyebrow">${routeTypeLabel(r)}</span><strong>${esc(localized(r.title))}</strong><p>${esc(localized(r.summary||r.description)).slice(0,220)}${localized(r.summary||r.description).length>220?'…':''}</p><small>${formatPeriod(r,state.lang)} · ${r.stops.length} ${t('stops')} · ${t('open')}</small></button>`).join('');
  openDialog(`<p class="eyebrow">${t('journeys')}</p><h2>${t('routeTitle')}</h2><p>${t('routeIntro')}</p>${tabs}<div class="route-grid">${cards}</div>`,{nav:'journeys-nav'});
 }
@@ -857,7 +876,20 @@ function startJourney(id,index=0,chapterId=''){
  const range=readingRange(chosen,chapterId);closeDialog();clearPaths();clearSelection();challenge=null;journey=chosen;journeyChapter=range.id;
  journeyIndex=Math.max(range.start,Math.min(range.end-1,index));state.region='all';state.theme='all';state.query='';state.savedOnly=false;kind='all';state.mode='year';visitJourneyStop();
 }
-function visitJourneyStop(){const r=byId(journey.stops[journeyIndex]);if(!r)return;state.year=journey.year??readingStepYear(journey,r,representativeYear(r,snapshotData.snapshots));state.mode='year';selectStory(r.id,{keepPath:true});}
+function rememberReading(){
+ try{if(journey)localStorage.setItem('atlas-reading-bookmark',JSON.stringify([journey.id,journeyIndex,journeyChapter]));else localStorage.removeItem('atlas-reading-bookmark');}catch{}
+}
+function pausedReading(){
+ if(journey||route)return '';
+ try{
+  const [id,index,chapter]=JSON.parse(localStorage.getItem('atlas-reading-bookmark'));
+  const path=readingPaths().find(p=>p.id===id);
+  if(!path||!Number.isInteger(index)||!path.stops[index])return '';
+  const range=readingRange(path,chapter);
+  return `<button class="cw-return" data-action="course-chapter" data-id="${esc(id)}" data-index="${index}" data-chapter="${esc(range.id)}">${state.lang==='zh'?'继续阅读':'Resume reading'} · ${esc(localized(path.title))} · ${index+1}/${path.stops.length} →</button>`;
+ }catch{return '';}
+}
+function visitJourneyStop(){rememberReading();const r=byId(journey.stops[journeyIndex]);if(!r)return;state.year=journey.year??readingStepYear(journey,r,representativeYear(r,snapshotData.snapshots));state.mode='year';selectStory(r.id,{keepPath:true});}
 function resolveRoute(id){
  const prefix='person-events-';
  return routes.find(r=>r.id===id)||(id.startsWith(prefix)?discovery?.eventSequence(id.slice(prefix.length)):null);
@@ -919,7 +951,7 @@ function renderJourney(){
  const personContext=personal?`<p class="journey-current-date">${esc(localized(route?.title||person?.name||person?.title))} · ${esc(milestoneDate(stop))}</p>`:'';
  el.innerHTML=`<p class="eyebrow">${journey?t('readSequence'):route?(routeTypeLabel(route)):t('biography')}</p><h3 tabindex="-1">${esc(localized(stop?.label||stop?.title||range.title||active.title))}</h3>${personContext}<div class="route-dots">${Array.from({length},(_,i)=>`<button data-action="path-stop" data-index="${i+range.start}" class="${i===index?'active':''}" aria-current="${i===index?'step':'false'}" aria-label="${state.lang==='zh'?'节点':'Stop'} ${i+1}"></button>`).join('')}</div><div class="journey-controls">${journey?.questions?`<button data-action="open-course" data-id="${journey.id}" class="reading-guide-link">${state.lang==='zh'?'阅读指南':'Study guide'}</button>`:''}<button data-action="journey-prev" ${index===0?'disabled':''}>‹ ${t('previous')}</button><span>${index+1} / ${length}</span><button data-action="journey-next" ${personal&&last?'disabled':''}>${!personal&&last?t('finish'):t('next')+' ›'}</button>${personControls}<button data-action="journey-stop" aria-label="${t('stop')}">×</button></div>`;
 }
-function advanceJourney(delta){if(journey){const range=readingRange(journey,journeyChapter),next=journeyIndex+delta;if(next>=range.end){const finished=journey,chapter=journeyChapter;journey=null;journeyChapter='';render();if(finished.questions)showCourse(finished.id,true,chapter);else toast(t('journeyDone'));return;}journeyIndex=Math.max(range.start,next);visitJourneyStop();}else if(route){const next=routeIndex+delta;if(next>=route.stops.length){route=null;render();toast(t('journeyDone'));return;}visitRouteStop(Math.max(0,next));}else if(selected?.milestones?.length){const next=personIndex+delta;if(next>=selected.milestones.length){endedPerson=selected.id;renderJourney();toast(t('journeyDone'));return;}visitMilestone(selected.id,Math.max(0,next));}}
+function advanceJourney(delta){if(journey){const range=readingRange(journey,journeyChapter),next=journeyIndex+delta;if(next>=range.end){const finished=journey,chapter=journeyChapter;journey=null;journeyChapter='';rememberReading();render();if(finished.questions)showCourse(finished.id,true,chapter);else toast(t('journeyDone'));return;}journeyIndex=Math.max(range.start,next);visitJourneyStop();}else if(route){const next=routeIndex+delta;if(next>=route.stops.length){route=null;render();toast(t('journeyDone'));return;}visitRouteStop(Math.max(0,next));}else if(selected?.milestones?.length){const next=personIndex+delta;if(next>=selected.milestones.length){endedPerson=selected.id;renderJourney();toast(t('journeyDone'));return;}visitMilestone(selected.id,Math.max(0,next));}}
 function showPeople(){discovery.showPeople();}
 function showChronology(){
  const zh=state.lang==='zh', w=chronologySpan==='all'?{start:MIN_YEAR,end:MAX_YEAR}:timeWindow(state.year,chronologySpan||undefined),a=toOrdinal(w.start),b=toOrdinal(w.end),pos=(toOrdinal(state.year)-a)/(b-a)*100;
@@ -1015,10 +1047,13 @@ function wireEvents(){
  $('#layer-menu-button').addEventListener('click',()=>{const open=$('#layer-menu').hidden;$('#layer-menu').hidden=!open;$('#layer-menu-button').setAttribute('aria-expanded',String(open));if(open)$('#layer-menu button')?.focus();});
  $('#explore-nav').addEventListener('click',()=>{if($('#dialog').open)closeDialog();challenge=null;render();$('.map-stage').scrollIntoView({block:'start',behavior:reducedMotion?'instant':'smooth'});});$('#chronology-nav').addEventListener('click',showChronology);$('#chronology-open').addEventListener('click',()=>{chronologyRegion=compactRegion==='across'?'all':compactRegion;chronologySpan=compactSpan;showChronology();});$('#journeys-nav').addEventListener('click',()=>showJourneys('reading'));$('#people-nav').addEventListener('click',showPeople);$('#challenge-nav').addEventListener('click',showChallengeIntro);$('#notebook-nav').addEventListener('click',showNotebook);$('#about-nav').addEventListener('click',showAbout);$('#map-method').addEventListener('click',showMapEvidence);$('#compare-button').addEventListener('click',showCompare);$('#share').addEventListener('click',shareView);
  $('#brand-home').addEventListener('click',event=>{event.preventDefault();stopPlayback();clearPaths();clearSelection();challenge=null;kind='all';state={...defaultState(),lang:state.lang};applyLanguage();render();resetMap();});$('.skip').addEventListener('click',event=>{event.preventDefault();openStoryBrowser();});
- $('#dialog').addEventListener('cancel',handleDialogCancel);$('#dialog').addEventListener('close',handleDialogClose);$('#dialog').addEventListener('click',event=>{if(event.target===$('#dialog')){const r=$('#dialog').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog();}});
+ $('#dialog').addEventListener('cancel',cancelDialog);$('#dialog').addEventListener('close',handleDialogClose);$('#dialog').addEventListener('click',event=>{if(event.target===$('#dialog')){const r=$('#dialog').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog();}});
  document.addEventListener('change',event=>{const key=event.target.dataset.layer;if(key&&Object.hasOwn(layers,key)){layers[key]=event.target.checked;if(key==='regions')warFocusActive=false;persistLayers();render();}});
  document.addEventListener('error',handleHistoryImageError,true);
  document.addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(!button)return;const id=button.dataset.id,index=Number(button.dataset.index);if(eraChallenge?.handle(button.dataset.action,id)||visualLibrary?.handle(button.dataset.action,id)||regionalExplorer?.handle(button.dataset.action,id)||discovery?.handle(button.dataset.action,id)||historyReferences?.handle(button.dataset.action,id))return;switch(button.dataset.action){
+ case 'open-investigation':connectedReader.resume(id,index);break;
+ case 'connected-map':startJourney(id,index);break;
+ case 'ming-places':showMing({land,d3,lang:state.lang,openDialog,sourceLink,esc});break;
  case 'field-scene':fieldGuide.show(id);break;
  case 'open-story-browser':openStoryBrowser();break;
  case 'regional-jump':$('#regional-panel').scrollIntoView({block:'start',behavior:'instant'});$('#regional-heading').focus({preventScroll:true});break;
@@ -1059,7 +1094,7 @@ function wireEvents(){
  case 'select':endedPerson='';selectStory(id,{keepPath:button.classList.contains('pair-side')});break;
  case 'course-chapter':startJourney(id,index,button.dataset.chapter);break;
  case 'start-reading-chapter':startJourney(id,0,button.dataset.chapter);break;
- case 'open-dialog-story':closeDialog();clearPaths();state.region='all';state.theme='all';state.query='';state.savedOnly=false;kind='all';endedPerson='';selectStory(id);break;
+ case 'open-dialog-story':if(journey?.stops[journeyIndex]===id){closeDialog();visitJourneyStop();break;}closeDialog();clearPaths();state.region='all';state.theme='all';state.query='';state.savedOnly=false;kind='all';endedPerson='';selectStory(id);break;
  case 'close-detail':{clearSelection();clearPaths();render();if(featuredPair)resetMap();$('.reading-pane').scrollTop=0;$('#browse-stories').focus({preventScroll:true});if(matchMedia('(max-width:900px)').matches)$('.map-stage').scrollIntoView({block:'start',behavior:'instant'});break;}
  case 'close-dialog':closeDialog();break;
  case 'browse-all':state.mode='all';resetFilters();break;
@@ -1099,7 +1134,7 @@ function wireEvents(){
  case 'compare-add':toggleCompare(id);break;
  case 'compare-remove-dialog':state.compare=state.compare.filter(x=>x!==id);render();showCompare();break;
  case 'start-journey':readingBrowser.remember(id);startJourney(id);break;
- case 'open-course':readingBrowser.remember(id);showCourse(id);break;
+ case 'open-course':{readingBrowser.remember(id);const book=collections.find(c=>c.id===id);if(book)connectedReader.resume(book.key);else showCourse(id);break;}
  case 'journey-prev':
  case 'journey-next':{
   const action=button.dataset.action;
@@ -1115,7 +1150,7 @@ function wireEvents(){
   $('#journey-strip [data-action="person-map-view"]')?.focus({preventScroll:true});break;
  case 'open-person-milestones':
   closeDialog();selectStory(id,{focus:false});visitMilestone(id,0);fitPersonPath();revealPersonMap();break;
- case 'journey-stop':if(selected?.milestones)endedPerson=selected.id;clearPaths();render();break;
+ case 'journey-stop':{const wasReading=!!journey;if(selected?.milestones)endedPerson=selected.id;clearPaths();if(wasReading)rememberReading();render();break;}
  case 'path-stop':
   if(journey){journeyIndex=index;visitJourneyStop();}
   else if(route)visitRouteStop(index);
@@ -1152,7 +1187,7 @@ function wireEvents(){
 function navigationKey(){return location.hash+'|'+JSON.stringify(viewHistory.current());}
 async function restoreNavigation(){
  const key=navigationKey();if(key===activeRestorationKey||key===lastRestorationKey)return;
- const serial=++restoreSerial,requestedHash=location.hash,targetContext=fieldContext(requestedHash,viewHistory.current());
+ const serial=++restoreSerial,requestedHash=location.hash,targetContext=investigationContext(requestedHash,fieldContext(requestedHash,viewHistory.current()));
  activeRestorationKey=key;viewHistory.cancel();regionalExplorer?.cancelRestore?.();
  const isCurrent=()=>serial===restoreSerial&&location.hash===requestedHash;
  try{
@@ -1184,6 +1219,7 @@ function restoreViewContext(context=initialNavigationContext){
  else if(target.panel==='places')discovery.showPlaces(target);
  else if(target.panel==='compare')showCompare();
  else if(target.panel==='pairs')showPairLibrary();
+ else if(target.panel==='investigation')connectedReader.show(target);
  else if(target.panel==='illustration')fieldGuide.show(target.id,target.frame);
  else if(target.panel==='readings'){readingBrowser.restoreFilters(target);showJourneys('reading');}
  else if(target.panel==='timeline'){chronologyRegion=target.region;chronologySpan=target.span;chronologyScope=target.scope;showChronology();}
@@ -1267,17 +1303,17 @@ async function init(){try{
  [expansionManifest,chinaWaterways]=await Promise.all([loadJSON('./data/'+CONTENT_MANIFEST),loadJSON('./data/china-waterways-v9.json')]);
  earlyChinaGuide=await loadJSON('./data/'+expansionManifest.earlyChinaGuideFile);
  const [extraRows,extraCourses]=await Promise.all([
-   Promise.all([...expansionManifest.files.map(f=>f.file),...fieldFiles].map(f=>loadJSON('./data/'+f))),
+   Promise.all([...expansionManifest.files.map(f=>f.file),...fieldFiles,...connectedFiles].map(f=>loadJSON('./data/'+f))),
    loadJSON('./data/'+expansionManifest.coursesFile)
  ]);
- expansionRecords=extraRows.flat();const additions=partitionExpansion(expansionRecords);histories.push(...additions.histories);people.push(...additions.people);courses.push(...extraCourses,...fieldCourses);
+ expansionRecords=extraRows.flat();const additions=partitionExpansion(expansionRecords);histories.push(...additions.histories);people.push(...additions.people);courses.push(...extraCourses,...fieldCourses,...collections);
  const evidenceReviews=expansionManifest.evidenceReviewsFile?await loadJSON('./data/'+expansionManifest.evidenceReviewsFile):[];
  const reviewedNarratives=new Map(applyEvidenceReviews([...histories,...people],evidenceReviews).map(r=>[r.id,r]));histories=histories.map(r=>reviewedNarratives.get(r.id));people=people.map(r=>reviewedNarratives.get(r.id));
  const [searchUpdate,reviewedUpdate,followupUpdate,latestUpdate,wartimeFollowup]=await Promise.all([loadJSON('./data/jiangshan-search-update.json'),loadJSON('./data/jiangshan-reviewed-update.json'),loadJSON('./data/jiangshan-followup-v15.json'),loadJSON('./data/jiangshan-reviewed-followup-v16.json'),loadJSON('./data/wartime-occupation-followup-v16.json')]);wartimeData=applyWartimeFollowup(applyWartimeFollowup(wartimeData,wartimeFollowup),warMapFollowup);
  const baseline=applyChinaReviews(eventChunks.flat(),chinaData,chinaReviews);chinaData=applySearchUpdate(baseline.library,searchUpdate);
  const reviewed=applyReviewedUpdate(baseline.events,people,chinaData,reviewedUpdate);const followup=applyReviewedUpdate(reviewed.events,reviewed.people,reviewed.library,followupUpdate);const latest=applyReviewedUpdate(followup.events,followup.people,followup.library,latestUpdate);
  const visualReviewed=expansionManifest.chinaReviewsFile?applyChinaReviews(latest.events,latest.library,await loadJSON('./data/'+expansionManifest.chinaReviewsFile)):latest;
- people=latest.people;chinaData=visualReviewed.library;chinaEvents=applyReaderCorrections(linkChinaContext(visualReviewed.events,[...histories,...people]));chinaSettlements=settlementChunks.flat();routes.push(...chinaRoutes(chinaData,chinaManifest));
+ people=latest.people;chinaData=visualReviewed.library;chinaEvents=applyDepth(applyReaderCorrections(linkChinaContext(visualReviewed.events,[...histories,...people])),await loadJSON('./data/'+depthFile));chinaSettlements=settlementChunks.flat();routes.push(...chinaRoutes(chinaData,chinaManifest));
  [chinaContextIndex,cshapesData]=await Promise.all([loadJSON('./data/china-context-index-v7.json'),loadJSON('./data/cshapes-periods-v7.geojson')]);cshapesData=normalizeMapCollection(cshapesData,d3.geoArea);chinaContextLoader=createChinaContextLoader(chinaContextIndex,async file=>normalizeMapCollection(await loadJSON('./data/'+file),d3.geoArea));
  // Phase metadata remains available for period guides; retired polygons are never loaded.
  const countryLayers=contemporaryData.layers.filter(layer=>layer.role==='countries'||layer.file.startsWith('contemporary-world'));
@@ -1301,6 +1337,7 @@ async function init(){try{
    catch(error){console.warn('Field illustrations catalogue unavailable:',error.message);}
    historyMedia=createHistoryMedia(mediaCatalog);
  }catch(error){mediaLoadFailed=true;console.warn('Historical images unavailable:',error.message);}
+ connectedReader=createConnectedReader({byId,getLand:()=>({coarse:land,detailed:contemporary}),getMedia:()=>historyMedia,getLanguage:()=>state.lang,setLanguage:async lang=>{if(lang==='zh')await ensureChineseSourceNotes();state.lang=lang;applyLanguage();render();},openDialog,sourceLink,escape:esc,updateURL,beginNavigation});
  fieldGuide=createFieldGuide({byId,escape:esc,getLanguage:()=>state.lang,openDialog,updateURL,sourceLink});
  eraChallenge=createEraChallenge({openDialog,byId,lang:()=>state.lang,historyMedia,esc});
  comparison=createComparison({getState:()=>state,records,byId,openDialog,regionName,historyMedia,esc,t,sourceLink,sourceReviewLabel,pairs:WORLD_PAIRS});

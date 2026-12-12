@@ -39,7 +39,7 @@ try{
  const animations=()=>page.locator('.field-diagram svg').evaluate(el=>el.getAnimations({subtree:true}).length);
  await open('year=1200&lang=en');
  const {total,biographies,readings,images}=await page.evaluate(()=>window.atlasAPI.contentCoverage());
- assert.deepEqual([total,biographies,readings,images],[2118,290,111,612]);
+ assert.deepEqual([total,biographies,readings,images],[2148,290,119,612]);
  await click('#reading-start .field-teaser');
  await waitScene(0,0);
  assert.equal(await isPlaying(),false);
@@ -157,6 +157,14 @@ try{
   console.log('PASS '+course.id+' '+course.recordIds.length+' stops');
  }
  assert.equal(stops,36);
+ await open('year=-6400&entry=jiahu-crane-flutes&reading=course-field-memory&lang=en');
+ await click('#detail .field-teaser');
+ await click('.field-story');
+ await page.waitForSelector('#journey-strip');
+ assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('reading'),'course-field-memory');
+ await click('#journey-strip [data-action=journey-next]');
+ await page.waitForFunction(()=>location.hash.includes('entry=diamond-sutra-868'));
+ console.log('PASS illustration to active reading retains position and next stop');
  assert.deepEqual(problems,[]);
  console.log('PASS all new reading stops on the map with no page or HTTP errors');
 }finally{

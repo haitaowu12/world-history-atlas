@@ -60,6 +60,12 @@ The [media manifest](dist/data/history-media.json) records each creator, collect
 
 The [development collection](docs/HISTORY_IN_MOTION.md) links the studies, recordings of measurements, museum catalogues and historical texts used for 27 stories and nine original diagrams. The [image review](docs/FIELD_IMAGES.md) covers 43 additional images. Each [catalogue entry](dist/data/field-images.json) names the creator, institution, source, alterations and reuse terms. The drawings, synthesized pitch comparisons and illustrative knot values serve as teaching examples. Rights in the historical images remain with their respective owners or follow the stated public-domain status.
 
+## The connected world · 相连的世界
+
+The [reader guide](docs/CONNECTED_WORLD.md) links to the research behind the [porcelain](docs/CONNECTED_PACIFIC.md), [silver](docs/CONNECTED_SILVER.md) and [cotton](docs/CONNECTED_COTTON.md) histories. The [chronicle review](docs/CONNECTED_DEPTH.md) preserves original Jiangshan text and attribution alongside new summaries. Each of the [seven places in Ming China](docs/CONNECTED_MING.md) has a source note.
+
+The Metropolitan Museum of Art supplies the [catalogue facts and object credits](dist/connected-objects.mjs). Public-domain photograph links open at the museum. Original teaching drawings are separate from photographs and collection scans. The route diagrams use Natural Earth land at 1:110 million and a uniform fill over the 1:50 million reference layer for local close-ups. No administrative edges from that reference layer are used to infer historical borders.
+
 ## Development and reuse
 
 Tony Wu developed and maintains World History Atlas with help from **OpenAI Codex** for coding, research assistance, drafting and verification. The project owner is responsible for the selection and review of what is published; AI assistance does not establish historical accuracy.

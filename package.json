@@ -20,7 +20,8 @@
     "build:palette": "node scripts/build-map-palette.mjs",
     "check:cartography": "node scripts/browser-cartography.mjs",
     "check:runtime": "node scripts/runtime-smoke.mjs",
-    "check:field": "node scripts/browser-field.mjs"
+    "check:field": "node scripts/browser-field.mjs",
+    "check:connected": "node scripts/browser-connected.mjs"
   },
   "engines": {
     "node": ">=22"
