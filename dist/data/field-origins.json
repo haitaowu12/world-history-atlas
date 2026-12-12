@@ -1,0 +1,531 @@
+[
+  {
+    "id": "shubayqa-charred-bread",
+    "title": {
+      "en": "A burnt crumb puts bread before farming",
+      "zh": "一粒焦屑把面饼的故事推到了农耕之前"
+    },
+    "shortTitle": {
+      "en": "Bread at Shubayqa",
+      "zh": "舒拜卡的面饼"
+    },
+    "start": -12450,
+    "end": -12250,
+    "region": "west-central-asia",
+    "theme": "knowledge",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 32.41,
+      "lon": 37.23,
+      "label": "Shubayqa 1, Black Desert, northeastern Jordan",
+      "labelI18n": {
+        "en": "Shubayqa 1, Black Desert, northeastern Jordan",
+        "zh": "约旦东北部黑沙漠，舒拜卡一号遗址"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "What makes a blackened lump of food look like bread? At Shubayqa, Natufian foragers built a round hearth of flat basalt stones. Later, people made another hearth almost directly above it. Both held scraps of charred food.\n\nUnder a microscope, researchers saw tiny pores in 24 fragments and pieces of cereal tissue in some of them. Several also held traces of other plants, probably including club-rush tubers. People could make something like flatbread from wild plants long before farmers grew domesticated wheat. How often they ate it remains an open question.",
+      "zh": "一团焦黑的食物，凭什么认作面饼？舒拜卡的纳图夫采集者用扁平的玄武岩石块围成圆形火塘。后来，人们几乎在原址正上方又建了一座火塘。两处都留下了炭化的食物碎屑。\n\n研究者在显微镜下看见了24块碎屑中的细孔，还在部分碎屑里辨认出谷物组织。几块里也有其他植物的痕迹，可能包括藨草的块茎。早在农民种植驯化小麦之前，人们就能用野生植物做出类似薄饼的食物。至于多久吃一次，仍是个谜。"
+    },
+    "dateNote": {
+      "en": "Seven dates from short-lived plant remains put the hearths at about 14,400–14,200 calibrated years before 1950. The window covers the two hearths. Other parts of the site have different dates.",
+      "zh": "火塘内短寿命植物遗存的七个测年结果，指向距1950年约14,400至14,200个校正年。此处的年代只对应两座火塘，遗址其他部分另有年代。"
+    },
+    "relatedIds": [
+      "takarkori-plant-waxes",
+      "nanchoc-house-floors",
+      "gobekli-tepe"
+    ],
+    "sources": [
+      {
+        "title": "Archaeobotanical evidence reveals the origins of bread 14,400 years ago in northeastern Jordan",
+        "publisher": "Arranz-Otaegui et al. · PNAS",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6077754/",
+        "evidenceNote": "The hearth descriptions, seven plant dates and micrographs explain why the authors classified 24 pieces as bread-like. Plant identifications differ in confidence.",
+        "evidenceNoteZh": "火塘描述、七个植物测年结果和显微图像说明了研究者将24块碎屑归入面饼类的依据。各种植物的鉴定把握不一。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "High Resolution AMS Dates from Shubayqa 1, northeast Jordan Reveal Complex Origins of Late Epipalaeolithic Natufian in the Levant",
+        "publisher": "Richter et al. · Scientific Reports",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5717003/",
+        "evidenceNote": "A separate dating study describes successive phases of Structure 1 and the later hearth above the buried pavement.",
+        "evidenceNoteZh": "另一项测年研究记述了一号建筑的各使用阶段，以及旧地面被埋后修建的火塘。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "WA1"
+      ],
+      "sourceReview": "Cross-checked microscopy against the published sequence of the two hearths.",
+      "reviewLimit": {
+        "en": "The pores and plant tissues support a food category. They cannot supply an exact recipe or identify where baking began.",
+        "zh": "细孔和植物组织有助于判断食物类别，无法还原确切配方或确定烘烤食物的发源地。"
+      }
+    }
+  },
+  {
+    "id": "calvert-island-footprints",
+    "title": {
+      "en": "Twenty-nine footprints beneath a beach",
+      "zh": "海滩下的二十九枚脚印"
+    },
+    "shortTitle": {
+      "en": "Calvert Island tracks",
+      "zh": "卡尔弗特岛足迹"
+    },
+    "start": -11370,
+    "end": -10680,
+    "region": "north-america",
+    "theme": "knowledge",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 51.65,
+      "lon": -128.12,
+      "label": "Northern Calvert Island, central coast of British Columbia, Canada",
+      "labelI18n": {
+        "en": "Northern Calvert Island, central coast of British Columbia, Canada",
+        "zh": "加拿大不列颠哥伦比亚省中部海岸，卡尔弗特岛北部"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Press a foot into wet clay and a little ridge rises around it. Bury the print before waves erase it and even the toes can survive. Researchers looking beneath a Calvert Island beach found 29 human footprints in at least three sizes. Some pointed in different directions.\n\nThe field team included members of the Heiltsuk and Wuikinuxv First Nations. They searched here because the local sea level was once just two to three metres lower. The prints put people on this shore near the end of the ice age. They cannot tell us how far anyone had travelled.",
+      "zh": "脚踩进湿黏土，边缘就会挤起一圈泥。若在海浪抹平脚印之前有沉积物将它盖住，连脚趾印都可能留下。研究者在卡尔弗特岛一处海滩下发现了29枚人类足迹，至少有三种大小，朝向也各不相同。\n\n海尔楚克和威基努克夫两个第一民族的成员也参加了考察。团队选中这里，是因为当时当地的海平面只比今天低两三米。足迹告诉我们，冰期将尽时有人踏上这片海岸。至于他们走了多远，脚印无从回答。"
+    },
+    "dateNote": {
+      "en": "Pine twigs in the track layer and the layers above it help date the impressions. The study gives a range of 13,317–12,633 calibrated years before 1950, rounded here to the nearest decade.",
+      "zh": "足迹层中的松枝和上方地层为判断年代提供了线索。研究给出的范围为距1950年13,317至12,633个校正年，地图换算后约取至十年。"
+    },
+    "relatedIds": [
+      "fa-hien-lena-forest-floor",
+      "alor-shell-hooks",
+      "sivullirmiut-early-arctic-history"
+    ],
+    "sources": [
+      {
+        "title": "Terminal Pleistocene epoch human footprints from the Pacific coast of Canada",
+        "publisher": "McLaren et al. · PLOS ONE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5873988/",
+        "evidenceNote": "The excavators document 29 impressions, the local sea-level reconstruction, field partners, dated wood and disturbance in the overlying deposits.",
+        "evidenceNoteZh": "发掘报告记录了29枚足迹、当地海平面的重建、田野合作团队、木材测年及上覆地层受到的扰动。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Fascination with Footprints",
+        "publisher": "Hakai Institute",
+        "url": "https://hakai.org/stories/fascination-footprints",
+        "evidenceNote": "This early field account follows the first print into a larger excavation. The later paper updates both the count and dates.",
+        "evidenceNoteZh": "这篇早期田野报道从第一枚脚印讲到扩大发掘，后来的论文更新了数量和年代。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Oldest Known Human Footprints in North America Discovered on Canada’s Pacific Coast",
+        "publisher": "Smithsonian Magazine · 2018",
+        "url": "https://www.smithsonianmag.com/smart-news/earliest-known-footprints-discovered-canadas-pacific-coast-180968632/",
+        "evidenceNote": "Contemporary reporting describes the toe, arch and heel marks. The headline reflects a 2018 claim of priority that this entry leaves aside.",
+        "evidenceNoteZh": "当年的报道介绍了脚趾、足弓和脚跟留下的痕迹。标题中的“最早”反映2018年的说法，本条目不作此判断。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "NA1"
+      ],
+      "sourceReview": "The final excavation paper supersedes preliminary counts and dates. No migration path is drawn.",
+      "reviewLimit": {
+        "en": "These dates bracket the impressions. The people could have crossed the clay on different occasions. The pin represents northern Calvert Island.",
+        "zh": "测年给出了足迹的年代范围。人们可能在不同时间踏过这片黏土。地图以岛北部为代表点。"
+      }
+    }
+  },
+  {
+    "id": "fa-hien-lena-forest-floor",
+    "title": {
+      "en": "A rainforest cave floor holds the remains of many visits",
+      "zh": "雨林洞穴的地面留下了多次到访的痕迹"
+    },
+    "shortTitle": {
+      "en": "Fa-Hien Lena",
+      "zh": "法显洞"
+    },
+    "start": -11050,
+    "end": -10050,
+    "region": "south-asia",
+    "theme": "knowledge",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 6.6,
+      "lon": 80.22,
+      "label": "Fa-Hien Lena, Kalutara District, southwestern Sri Lanka",
+      "labelI18n": {
+        "en": "Fa-Hien Lena, Kalutara District, southwestern Sri Lanka",
+        "zh": "斯里兰卡西南部卡卢特勒区，法显洞"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Which part of a cave floor would you sample first? At Fa-Hien Lena a dark band of sandy earth held the site’s densest concentration of objects and other traces of people. In one patch, wood charcoal lay tightly packed with bits of burnt bone, snail shell and plant material.\n\nPeople may have swept out a hearth here. Water moving across the floor could also have gathered debris in one place. The same layer that makes human activity easy to see makes it hard to separate one visit from the next.",
+      "zh": "如果要从洞穴地面取样，你会先选哪里？在法显洞，有一层深色砂质土，出土的物件和人类活动痕迹比其他地层都密集。其中一小块地方，木炭、烧过的碎骨、蜗牛壳和植物残片紧紧挤在一起。\n\n人们可能曾把清理火塘时扒出的残渣堆在这里。流过地面的水也可能把碎屑汇到了一处。这层土让人一眼就能看出有人来过，却难以分清每次到访各留下了什么。"
+    },
+    "dateNote": {
+      "en": "The map isolates the excavators’ Phase C, about 13,000–12,000 calibrated years before 1950. Both much older and much younger layers survive in this shelter.",
+      "zh": "地图选取发掘者划分的C期，约为距1950年13,000至12,000个校正年。这个岩棚里也有年代早得多和晚得多的地层。"
+    },
+    "relatedIds": [
+      "shubayqa-charred-bread",
+      "cloggs-cave-wood",
+      "nanchoc-house-floors"
+    ],
+    "sources": [
+      {
+        "title": "Microliths in the South Asian rainforest ~45–4 ka. New insights from Fa-Hien Lena Cave, Sri Lanka",
+        "publisher": "Wedage et al. · PLOS ONE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6774521/",
+        "evidenceNote": "The stratigraphy section describes the Phase C charcoal and charred particles. The authors discuss water movement and clearance of debris as possible ways the deposit formed.",
+        "evidenceNoteZh": "地层部分介绍了C期的木炭和炭化颗粒。作者讨论了水流搬运和清理废弃物这两种可能的堆积过程。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Of forests and grasslands. Human, primate, and ungulate palaeoecology in Late Pleistocene-Holocene Sri Lanka",
+        "publisher": "Frontiers in Earth Science",
+        "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1133281/full",
+        "evidenceNote": "The site description locates the shelter in the wet zone and describes the dense deposits from 13,000–12,000 calibrated years before present.",
+        "evidenceNoteZh": "遗址概况交代了岩棚位于湿润地带的地理背景，并介绍了距今13,000至12,000个校正年的密集堆积。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SA1"
+      ],
+      "sourceReview": "Compared the depositional interpretation with the site description in the later palaeoecological analysis.",
+      "reviewLimit": {
+        "en": "The debris is a mixture. Its position cannot fix the location of a single meal or fire.",
+        "zh": "这里的碎屑来自混合堆积，无法据此确定某顿饭或某次生火的确切地点。"
+      }
+    }
+  },
+  {
+    "id": "cloggs-cave-wood",
+    "title": {
+      "en": "A wooden stem survives beside a tiny hearth",
+      "zh": "小火塘边，木枝保存了上万年"
+    },
+    "shortTitle": {
+      "en": "Cloggs Cave",
+      "zh": "克洛格斯洞"
+    },
+    "start": -10490,
+    "end": -9980,
+    "region": "oceania",
+    "theme": "culture",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": -37.48,
+      "lon": 148.17,
+      "label": "Buchan area, Krauatungalung Country, southeastern Australia",
+      "labelI18n": {
+        "en": "Buchan area, Krauatungalung Country, southeastern Australia",
+        "zh": "澳大利亚东南部布坎一带，克劳阿通加隆人的传统领地"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "At the invitation of Gunaikurnai Elders, archaeologists investigated a small piece of wood protruding from the wall of an old excavation. It belonged to a trimmed branch of a she-oak tree. The wood lay beside a thin patch of ash. A second, later hearth also held a single shaped stem.\n\nWhat could explain the repeated pairing? Gunaikurnai knowledge holders and researchers connected the finds with ritual practices that were also described in the nineteenth century. The wood could be dated. Understanding its significance took a conversation across generations.",
+      "zh": "应古奈库尔奈长者的邀请，考古学家研究了旧探方侧壁上露出的一小截木头。它原是一根修整过的木麻黄属树枝，旁边留着一层薄灰。另一座年代稍晚的小火塘里，也只有一根加工过的木枝。\n\n这样的组合为何反复出现？古奈库尔奈的知识传承者和研究者把发现与当地的仪式传统联系起来。十九世纪的文献里也有相关记载。实验室能测出木枝的年代，要理解它的意义，还得听不同世代的人讲述。"
+    },
+    "dateNote": {
+      "en": "The older stem gave a calibrated range of 12,440–11,930 years before 1950. This dates the wood. The age model for the whole hearth has a wider range.",
+      "zh": "较早木枝的测年范围为距1950年12,440至11,930个校正年。这个年代只对应木材，整个火塘的年代模型给出的范围更宽。"
+    },
+    "relatedIds": [
+      "fa-hien-lena-forest-floor",
+      "budj-bim",
+      "calvert-island-footprints"
+    ],
+    "sources": [
+      {
+        "title": "Archaeological evidence of an ethnographically documented Australian Aboriginal ritual dated to the last ice age",
+        "publisher": "David et al. · Nature Human Behaviour",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343701/pdf/",
+        "evidenceNote": "The excavators report the lower stem’s direct radiocarbon result, sample Wk-50278. They also distinguish the modelled dates for the two installations.",
+        "evidenceNoteZh": "发掘者报告了下层木枝样品Wk-50278的直接碳十四测年结果，并分别说明了两处遗迹的年代模型。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "12,000 years of Gunaikurnai cultural knowledge transfer",
+        "publisher": "Gunaikurnai Land and Waters Aboriginal Corporation",
+        "url": "https://gunaikurnai.org/500-generations-of-knowledge-transfer/",
+        "evidenceNote": "The community account names the Country, describes the two finds and explains the cultural interpretation in the words of Elders and researchers.",
+        "evidenceNoteZh": "这份社群记录说明了遗址所在的传统领地和两处发现，并引用长者与研究者的话来阐释其文化意义。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "OC2"
+      ],
+      "sourceReview": "Compared the published stem measurements with the interpretation shared by the Gunaikurnai Land and Waters Aboriginal Corporation.",
+      "reviewLimit": {
+        "en": "The map marks the Buchan area. The link with ritual practice is the interpretation of the partners in the research. The time window applies only to the older stem.",
+        "zh": "地图标示布坎一带。将遗迹与仪式传统联系起来，是合作研究各方的解释。时间范围只对应较早的木枝。"
+      }
+    }
+  },
+  {
+    "id": "alor-shell-hooks",
+    "title": {
+      "en": "Five shell fishhooks accompanied a burial on Alor",
+      "zh": "阿洛岛墓葬中的五件贝制鱼钩"
+    },
+    "shortTitle": {
+      "en": "Alor shell hooks",
+      "zh": "阿洛岛贝制鱼钩"
+    },
+    "start": -9360,
+    "end": -9125,
+    "region": "southeast-asia",
+    "theme": "culture",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": -8.42,
+      "lon": 124.57,
+      "label": "Tron Bon Lei rock shelters, south coast of Alor, Indonesia",
+      "labelI18n": {
+        "en": "Tron Bon Lei rock shelters, south coast of Alor, Indonesia",
+        "zh": "印度尼西亚阿洛岛南岸，特龙邦莱岩棚"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Four of the shell fishhooks from a burial on Alor curl almost into circles. The fifth survives as a fragment that may once have formed a J. Beside them the excavators found a pierced shell. Objects associated with catching food had a place in burial, too.\n\nThe dates posed a puzzle. Charcoal nearby gave older ages than a sample from one of the hooks. A piece of wood can already be old when someone burns it. A later review gave more weight to the shell date. The contents of the grave leave open who used the hooks in life.",
+      "zh": "阿洛岛一座墓葬中的四件贝制鱼钩几乎弯成了圆圈。第五件只留下一段，原来可能呈J形。发掘者还在一旁发现了一枚穿孔的贝壳。用来获取食物的物件，也出现在安葬逝者的场合。\n\n测年结果引出了一个疑问。附近的木炭比一件鱼钩的贝壳样品更古老。树木长出年轮的时间，可能比木材燃烧的时间早得多。后来的研究更看重贝壳的测年结果。生前究竟是谁使用这些鱼钩，仍无法从随葬品断定。"
+    },
+    "dateNote": {
+      "en": "The map follows hook C, dated to 11,310–11,075 calibrated years before 1950 using a marine calibration and regional correction. The shell could predate its use as a hook.",
+      "zh": "地图采用C号鱼钩的贝壳年代，经海洋校正曲线和区域修正，约为距1950年11,310至11,075个校正年。贝壳的形成可能早于鱼钩的使用。"
+    },
+    "relatedIds": [
+      "calvert-island-footprints",
+      "cloggs-cave-wood",
+      "jomon-northern-japan"
+    ],
+    "sources": [
+      {
+        "title": "Fishing in life and death. Pleistocene fish-hooks from a burial context on Alor Island, Indonesia",
+        "publisher": "O’Connor et al. · Antiquity",
+        "url": "https://www.cambridge.org/core/journals/antiquity/article/fishing-in-life-and-death-pleistocene-fishhooks-from-a-burial-context-on-alor-island-indonesia/BD9145338CF10EE824AC4A7F0AF7E2D9",
+        "evidenceNote": "Figures 7–8 distinguish four circular hooks and one fragment. The dating section reports sample S-ANU-41825 and explains possible old wood in the charcoal samples.",
+        "evidenceNoteZh": "图7和图8区分了四件近圆形鱼钩与一件残片。测年部分列出样品S-ANU-41825，并说明木炭样品可能存在老木效应。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Talking Dead. New burials from Tron Bon Lei (Alor Island, Indonesia)",
+        "publisher": "Samper-Carro et al. · PLOS ONE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401180/",
+        "evidenceNote": "The follow-up study compares several estimates for burial TLB-1. Its authors favour the date from the shell among the grave goods.",
+        "evidenceNoteZh": "后续研究比较了TLB-1号墓葬的几种年代估计。作者认为随葬品中贝壳的测年结果更为可信。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SE2"
+      ],
+      "sourceReview": "Used the hook’s direct calibrated age from the 2017 report and checked it against the 2022 reassessment of TLB-1.",
+      "reviewLimit": {
+        "en": "This pin indicates the south coast of Alor. It gives no exact burial location. Fishing skill and social roles cannot be assigned from the grave goods alone.",
+        "zh": "地图只标示阿洛岛南岸一带。仅凭随葬品无法确定墓主的捕鱼技艺和社会分工。"
+      }
+    }
+  },
+  {
+    "id": "nanchoc-house-floors",
+    "title": {
+      "en": "What stuck to teeth in the Ñanchoc Valley?",
+      "zh": "尼安乔克河谷的人们，牙齿上留下了什么？"
+    },
+    "shortTitle": {
+      "en": "Ñanchoc house floors",
+      "zh": "尼安乔克的房屋地面"
+    },
+    "start": -9250,
+    "end": -4050,
+    "region": "latin-america",
+    "theme": "knowledge",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": -6.96,
+      "lon": -79.24,
+      "label": "Ñanchoc Valley, western foothills of the Andes, northern Peru",
+      "labelI18n": {
+        "en": "Ñanchoc Valley, western foothills of the Andes, northern Peru",
+        "zh": "秘鲁北部安第斯山西麓，尼安乔克河谷"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Excavators recovered bits of plants from hearths and floors in thirteen houses in northern Peru. A squash seed places the plant in a settlement. How could anyone tell whether people ate the flesh?\n\nA second study examined 39 human teeth from four sites. Most yielded grains of starch trapped in hardened dental plaque. By comparing their shapes with modern samples, researchers identified squash flesh, peanuts and beans. The tiny grains even added foods that the larger plant remains had missed. The bean starch still leaves a question. Was it a lima bean or a common bean?",
+      "zh": "在秘鲁北部，发掘者从十三座房屋的火塘和地面上找到了植物残片。一粒南瓜籽能证明聚落里有南瓜。可人们吃过瓜肉吗？\n\n另一项研究检查了四处遗址的39颗人牙。大多数牙齿的牙结石里都藏着淀粉粒。研究者将它们与现代样品的形状对照，辨认出了南瓜果肉、花生和菜豆属植物。小小的淀粉粒，补上了较大植物遗存没有留下的食物线索。至于吃的是利马豆还是普通菜豆，仍然难以分辨。"
+    },
+    "dateNote": {
+      "en": "The houses span about 11,200–6,000 calibrated years before 1950. The teeth come from a shorter interval within that sequence. Associated materials supplied their dates.",
+      "zh": "这些房屋的年代跨度约为距1950年11,200至6,000个校正年。人牙只对应其中一段较短的时期，年代依据与牙齿一同出土的材料推断。"
+    },
+    "relatedIds": [
+      "shubayqa-charred-bread",
+      "takarkori-plant-waxes",
+      "caral"
+    ],
+    "sources": [
+      {
+        "title": "Starch grains on human teeth reveal early broad crop diet in northern Peru",
+        "publisher": "Piperno and Dillehay · PNAS",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2604935/",
+        "evidenceNote": "The authors report the calibrated house sequence and separate dates on associated material for the dental study. The starch analysis distinguishes squash flesh but leaves the bean species open.",
+        "evidenceNoteZh": "作者列出了房屋序列的校正年代，另列人牙研究所用伴出材料的年代。淀粉分析能辨认南瓜果肉，尚难确定菜豆的具体种类。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Preceramic adoption of peanut, squash, and cotton in northern Peru",
+        "publisher": "Dillehay et al. · Science",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17600214/",
+        "evidenceNote": "The abstract reports directly dated plant remains and evidence for household production. Its ages are radiocarbon years and require calibration before calendar use.",
+        "evidenceNoteZh": "摘要报告了直接测年的植物遗存和家庭生产的证据。文中的碳十四年代须经校正才能换算为日历年代。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-abstract"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA2"
+      ],
+      "sourceReview": "Separated the broad calendar range of the houses from the uncalibrated radiocarbon ages of the plant and dental contexts.",
+      "reviewLimit": {
+        "en": "The pin represents the valley. The finds come from multiple sites and periods. The three teeth submitted for direct dating had too little protein for a result.",
+        "zh": "地图以河谷为代表点。材料来自多处遗址和不同时期。送去直接测年的三颗人牙因蛋白质不足而未能测出年代。"
+      }
+    }
+  },
+  {
+    "id": "takarkori-plant-waxes",
+    "title": {
+      "en": "Cooking pots kept a trace of the green Sahara",
+      "zh": "陶锅里留住了绿色撒哈拉的痕迹"
+    },
+    "shortTitle": {
+      "en": "Saharan plant waxes",
+      "zh": "撒哈拉的植物蜡"
+    },
+    "start": -8200,
+    "end": -6400,
+    "region": "africa",
+    "theme": "knowledge",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 24.51,
+      "lon": 10.46,
+      "label": "Takarkori rock shelter, Tadrart Acacus, southwestern Libya",
+      "labelI18n": {
+        "en": "Takarkori rock shelter, Tadrart Acacus, southwestern Libya",
+        "zh": "利比亚西南部阿卡库斯山地，塔卡科里岩棚"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "A pot can outlast its contents by thousands of years. In the mountains of southwestern Libya, traces of plant fats and waxes survived in broken pottery. When people here hunted, fished and gathered food, grasslands and pools lay across parts of today’s desert.\n\nResearchers compared fragments from Takarkori with others from Uan Afuda cave. Some of the waxes resembled those of plants that float on water or grow beneath it. Grass seeds found at Takarkori add another clue. The people who used these pots could draw on foods from both dry ground and wetlands.",
+      "zh": "陶锅里的东西早已不见，锅本身却能留存数千年。在利比亚西南部山区，破碎的陶片里还保留着植物油脂和蜡的痕迹。当人们在这里狩猎、捕鱼和采集时，如今的沙漠里有些地方还是草原，散布着一处处水塘。\n\n研究者把塔卡科里的陶片和乌安阿富达洞穴的陶片作了比较。有些蜡的成分与漂浮在水面或生长在水下的植物相似。塔卡科里出土的禾草种子又添了一条线索。使用这些陶锅的人，可以从陆地和湿地两边获取食物。"
+    },
+    "dateNote": {
+      "en": "The window follows the pottery study’s early phase at Takarkori, about 8200–6400 BCE. The two sites have different occupation histories. The study also examined later pots.",
+      "zh": "这里采用陶器研究划分的塔卡科里早期阶段，约为公元前8200至前6400年。两处遗址各有自己的使用历史。研究还分析了较晚期的陶器。"
+    },
+    "relatedIds": [
+      "nanchoc-house-floors",
+      "shubayqa-charred-bread",
+      "jomon-northern-japan"
+    ],
+    "sources": [
+      {
+        "title": "Earliest direct evidence of plant processing in prehistoric Saharan pottery",
+        "publisher": "Dunne et al. · Nature Plants",
+        "url": "https://research-information.bris.ac.uk/ws/files/94732924/NPLANTS_16071851A_Final_Text_Earliest_plant_processing_.pdf",
+        "evidenceNote": "The residue study distinguishes plant and animal traces at two sites. Some waxes have the chemical pattern expected in aquatic plants. The authors give calibrated BCE dates for the early phase.",
+        "evidenceNoteZh": "两处遗址的残留物研究区分了植物和动物来源的痕迹。一些蜡呈现出水生植物特有的化学分布。作者列出了早期阶段的公元前校正年代。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Spatial analyses of archaeobotanical record reveal site uses and activities at Early to Middle Holocene Takarkori (Libya, Central Sahara)",
+        "publisher": "di Lernia et al. · PLOS ONE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11498675/",
+        "evidenceNote": "The plant survey and chronology table describe plant remains, the early fishing and gathering communities and the wetter setting.",
+        "evidenceNoteZh": "植物遗存调查和年代分期表介绍了植物遗存、早期渔猎采集社群及当时较为湿润的环境。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Aquatic fauna from the Takarkori rock shelter reveals the Holocene central Saharan climate and palaeohydrography",
+        "publisher": "Van Neer et al. · PLOS ONE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7029841/",
+        "evidenceNote": "Independent evidence from freshwater animals and lake sediments helps reconstruct the wetland landscape around the shelter.",
+        "evidenceNoteZh": "淡水动物遗存和湖相沉积提供了另一类证据，帮助重建岩棚周边的湿地景观。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "AF3"
+      ],
+      "sourceReview": "Compared the residue analysis with site archaeobotany and a separate reconstruction of the local water bodies.",
+      "reviewLimit": {
+        "en": "Plant waxes give clues to the types of plants processed. The evidence cannot specify a single dish or establish that people grew those plants.",
+        "zh": "植物蜡能提示人们加工了哪些类型的植物，却无法确定具体菜肴，也不足以证明人们栽种了这些植物。"
+      }
+    }
+  }
+]

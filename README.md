@@ -10,6 +10,20 @@ An English–Chinese atlas for exploring what was happening in different parts o
 
 *Live interface, 11 November 2026. A light, map-first layout with red accents, readable story cards and regional timelines kept alongside the map.*
 
+## In development · December 2026
+
+**[China in 837 entries](docs/CHRONICLE.md)** · Search across 18 periods in Chinese or English. Switch between a short reading, its original heading and the sources behind it. The [offline reader](docs/Connected-World.html) also includes 35 zoomable museum photographs and the [Ming study](docs/CONNECTED_MING.md) with a dated 1580 outline.
+
+**[The connected world](docs/CONNECTED_WORLD.md)** · Turn a porcelain fragment from a California dig, trace water through the mills of Potosí or follow a thread across a loom. Open **Readings → The connected world** for eight investigations, 17 new illustrations, ten route diagrams and 42 museum objects. [Download the reader](docs/Connected-World.html) · [Watch the 30-second preview](docs/images/connected-world.mp4).
+
+**[History in motion](docs/HISTORY_IN_MOTION.md)** · Try the seven pitches of a Jiahu bone flute, follow water through a mountain or see the size groups in the Calvert Island footprints. Open **Readings → History in motion** for nine interactive illustrations and six guided readings. The collection adds 15 archaeology stories, 12 biographies and 43 credited images. [Watch the 25-second preview](docs/images/history-in-motion.mp4).
+
+**Who fed the city?** Explore Song markets and Cahokia on one map, then slide through the years they share. This branch adds 14 bilingual comparisons, a seven-stop reading on early settlements and a five-round chronology challenge.
+
+**Follow a territory through time.** Colours stay with the same map unit across years. Switch between dated outlines and fixed 2022 geography, or hide story pins to inspect borders. [Map changes, examples and coverage limits](docs/MAP_CONTINUITY_2026_12_12.md).
+
+[Preview and walkthrough](docs/ATLAS_REVIEW_2026_12_12.md) · [Evidence for each comparison](docs/WORLD_PAIRS.md) · [Collection audit](docs/WORLD_CONTENT_AUDIT.md) · [Jiangshan review](docs/JIANGSHAN_REVIEW_2026_12_12.md)
+
 ## Explore
 
 - **See the wider world.** Choose a year, search across regions and themes, and compare states and dynasties side by side.

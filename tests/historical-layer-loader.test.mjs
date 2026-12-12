@@ -21,7 +21,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 test('transport index is reproducible from current source files and reviewed temporal selectors',()=>{
   assert.deepEqual(buildHistoricalLayerIndex(),index);
-  assert.equal(index.layers.length,snapshots.layers.length);
+  assert.equal(index.layers.filter(l=>!l.supplement).length,snapshots.layers.length);
   assert.equal(index.layers.reduce((sum,layer)=>sum+layer.featureCount,0),eager.length);
   assert.equal(new Set(index.layers.flatMap(layer=>layer.featureIds)).size,eager.length);
   for(const snapshot of index.snapshots)
@@ -69,25 +69,33 @@ test('previous snapshot requests retain every exact dated ghost outline, includi
 
 test('CShapes regional supplements and contemporary fallback references retain eager composition',()=>{
   const cshapes=read('cshapes-periods-v7.geojson');
-  for(const year of [1886,1890,1893,1898,1900,1914,1938,1945,1960,2019]){
+  for(let year=1886;year<=2019;year++){
     const annual=selectCshapesAt(cshapes,year);
-    assert.deepEqual(ids(composeCountryPeriodContext(annual,indexed(year),year)),ids(composeCountryPeriodContext(annual,eager,year)),String(year));
+    const expected=ids(composeCountryPeriodContext(annual,eager,year));
+    assert.deepEqual(ids(composeCountryPeriodContext(annual,indexed(year),year)),expected,String(year));
+    const display=indexed(year,{display:true});
+    assert.deepEqual(ids(composeCountryPeriodContext(annual,display,year)),expected,'display '+year);
+    if(year>=1902)assert.equal(display.length,0,'unneeded historical request '+year);
   }
   const current=modern.layers.filter(layer=>layer.role==='countries'||layer.file.startsWith('contemporary-world')).flatMap(layer=>read(layer.file).features);
   for(const year of [2020,2021,2022,2023,2026])
     assert.deepEqual(contemporaryFeaturesAt(current,indexed(year),year,modern),contemporaryFeaturesAt(current,eager,year,modern),String(year));
 });
 
-test('default 1200 view fetches its five source files instead of all 31 historic layers',async()=>{
+test('default 1200 view keeps five original sources and fetches only eligible additions',async()=>{
   const requests=[],loader=createHistoricalLayerLoader(index,snapshots.snapshots,async file=>{requests.push(file);return collections.get(file);});
   const result=await loader.load(1200);
   const wanted=['territories-legacy-01.geojson','territories-context-01.geojson','territories-early-regional-01.geojson','territories-regional-gaps-01.geojson','china-open-song-jin-1141-v18.geojson'];
+  const extra=index.layers.filter(l=>l.supplement&&historicalContextFeatures(collections.get(l.file).features,1200).length);
+  wanted.push(...extra.map(l=>l.file));
   assert.deepEqual(requests,wanted);
   assert.equal(result.current,true);
   assert.equal(loader.ready(1200),true);
   assert.deepEqual(ids(historicalContextFeatures(result.features,1200)),ids(historicalContextFeatures(eager,1200)));
   const selectedBytes=loader.required(1200).reduce((sum,layer)=>sum+layer.bytes,0),allBytes=index.layers.reduce((sum,layer)=>sum+layer.bytes,0);
-  assert.equal(selectedBytes,1491194);assert.equal(allBytes,7361243);
+  assert.equal(selectedBytes-extra.reduce((n,l)=>n+l.bytes,0),1491194);
+  assert.equal(allBytes-index.layers.filter(l=>l.supplement).reduce((n,l)=>n+l.bytes,0),7361243);
+  assert.ok(selectedBytes<2500000);
   await loader.load(1200);
   assert.deepEqual(requests,wanted,'revisiting a year reuses successful file loads');
 });

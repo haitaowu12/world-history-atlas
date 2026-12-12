@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {pathToFileURL,fileURLToPath} from 'node:url';
+import {loadReaderMedia} from './lib/atlas-records.mjs';
 import {CONTENT_MANIFEST} from '../dist/content-expansion.mjs';
+import {checkPerspective} from './browser-perspective.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.resolve(process.env.ATLAS_BROWSER_OUTPUT||path.join(root,'browser-evidence'));
@@ -19,7 +21,7 @@ let browser;
 const evidence={startedAt:new Date().toISOString(),checks:[],browser:null};
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,'dist/data',file),'utf8'));
 const manifest=read(CONTENT_MANIFEST);
-const media=read(manifest.mediaFile||'history-media.json');
+const media=loadReaderMedia();
 const priorCourses=new Set(read(read(manifest.baseline.manifest).coursesFile).map(course=>course.id));
 const readings=read(manifest.coursesFile).filter(course=>!priorCourses.has(course.id));
 const mark=(name,details={})=>{evidence.checks.push({name,status:'passed',...details});console.log('PASS '+name);};
@@ -34,7 +36,9 @@ try{
   browser=await chromium.launch(process.env.ATLAS_CHROME_EXECUTABLE?{executablePath:process.env.ATLAS_CHROME_EXECUTABLE}:{channel:'chrome'});
   evidence.browser=await browser.version();
   const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
-  await context.tracing.start({screenshots:true,snapshots:true,sources:true});
+  // A full trace retains snapshots of the map and its layers for each interaction.
+  const trace=process.env.ATLAS_BROWSER_TRACE!=='0';
+  if(trace)await context.tracing.start({screenshots:true,snapshots:true,sources:true});
   const page=await context.newPage(),errors=[],unexpected=[];
   page.on('pageerror',error=>errors.push(String(error)));
   page.on('response',response=>{if(response.status()>=400)unexpected.push({url:response.url(),status:response.status()});});
@@ -97,10 +101,17 @@ try{
   mark('War and regular controls remain compact with an entry open across desktop and narrow layouts');
 
   // Decode every distributed file; a successful HTTP response is insufficient.
-  const imageResults=await page.evaluate(async items=>Promise.all(items.map(item=>new Promise(resolve=>{
-    const image=new Image();image.onload=()=>resolve({id:item.id,width:image.naturalWidth,height:image.naturalHeight});
-    image.onerror=()=>resolve({id:item.id,error:true});image.src='./'+item.file;
-  }))),media.items);
+  // Bound simultaneous decodes so the full catalogue also runs on small machines.
+  const imageResults=await page.evaluate(async items=>{
+    const results=[];
+    for(let i=0;i<items.length;i+=12){
+      results.push(...await Promise.all(items.slice(i,i+12).map(item=>new Promise(resolve=>{
+        const image=new Image();image.onload=()=>resolve({id:item.id,width:image.naturalWidth,height:image.naturalHeight});
+        image.onerror=()=>resolve({id:item.id,error:true});image.src='./'+item.file;
+      }))));
+    }
+    return results;
+  },media.items);
   for(const item of media.items){const result=imageResults.find(row=>row.id===item.id);assert.deepEqual([result.width,result.height],[item.width,item.height],item.id+' decodes at declared dimensions');}
   mark('Every local historical image decodes at its declared dimensions',{images:imageResults.length});
 
@@ -202,9 +213,10 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
   await page.locator('#detail').screenshot({path:path.join(output,'mobile-object-story.png')});
   mark('Narrow bilingual manuscript and object stories fit a 375px viewport');
+  await checkPerspective({page,goto,mark,output});
   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
   mark('Normal browsing has no page exceptions or failed HTTP responses');
-  await context.tracing.stop({path:path.join(output,'normal-browsing-trace.zip')});
+  if(trace)await context.tracing.stop({path:path.join(output,'normal-browsing-trace.zip')});
   await context.close();
 
   const failureContext=await browser.newContext({viewport:{width:375,height:812},reducedMotion:'reduce'});
@@ -224,7 +236,7 @@ try{
   await failureContext.close();
 
   const missingContext=await browser.newContext();const missingPage=await missingContext.newPage();
-  await missingPage.route(url=>url.pathname==='/data/history-media.json',route=>route.fulfill({status:503,body:'Unavailable'}));
+  await missingPage.route(url=>url.pathname==='/data/'+(manifest.mediaFile||'history-media.json'),route=>route.fulfill({status:503,body:'Unavailable'}));
   await missingPage.goto(base+'#year=755&lang=en');await missingPage.waitForFunction(()=>!!window.atlasAPI,{},{timeout:90000});
   await missingPage.locator('#people-nav').click();
   assert.match(await missingPage.locator('.media-catalogue-note').innerText(),/could not load/);

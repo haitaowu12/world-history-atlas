@@ -1,3 +1,5 @@
+import {investigationContext} from '../dist/connected-edition.mjs';
+import {fieldContext} from '../dist/field-guide.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -16,7 +18,7 @@ function appFunction(name){
  const rest=source.slice(start),next=rest.slice(1).search(/\n(?:async )?function /);
  return next<0?rest:rest.slice(0,next+1);
 }
-function load(names,values){const context=vm.createContext(values);for(const name of names)vm.runInContext(appFunction(name),context);return context;}
+function load(names,values){const context=vm.createContext({fieldContext,fieldGuide:null,connectedReader:null,investigationContext,...values});for(const name of names)vm.runInContext(appFunction(name),context);return context;}
 const plain=value=>JSON.parse(JSON.stringify(value));
 const deferred=()=>{let resolve,reject;const promise=new Promise((done,fail)=>{resolve=done;reject=fail;});return {promise,resolve,reject};};
 
@@ -47,18 +49,19 @@ test('production Back restoration rebuilds directory state before restoring a pe
 });
 
 test('a queued dialog-close event cannot erase the selection restored by Back',()=>{
- let writes=0,cancellations=0;
+ let writes=0,cancellations=0,focusReturns=0;
  const dialog={open:true,close(){this.open=false;}};
  const context=load(['dismissDialogWithoutUpdate','handleDialogCancel','handleDialogClose'],{
-  $:()=>dialog,suppressDialogClose:0,directorySelection:{kind:'person',id:'old'},setActiveNav:()=>{},updateURL:()=>writes++,
+  $:()=>dialog,suppressDialogClose:0,restoreComparisonFocus:()=>focusReturns++,directorySelection:{kind:'person',id:'old'},setActiveNav:()=>{},updateURL:()=>writes++,
   regionalExplorer:{cancelRestore:()=>cancellations++}
  });
  context.dismissDialogWithoutUpdate();
  context.directorySelection={kind:'person',id:'restored'};
  context.handleDialogClose();
- assert.equal(context.directorySelection.id,'restored');assert.equal(writes,0);assert.equal(cancellations,0);
+ assert.equal(context.directorySelection.id,'restored');assert.equal(writes,0);assert.equal(cancellations,0);assert.equal(focusReturns,0);
  context.handleDialogClose();
  assert.equal(context.directorySelection,null);assert.equal(writes,1,'an ordinary Escape close still updates the map');
+ assert.equal(focusReturns,1,'an ordinary comparison close returns focus');
  assert.equal(cancellations,1,'an ordinary close cancels pending regional work');
 });
 
@@ -82,7 +85,7 @@ function installURLWriter(f){
  Object.assign(f.context,{
   hashFromState:value=>'#'+new URLSearchParams({year:value.year,lang:value.lang}),kind:'all',
   traceForHash:()=>'',sharedMilestone:()=>'',byId:()=>null,personIndex:0,
-  appendSharedMapState:()=>{},warMapActive:false,warFocusActive:false,compactRegion:'across',compactFocus:'',compactSpan:600,
+  appendSharedMapState:()=>{},compareOnMap:false,warMapActive:false,warFocusActive:false,compactRegion:'across',compactFocus:'',compactSpan:600,
   currentViewContext:()=>view
  });
  f.context.regionalExplorer.selection=()=>'';
@@ -286,4 +289,20 @@ test('an older country geometry restoration cannot override a newer Back or shar
  assert.equal(f.context.pendingHistoricalCountry,null);
  assert.deepEqual(f.renders.map(state=>state.year),[1942]);
  assert.equal(new URLSearchParams(f.context.location.hash.slice(1)).has('country'),false);
+});
+
+test('Escape followed immediately by a reading link cannot be overwritten by the delayed close event',()=>{
+ let hash='ming',prevented=false,returnCount=0;
+ const dialog={open:true,close(){this.open=false;}};
+ const context=load(['cancelDialog','closeDialog','handleDialogCancel','dismissDialogWithoutUpdate','handleDialogClose'],{
+  $:s=>s==='#dialog'?dialog:null,suppressDialogClose:0,directorySelection:null,
+  setActiveNav(){},updateURL(){hash='map';},restoreComparisonFocus(){returnCount++;},regionalExplorer:null
+ });
+ context.cancelDialog({cancelable:true,preventDefault(){prevented=true;}});
+ assert.ok(prevented&&!dialog.open);
+ assert.equal(hash,'map');
+ hash='silver';dialog.open=true;
+ context.handleDialogClose();
+ assert.equal(hash,'silver');
+ assert.equal(returnCount,0);
 });

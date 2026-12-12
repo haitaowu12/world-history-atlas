@@ -62,21 +62,23 @@ try{
  await wait(()=>window.atlasAPI,'App failed to initialize: '+document.querySelector('#atlas-load-status').textContent);
  assert.equal(document.querySelector('#atlas-load-status').hidden,true);
  assert.equal(window.atlasAPI.version,'0.25.0');
- assert.equal(window.atlasAPI.contentCoverage().total,2091);
- assert.equal(window.atlasAPI.contentCoverage().biographies,278);
+ assert.equal(window.atlasAPI.contentCoverage().total,2148);
+ assert.equal(window.atlasAPI.contentCoverage().biographies,290);
  mark('Actual app initializes and exposes its content API');
 
  const allGeometry=new Set(mapIndex.layers.map(row=>'/data/'+row.file));
  const initialGeometry=requested.filter(file=>allGeometry.has(file));
  assert.deepEqual([...new Set(initialGeometry)].sort(),requiredHistoricalLayers(mapIndex,snapshots,1200).map(row=>'/data/'+row.file).sort());
- assert.equal(initialGeometry.length,5,'Default-year transport should request exactly five reviewed layers');
- mark('Startup requests exactly the five required historical layers');
+ assert.equal(initialGeometry.length,initialRequired.length,'No repeated geometry requests');
+ mark('Startup requests only the required historical layers');
 
  if(scenario==='geometry-failure'){
   assert.equal(window.atlasAPI.inspect().geometryReady,false);
   assert.equal(document.querySelector('#map-load-status').hidden,false);
   assert.equal(document.querySelector('#retry-map').hidden,false);
-  assert.equal(document.querySelectorAll('path.territory').length,0,'Incomplete geometry must not be presented as the current map');
+  const provisional=[...document.querySelectorAll('path.territory')];
+  assert.ok(provisional.length && provisional.every(p=>p.dataset.selectedYear==='1200'&&p.dataset.partial==='true'));
+  assert.ok(provisional.every(p=>!mapIndex.layers.find(l=>'/data/'+l.file===initialRequired[0]).featureIds.includes(p.dataset.id)),'Never show a missing layer');
   mark('A failed startup layer leaves the app usable and advertises retry');
   blockedGeometry.clear();click('#retry-map');
   await wait(()=>window.atlasAPI.inspect().geometryReady,'Retry failed to restore current geometry');await settle();
@@ -94,7 +96,9 @@ try{
    document.querySelector('#year-form').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));
   };
   chooseYear(200);
-  assert.equal(document.querySelectorAll('path.territory').length,0,'Changing to an unloaded year must remove old-year geography immediately');
+  assert.ok([...document.querySelectorAll('path.territory')].every(el=>el.dataset.selectedYear==='200'&&el.dataset.partial==='true'&&
+    el.__data__.properties.contextValidity?.start<=200&&el.__data__.properties.contextValidity?.end>=200),
+    'Changing year drops stale polygons and marks any surviving eligible outlines as partial');
   await wait(()=>!document.querySelector('#retry-map').hidden,'The new-year failure was not exposed');
   assert.equal(window.atlasAPI.inspect().geometryReady,false);
   assert.equal(window.atlasAPI.inspect().mapCoverage,'unavailable');
@@ -115,10 +119,12 @@ try{
  }else{
  input('#search','water');
  assert.equal(document.querySelector('#stories-dialog').open,false);
+ assert.equal(document.querySelector('#stories').childElementCount,0,'Hidden results wait for the reader');
  assert.match(document.querySelector('#search-feedback').textContent,/results/);
  document.querySelector('#search').dispatchEvent(new window.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
  assert.equal(document.querySelector('#stories-dialog').open,true);
  assert.equal(document.querySelector('#search').value,'water');
+ assert.ok(document.querySelector('#stories').childElementCount>0,'Opening results renders the current search');
  const search=document.querySelector('#search');
  search.dispatchEvent(new window.CompositionEvent('compositionstart'));
  search.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true,isComposing:true}));

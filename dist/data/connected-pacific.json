@@ -1,0 +1,784 @@
+[
+  {
+    "id": "pacific-porcelain-fragments",
+    "title": {
+      "en": "Why is Chinese porcelain in a California village?",
+      "zh": "加州村落里为什么有中国瓷片？"
+    },
+    "shortTitle": {
+      "en": "Porcelain at Point Reyes",
+      "zh": "雷耶斯角的瓷片"
+    },
+    "start": 1940,
+    "end": 1951,
+    "region": "north-america",
+    "theme": "knowledge",
+    "kind": "event",
+    "importance": 4,
+    "location": {
+      "lat": 38.03,
+      "lon": -122.9,
+      "label": "Point Reyes peninsula, California · regional marker",
+      "labelI18n": {
+        "en": "Point Reyes peninsula, California · regional marker",
+        "zh": "美国加利福尼亚州雷耶斯角半岛一带"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Start with the date on an archaeologist’s notebook. Between 1940 and 1951, Berkeley teams investigated seven places around tamál-húye, the Coast Miwok name for Drakes Bay. The finds from the wider area include pieces of Chinese bowls and plates, centuries older than the field notes.\n\nImagine putting a rim back on a bowl. A curve might help you guess the shape. For the rest of the story, you need the old notes. Was the piece collected from the surface? What lay beside it? Researchers returned to the collections with those questions and compared them with records of a ship lost in 1595.",
+      "zh": "地图上的这段时间是考古人员来这里工作的年代。1940年至1951年间，伯克利的研究团队在德雷克斯湾周边调查了七处地点。沿海米沃克人称这片海湾为 tamál-húye。当地出土的中国瓷碗、瓷盘碎片比考古笔记早了几百年。\n\n试着把一小片碗口拼回去。弧度能帮你推测碗的形状，接下来就得翻看旧笔记了。这块瓷片是从地面捡到的吗？旁边还有什么？研究人员带着这些问题重查馆藏，又找来1595年的沉船记载相互比对。"
+    },
+    "dateNote": {
+      "en": "The dates cover the Berkeley investigations at seven sites. Other teams continued work into the 1970s. The map marks the peninsula at regional scale.",
+      "zh": "这段日期对应伯克利团队在七处地点的调查。其他团队的工作延续到20世纪70年代。地图只标出半岛一带。"
+    },
+    "relatedIds": [
+      "pacific-san-agustin",
+      "pacific-coast-miwok",
+      "pacific-kiln",
+      "calvert-island-footprints"
+    ],
+    "sources": [
+      {
+        "title": "The Archeology of Sixteenth-Century Cross-Cultural Encounters in Point Reyes National Seashore",
+        "publisher": "US National Park Service",
+        "url": "https://www.nps.gov/articles/cross-cultural-encounters-in-point-reyes-national-seashore.htm",
+        "evidenceNote": "The history of fieldwork counts seven Berkeley sites and distinguishes digging, testing and surface collection. The finds include Chinese bowl and plate fragments.",
+        "evidenceNoteZh": "田野调查史列出伯克利团队调查的七处地点，区分发掘、试探和地表采集。发现的物品包括中国瓷碗和瓷盘的碎片。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Drakes Bay Historic and Archeological District · Landmark nomination",
+        "publisher": "US National Park Service",
+        "url": "https://irma.nps.gov/DataStore/FileSource/Get/2321485?filename=Drakes_Bay_NHL_SecFinal_2012-10-16_REDACTED.pdf",
+        "evidenceNote": "The redacted district history, pp. 10–11, records separate field seasons in the 1940s and later investigations. Individual sites are intentionally omitted from the Atlas.",
+        "evidenceNoteZh": "隐去敏感信息的地区申报书第10至11页列出20世纪40年代不同批次的田野工作和后续调查。地图省略了各处遗址的具体位置。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Encounters at tamál-húye · Abstract and review of earlier finds",
+        "publisher": "Matthew Alan Russell · University of California, Berkeley",
+        "url": "https://escholarship.org/content/qt40x2d7w2/qt40x2d7w2_noSplash_2049e4ea5197e47e0e7e4f029f079ee7.pdf#page=3",
+        "evidenceNote": "The author revisited museum holdings and field notebooks to compare the distribution of imported pieces with locally made objects.",
+        "evidenceNoteZh": "作者重查馆藏和考古笔记，比较外来物品和本地制品的分布。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "NA1"
+      ],
+      "sourceReview": "Matched the published fieldwork interval to institutional and archaeological accounts.",
+      "reviewLimit": {
+        "en": "Proximity and a matching period support a possible association with the wreck. They cannot identify a ship for every fragment.",
+        "zh": "地点接近、年代相符，可以提示与沉船的联系，却无法确定每块瓷片来自哪条船。"
+      }
+    }
+  },
+  {
+    "id": "pacific-kiln",
+    "title": {
+      "en": "What goes on first, the blue or the glaze?",
+      "zh": "先画青花，还是先上釉？"
+    },
+    "shortTitle": {
+      "en": "Inside a Jingdezhen kiln",
+      "zh": "景德镇的青花"
+    },
+    "start": 1567,
+    "end": 1620,
+    "region": "east-asia",
+    "theme": "knowledge",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 29.29,
+      "lon": 117.21,
+      "label": "Jingdezhen, Jiangxi, China · kiln district",
+      "labelI18n": {
+        "en": "Jingdezhen, Jiangxi, China · kiln district",
+        "zh": "中国江西景德镇窑区"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Follow a brush around a curved white vessel. The painter can leave a flower white simply by colouring the space around it. A stronger outline and a lighter wash give leaves depth. Then a transparent glaze covers the cobalt decoration. The kiln fires the design beneath that glossy surface.\n\nThree boxes from late Ming Jingdezhen show how wide the range of “blue” could be. The British Museum describes finely ground imported cobalt that came out almost purple under a slightly blue glaze. The colour you see belongs to several stages of work. How much of that work could you recognize from a broken edge?",
+      "zh": "看画笔沿着弯曲的白瓷坯移动。画师把花朵四周涂上颜色，花就留成了白色。浓线勾边，淡色渲染，叶片有了层次。画完钴料纹样，再罩上透明釉，送入窑中烧成。出窑后，花纹藏在光亮的釉面之下。\n\n明代后期景德镇烧的三件瓷盒，让我们看到青花的“青”有多少变化。大英博物馆的说明提到，细磨的进口钴料在微微泛蓝的透明釉下，烧出了近乎深紫的颜色。从一片瓷器的断口，你还能辨认出其中几道工序？"
+    },
+    "dateNote": {
+      "en": "1567–1620 is the museum’s range for three boxes, PDF B616, A687 and A656. Jingdezhen made blue-and-white porcelain well before this interval.",
+      "zh": "1567年至1620年是馆方对三件瓷盒（PDF B616、A687、A656）的断代。景德镇在此之前就已烧造青花瓷。"
+    },
+    "relatedIds": [
+      "china-ming-porcelain-workshops",
+      "china-porcelain-oceanic-markets",
+      "pacific-manila",
+      "pacific-puebla"
+    ],
+    "sources": [
+      {
+        "title": "Chinese blue-and-white ceramics",
+        "publisher": "Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/chinese-blue-and-white-ceramics",
+        "evidenceNote": "The museum explains painting cobalt under the glaze and using reserved white spaces or different shades of blue. It also notes other production centres in China.",
+        "evidenceNoteZh": "馆方介绍釉下钴料绘画、留白和深浅色调的运用，也提到中国其他青花瓷产地。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Room 95 · Chinese ceramics · Three blue-and-white boxes",
+        "publisher": "British Museum",
+        "url": "https://www.britishmuseum.org/sites/default/files/2021-05/large_print_guide_room_95_chinese_ceramics.pdf#page=96",
+        "evidenceNote": "The guide gives the three box numbers, their production place and period, and the colour of ground cobalt after firing.",
+        "evidenceNoteZh": "展厅指南列明三件瓷盒的编号、产地和年代，并说明经过研磨的钴料烧成后的颜色。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "CH2"
+      ],
+      "sourceReview": "Compared a museum technique guide with the labels for three dated pieces.",
+      "reviewLimit": {
+        "en": "These boxes illustrate workshop practice. No particular Point Reyes sherd has been matched to them or to this kiln district here.",
+        "zh": "瓷盒用来说明工艺。本条没有将雷耶斯角的某块瓷片认定为这几件瓷盒的残片或该窑区的产品。"
+      }
+    }
+  },
+  {
+    "id": "pacific-manila",
+    "title": {
+      "en": "Who paid before the galleon sailed?",
+      "zh": "大帆船启航前，谁先垫了钱？"
+    },
+    "shortTitle": {
+      "en": "Credit in Manila",
+      "zh": "马尼拉的赊账生意"
+    },
+    "start": 1571,
+    "end": 1600,
+    "region": "southeast-asia",
+    "theme": "cities",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 14.59,
+      "lon": 120.98,
+      "label": "Manila at the mouth of the Pasig River, Philippines",
+      "labelI18n": {
+        "en": "Manila at the mouth of the Pasig River, Philippines",
+        "zh": "菲律宾帕西格河口的马尼拉"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "A silk merchant in Manila could supply both a bolt of cloth and the credit to buy it. Wealthy Chinese traders did business with Spaniards preparing cargoes for Mexico. Through other ships they reached suppliers in China. A single bale could change hands in port before anyone on the galleon saw it.\n\nLook away from the wharves. An account from the 1580s mentions Chinese shoemakers, tailors and silversmiths across the river near Manila. Just outside the city walls, colonial authorities confined a community of Chinese traders and artisans to a quarter called the Parián. The same city that depended on these skills also put limits on where people could work and live.",
+      "zh": "在马尼拉，丝商既能提供成匹的丝绸，也能让买家赊账。富裕的华商向筹备墨西哥货运的西班牙商人供货，另有船只连接着中国的货源。一包丝绸还没到大帆船上，就可能在港里转过几手。\n\n把目光从码头移开。16世纪80年代的一份记述提到，马尼拉附近的河对岸住着华人鞋匠、裁缝和银匠。城墙外，殖民当局把一群华商和工匠限制在名为巴利安的街区。城市仰赖这些人的手艺，同时又限制他们工作和居住的地方。"
+    },
+    "dateNote": {
+      "en": "The map follows the early Spanish colonial port from 1571 to the end of the sixteenth century. Local and regional trade already existed. The year 1600 is a reading boundary.",
+      "zh": "地图选取1571年到16世纪末西班牙殖民初期的港口生活。当地和区域贸易早已存在。1600年是本篇的叙述终点。"
+    },
+    "relatedIds": [
+      "pacific-cebu",
+      "pacific-crossing",
+      "pacific-acapulco",
+      "manila-galleon-exchange"
+    ],
+    "sources": [
+      {
+        "title": "Negotiating Empire, Part I · From Magellan to the Founding of Manila",
+        "publisher": "Library of Congress",
+        "url": "https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/",
+        "evidenceNote": "The essay distinguishes the existing regional networks, the 1571 colonial settlement and the role of Chinese suppliers who extended credit to traders.",
+        "evidenceNoteZh": "文章区分了原有的区域网络、1571年建立的殖民统治，以及华商供货和赊销的作用。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "The Philippine Islands, 1493–1898 · Volume VI, 1583–1588 · Itinerary, chapter XIII",
+        "publisher": "Emma Helen Blair and James Alexander Robertson, eds. · Project Gutenberg",
+        "url": "https://www.gutenberg.org/cache/epub/13120/pg13120-images.html",
+        "evidenceNote": "Chapter XIII names specific occupations and locates a community of Chinese converts across the river. Its missionary author views the town through a religious lens.",
+        "evidenceNoteZh": "第十三章列举了具体职业，也写到河对岸的华人教徒聚落。传教士作者带着宗教眼光观察这个地方。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Parian Gate · Historical marker",
+        "publisher": "National Historical Commission of the Philippines",
+        "url": "https://philhistoricsites.nhcp.gov.ph/registry_database/parian-gate-2/",
+        "evidenceNote": "The historical marker places the Parián outside the walls and describes confinement. It gives a later official date for the gate’s name.",
+        "evidenceNoteZh": "历史标牌说明巴利安在城墙外并涉及居住限制。城门正式得名是在更晚的时候。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SE3"
+      ],
+      "sourceReview": "Compared colonial accounts with Philippine marker text and the Library of Congress synthesis.",
+      "reviewLimit": {
+        "en": "The sale is an example of how credit worked. Surviving descriptions do not identify a supplier for a particular item on the San Agustín.",
+        "zh": "这笔生意是说明赊销方式的例子。现有记述无法指认“圣奥古斯丁号”上某件货物的供货人。"
+      }
+    }
+  },
+  {
+    "id": "pacific-crossing",
+    "title": {
+      "en": "Why sail north to get east?",
+      "zh": "去东方，为何先向北航行？"
+    },
+    "shortTitle": {
+      "en": "Catching the westerlies",
+      "zh": "寻找西风带"
+    },
+    "start": 1565,
+    "end": 1595,
+    "region": "oceania",
+    "theme": "knowledge",
+    "kind": "idea",
+    "importance": 4,
+    "location": {
+      "lat": 35,
+      "lon": 145,
+      "label": "North Pacific east of Japan · schematic wind belt",
+      "labelI18n": {
+        "en": "North Pacific east of Japan · schematic wind belt",
+        "zh": "日本以东的北太平洋，风带示意点"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Draw an arrow from Mexico towards the Philippines. In the tropics the trade winds often help a sailing ship move that way. Turn the arrow around and the same wind becomes a problem.\n\nShips heading for Mexico could sail northeast towards Japan. The Kuroshio carries water northeast, and farther north prevailing winds blow from the west. This longer arc gave ships a way across. Timing mattered too. Leaving before late June could shorten the passage. The San Agustín left the Philippines on 5 July 1595. Knowing that departure date still leaves most of its days at sea off the map.",
+      "zh": "从墨西哥向菲律宾画一支箭头。在热带，信风常能助帆船向这个方向前进。把箭头调过来，同一阵风就成了难题。\n\n前往墨西哥的船可以先朝东北驶向日本附近。黑潮把海水送往东北，纬度更高的海面上又有盛行的西风。绕这一段远路，帆船便有机会借风东渡。出发的时机也很重要。航路研究指出，在6月下旬前启程往往有利。“圣奥古斯丁号”于1595年7月5日离开菲律宾。即使知道这一天，我们依然无法在地图上逐日画出它的位置。"
+    },
+    "dateNote": {
+      "en": "The comparison runs from the San Pedro’s voyage in 1565 to the departure of the San Agustín in 1595. This wind pattern continued to shape later crossings.",
+      "zh": "本篇从1565年“圣佩德罗号”的航程讲到1595年“圣奥古斯丁号”的启航。后来东渡的帆船仍然受这种风向影响。"
+    },
+    "relatedIds": [
+      "pacific-cebu",
+      "pacific-san-agustin",
+      "pacific-guam",
+      "pacific-acapulco"
+    ],
+    "sources": [
+      {
+        "title": "Aeolian Empires · Pacific winds and currents",
+        "publisher": "Greg Bankoff · Environment and History 23",
+        "url": "https://doi.org/10.3197/096734017X14900292921734",
+        "evidenceNote": "The discussion of circulation connects the higher-latitude westerlies with eastbound travel, tropical trade winds with westbound travel, and seasonal departures with time at sea.",
+        "evidenceNoteZh": "对大气环流的讨论解释了偏北航线如何借西风东行、返程如何借热带信风西行，以及出发季节如何影响航程。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Maritime Disasters in Spanish Philippines · The Manila-Acapulco Galleons, 1565–1815",
+        "publisher": "Efren B. Isorena · International Journal of Asia Pacific Studies",
+        "url": "https://ijaps.usm.my/wp-content/uploads/2015/01/IJAPS-111-2015-Art.-3-53-83.pdf#page=7",
+        "evidenceNote": "The route analysis on pp. 59–60 describes the northeast current and the hazards of approaching the higher latitudes.",
+        "evidenceNoteZh": "第59至60页的航路分析描述东北向洋流和驶入较高纬度水域的风险。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "The Archeology of Sixteenth-Century Cross-Cultural Encounters in Point Reyes National Seashore",
+        "publisher": "US National Park Service",
+        "url": "https://www.nps.gov/articles/cross-cultural-encounters-in-point-reyes-national-seashore.htm",
+        "evidenceNote": "The voyage account gives the departure on 5 July 1595 and describes the northern route in general terms.",
+        "evidenceNoteZh": "航行记述列出1595年7月5日的出发日期，并概述北太平洋航线。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "OC1"
+      ],
+      "sourceReview": "Separated the published circulation model from the dated departure of an individual vessel.",
+      "reviewLimit": {
+        "en": "The pin locates a broad stretch of ocean. Weather varies, and no exact position for this vessel is implied.",
+        "zh": "标记只示意一片海域。天气时有变化，此处没有断言某条船曾到达这一坐标。"
+      }
+    }
+  },
+  {
+    "id": "pacific-san-agustin",
+    "title": {
+      "en": "The galleon that stopped in Drakes Bay",
+      "zh": "在德雷克斯湾中断的远航"
+    },
+    "shortTitle": {
+      "en": "The loss of the San Agustín",
+      "zh": "“圣奥古斯丁号”失事"
+    },
+    "start": 1595,
+    "end": 1595,
+    "region": "north-america",
+    "theme": "exchange",
+    "kind": "event",
+    "importance": 4,
+    "location": {
+      "lat": 37.98,
+      "lon": -122.94,
+      "label": "Drakes Bay, California · bay only",
+      "labelI18n": {
+        "en": "Drakes Bay, California · bay only",
+        "zh": "加利福尼亚州德雷克斯湾，海湾示意点"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "In November 1595 the San Agustín anchored in tamál-húye, now Drakes Bay. Its crew had crossed from the Philippines with Chinese porcelain and silk. They planned to take on supplies and assemble a small boat to explore the coast. The Spanish account tells of a local visitor paddling out to the ship. It also admits that those aboard could not understand what he said.\n\nA storm drove the galleon ashore. Suddenly the little boat mattered more than the cargo. The crew adapted it to carry them towards Mexico. The San Agustín and its remaining goods stayed behind. What happened to them is a question for people on the California shore as much as for Spanish records.",
+      "zh": "1595年11月，“圣奥古斯丁号”在今天叫德雷克斯湾的 tamál-húye 下锚。船员从菲律宾横渡太平洋，载着中国瓷器和丝绸。他们打算补充给养，组装一艘小艇探察海岸。西班牙人的记述提到，一位当地人划船前来。记述中也承认，船上没人听懂他说的话。\n\n一场风暴把大帆船推上岸。转眼之间，小艇比满船货物更要紧。船员改装了小艇，靠它继续前往墨西哥。“圣奥古斯丁号”和余下的货物留在了海湾。后来发生的事，除了翻阅西班牙文献，还得从加州岸上的人们说起。"
+    },
+    "dateNote": {
+      "en": "November 1595 dates the wreck. A line continuing to Acapulco would describe the wider trade route, not the path of this galleon after the storm.",
+      "zh": "失事发生在1595年11月。若一条线继续延伸到阿卡普尔科，它表示整个贸易网络的航路。这艘大帆船在风暴后已无法继续航行。"
+    },
+    "relatedIds": [
+      "pacific-porcelain-fragments",
+      "pacific-coast-miwok",
+      "pacific-acapulco",
+      "pacific-crossing"
+    ],
+    "sources": [
+      {
+        "title": "The Archeology of Sixteenth-Century Cross-Cultural Encounters in Point Reyes National Seashore",
+        "publisher": "US National Park Service",
+        "url": "https://www.nps.gov/articles/cross-cultural-encounters-in-point-reyes-national-seashore.htm",
+        "evidenceNote": "The article quotes the commander’s account of the meeting, identifies the month and the cargo, and explains the smaller boat’s change of purpose.",
+        "evidenceNoteZh": "文章引用了船长关于会面的记述，交代月份、货物和小艇用途的变化。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Drakes Bay Historic and Archeological District · Landmark nomination",
+        "publisher": "US National Park Service",
+        "url": "https://irma.nps.gov/DataStore/FileSource/Get/2321485?filename=Drakes_Bay_NHL_SecFinal_2012-10-16_REDACTED.pdf",
+        "evidenceNote": "The shipwreck section on p. 22 describes the storm, the loss of the vessel and the crew’s departure in a modified launch. This summary draws on some of the same accounts.",
+        "evidenceNoteZh": "申报书第22页的沉船部分叙述风暴、船只损毁和船员改乘小艇离去的经过。两份资料引用的记述有部分重合。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "NA2"
+      ],
+      "sourceReview": "Checked the wreck sequence in two National Park Service publications with overlapping documentary sources.",
+      "reviewLimit": {
+        "en": "The sailor recorded one side of a conversation. Neither the visitor’s words nor the location of the hull can be recovered from that passage.",
+        "zh": "水手只记下了会面的一面。这段文字无法还原来访者的原话，也不能用来定位船体。"
+      }
+    }
+  },
+  {
+    "id": "pacific-coast-miwok",
+    "title": {
+      "en": "When a broken dish became raw material",
+      "zh": "当碎瓷片成了新材料"
+    },
+    "shortTitle": {
+      "en": "Coast Miwok choices",
+      "zh": "沿海米沃克人的选择"
+    },
+    "start": 1595,
+    "end": 1595,
+    "region": "north-america",
+    "theme": "culture",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 38.02,
+      "lon": -122.91,
+      "label": "Coast Miwok homeland around tamál-húye, California · regional marker",
+      "labelI18n": {
+        "en": "Coast Miwok homeland around tamál-húye, California · regional marker",
+        "zh": "加利福尼亚州 tamál-húye 周边的沿海米沃克人家园一带"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Before the wreck, Coast Miwok communities already exchanged shells and other coastal resources for inland materials such as obsidian. A new material then became available on their own shore. What could someone make from a curved piece of porcelain?\n\nArchaeologist Matthew Russell found evidence that Tamal villagers near Drakes Bay had worked some fragments into pendants or blanks for beads. A blank is a piece shaped for further work. Many other fragments show no such change. Some might be scraps left over from making things. A shaped edge gives us a clue to someone’s actions. The meaning a finished ornament held for its owner is harder to recover.",
+      "zh": "沉船发生前，沿海米沃克人早已用贝壳等海岸物产交换内陆的黑曜石等材料。现在，家门口的海岸上又出现了一种新材料。拿起一片带弧度的碎瓷，能做出什么？\n\n考古学家马修·拉塞尔发现，有些碎片经当地塔马尔村民加工，成了吊坠或珠坯。珠坯是已初步成形、还要继续加工的材料。另有许多碎片看不出这种改变，其中一些可能是制作物品时留下的边角料。一道修整过的边缘能提示人们做过什么。至于一件饰物对主人有何意义，就更难推知了。"
+    },
+    "dateNote": {
+      "en": "1595 marks the encounter that made cargo available. The following collecting and reworking cannot be assigned to a single year.",
+      "zh": "1595年是双方相遇、货物留在海岸的年份。后来的采集和加工活动无法限定在某一年内。"
+    },
+    "relatedIds": [
+      "pacific-porcelain-fragments",
+      "pacific-san-agustin",
+      "pacific-guam"
+    ],
+    "sources": [
+      {
+        "title": "Encounters at tamál-húye · Abstract and review of earlier finds",
+        "publisher": "Matthew Alan Russell · University of California, Berkeley",
+        "url": "https://escholarship.org/content/qt40x2d7w2/qt40x2d7w2_noSplash_2049e4ea5197e47e0e7e4f029f079ee7.pdf#page=3",
+        "evidenceNote": "The dissertation reports examples of shaped porcelain. Its suggestion that unmodified pieces may include waste from manufacturing is an interpretation.",
+        "evidenceNoteZh": "论文报告了经过加工的瓷片实例。未经加工的碎片中可能有制作废料，是作者提出的一种解释。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "The Archeology of Sixteenth-Century Cross-Cultural Encounters in Point Reyes National Seashore",
+        "publisher": "US National Park Service",
+        "url": "https://www.nps.gov/articles/cross-cultural-encounters-in-point-reyes-national-seashore.htm",
+        "evidenceNote": "The project describes existing exchange networks, collaboration with the Federated Indians of Graton Rancheria and the limits of European testimony.",
+        "evidenceNoteZh": "项目介绍了既有的交换网络、与格拉顿兰切里亚原住民联盟的合作，以及欧洲人记述的局限。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "NA1"
+      ],
+      "sourceReview": "Compared material evidence for reworking with the project account of regional exchange and interpretation.",
+      "reviewLimit": {
+        "en": "The evidence supports more than one response to the wreck. It does not tell us what every household chose or why.",
+        "zh": "证据显示人们对沉船有不同的回应。它无法说明每个家庭做了什么选择，又出于什么原因。"
+      }
+    }
+  },
+  {
+    "id": "pacific-acapulco",
+    "title": {
+      "en": "Silver westward, porcelain eastward",
+      "zh": "白银西行，瓷器东来"
+    },
+    "shortTitle": {
+      "en": "Acapulco’s two directions",
+      "zh": "阿卡普尔科的双向航运"
+    },
+    "start": 1590,
+    "end": 1750,
+    "region": "latin-america",
+    "theme": "exchange",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 16.85,
+      "lon": -99.9,
+      "label": "Acapulco Bay, Mexico · Pacific port",
+      "labelI18n": {
+        "en": "Acapulco Bay, Mexico · Pacific port",
+        "zh": "墨西哥太平洋沿岸的阿卡普尔科湾"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Start with ships arriving at Acapulco. Chinese porcelain, cloth and other goods came across the Pacific via the Philippines. Some wares crossed Mexico overland. Others stayed in the Americas, where their designs caught the eyes of local potters. Now watch the departures. Silver travelled west to Manila, and merchants could send it on to China aboard other ships.\n\nWhy did some westbound crossings take longer? Researchers compared voyage records with simulated winds. As ships approached the Philippines, a shift in the monsoon could slow them down. Two arrows on a map make exchange look tidy. Neither the cargo nor the timing was symmetrical.",
+      "zh": "先看抵达阿卡普尔科的船只。中国瓷器、纺织品等货物经菲律宾横渡太平洋。有些沿陆路穿过墨西哥，有些留在美洲，纹样还吸引了当地陶工的目光。再看离港的船只。白银向西运到马尼拉，商人又能把它转装到其他船上运往中国。\n\n为何有些西行航程格外漫长？研究者把航行记录与模拟风况作了比较。船只靠近菲律宾时，季风位置的变化可能拖慢行程。地图上来回两支箭头看起来很整齐，货物和航行时间却各不相同。"
+    },
+    "dateNote": {
+      "en": "1590–1750 is the interval studied in a reconstruction of westbound voyage times. Trade extended before and after that series.",
+      "zh": "1590年至1750年是西行航程时间重建研究覆盖的时段。这一贸易在此之前和之后都曾进行。"
+    },
+    "relatedIds": [
+      "manila-galleon-exchange",
+      "pacific-puebla",
+      "pacific-manila",
+      "pacific-guam",
+      "potosi-silver-labor"
+    ],
+    "sources": [
+      {
+        "title": "Manila Galleon Voyages",
+        "publisher": "NOAA Physical Sciences Laboratory",
+        "url": "https://psl.noaa.gov/spotlight/2004/manila-galleon.html",
+        "evidenceNote": "The research summary dates the series from 1590 to 1750 and explains how simulated changes in winds near the Philippines affected the final westbound leg.",
+        "evidenceNoteZh": "研究综述给出1590年至1750年的序列，并解释菲律宾附近的模拟风况变化如何影响西行航程的最后一段。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "The Manila Galleon Trade (1565–1815)",
+        "publisher": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815",
+        "evidenceNote": "The essay distinguishes goods moving across Mexico from the imported ceramics that inspired potters in the Americas.",
+        "evidenceNoteZh": "文章分别讨论横穿墨西哥的商品，以及给美洲陶工带来灵感的进口瓷器。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Negotiating Empire, Part I · From Magellan to the Founding of Manila",
+        "publisher": "Library of Congress",
+        "url": "https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/",
+        "evidenceNote": "The account traces the exchange from Acapulco to Manila and explains how Chinese shipping carried silver farther.",
+        "evidenceNoteZh": "文章追踪从阿卡普尔科到马尼拉的交换，并说明中国商船如何继续转运白银。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA3"
+      ],
+      "sourceReview": "Kept NOAA’s westbound study distinct from evidence for eastbound commodities and overland transport.",
+      "reviewLimit": {
+        "en": "A network can connect mining and manufacturing regions without identifying a particular mine, coin, pot or merchant.",
+        "zh": "贸易网络可以把矿区和产区联系起来，却无法据此追查某一座矿、某一枚钱币、某一件陶器或某一名商人。"
+      }
+    }
+  },
+  {
+    "id": "pacific-cebu",
+    "title": {
+      "en": "What did the San Pedro need before it left Cebu?",
+      "zh": "“圣佩德罗号”从宿务启航前需要什么？"
+    },
+    "shortTitle": {
+      "en": "Cebu prepares for a crossing",
+      "zh": "宿务的远航准备"
+    },
+    "start": 1565,
+    "end": 1565,
+    "region": "southeast-asia",
+    "theme": "exchange",
+    "kind": "event",
+    "importance": 4,
+    "location": {
+      "lat": 10.3,
+      "lon": 123.9,
+      "label": "Cebu, Philippines · departure area",
+      "labelI18n": {
+        "en": "Cebu, Philippines · departure area",
+        "zh": "菲律宾宿务一带，出发地示意"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Rice, bread, beans, oil and water take up space aboard a ship. How much room would you set aside for them if you could not predict the length of the crossing? A pilot’s account of the San Pedro describes provisions intended to last more than eight months.\n\nSpanish newcomers in Cebu depended on local alliances for supplies. Merchants from Mindoro and Luzon also brought Chinese goods to the settlement. When the San Pedro left Cebu on 1 June 1565, Andrés de Urdaneta was aboard. The ship reached Acapulco that October. The familiar name “Manila galleon” can hide how much of this earlier story took place in Cebu.",
+      "zh": "船上的米、面包、豆子、油和水都要占地方。如果不知道横渡大洋需要多久，你会给它们留多少空间？“圣佩德罗号”一名领航员的记述提到，船上准备的给养打算用上八个多月。\n\n西班牙人初到宿务，依赖当地盟友获得补给。来自民都洛岛和吕宋岛的商人也把中国货带到这里。1565年6月1日，“圣佩德罗号”从宿务启航，安德烈斯·德·乌尔达内塔就在船上。当年10月，船抵达阿卡普尔科。人们熟悉“马尼拉大帆船”这个名字，却容易忽略这段早期历史有多少发生在宿务。"
+    },
+    "dateNote": {
+      "en": "The year dates the voyage of the San Pedro. The relationship with regional suppliers developed over the following years.",
+      "zh": "1565年是“圣佩德罗号”这次航行的年份。与区域供货商的关系在随后几年中逐渐发展。"
+    },
+    "relatedIds": [
+      "pacific-crossing",
+      "pacific-guam",
+      "pacific-manila"
+    ],
+    "sources": [
+      {
+        "title": "Expedición de Fray Andrés de Urdaneta · Tornaviaje del Galeón de Manila (1565)",
+        "publisher": "Instituto de Historia y Cultura Naval · Armada Española",
+        "url": "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/cienciaorgano/prefLang-en/02cienciaihcn--10navegaciones--05expurdaneta",
+        "evidenceNote": "The institute quotes pilot Esteban Rodríguez on the provisions and identifies the ship, its captain Felipe Salcedo and the role of Urdaneta.",
+        "evidenceNoteZh": "研究所引述领航员埃斯特班·罗德里格斯关于给养的记录，注明船名、船长费利佩·萨尔塞多及乌尔达内塔的角色。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Urdaneta y el tornaviaje",
+        "publisher": "Armada Española",
+        "url": "https://armada.defensa.gob.es/ArmadaPortal/ShowPropertyServlet?nodePath=%2FBEA+Repository%2FDesktops%2FPortal%2FArmadaEspannola%2FPages%2Fcienciaorgano%2F02cienciaihcn%2F08losmaresrelatados%2F08losmaresrelatados-es%2FURDANETA%2F%2Farchivo#page=1",
+        "evidenceNote": "The short chronology dates the Cebu departure to 1 June and the Acapulco arrival to October 1565.",
+        "evidenceNoteZh": "简明年表把从宿务出发的日期记为1565年6月1日，抵达阿卡普尔科的时间为同年10月。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Negotiating Empire, Part I · From Magellan to the Founding of Manila",
+        "publisher": "Library of Congress",
+        "url": "https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/",
+        "evidenceNote": "The historical essay brings local alliances and traders from Mindoro and Luzon into the story of the settlement.",
+        "evidenceNoteZh": "历史文章介绍当地的联盟，以及民都洛岛和吕宋岛商人在聚落形成过程中的作用。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SE2"
+      ],
+      "sourceReview": "Used the Spanish maritime institute for this particular ship and a separate historical account for the colony’s supply relationships.",
+      "reviewLimit": {
+        "en": "The list describes preparations. It does not document actual consumption, and the regional merchants’ cargo cannot be assigned to this ship.",
+        "zh": "清单反映出航准备，无法说明实际消耗量，也无法证明区域商人带来的货物装上了这艘船。"
+      }
+    }
+  },
+  {
+    "id": "pacific-guam",
+    "title": {
+      "en": "A market on the water off Guam",
+      "zh": "关岛岸外的水上交易"
+    },
+    "shortTitle": {
+      "en": "Trading from canoes",
+      "zh": "独木舟上的交易"
+    },
+    "start": 1565,
+    "end": 1565,
+    "region": "oceania",
+    "theme": "exchange",
+    "kind": "event",
+    "importance": 4,
+    "location": {
+      "lat": 13.35,
+      "lon": 144.65,
+      "label": "Southwestern Guam · regional marker",
+      "labelI18n": {
+        "en": "Southwestern Guam · regional marker",
+        "zh": "关岛西南部一带"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "A sailor looking at Guam might see a place to find fresh water. From a canoe a CHamoru trader could see the visiting ship as a source of iron. Seafarers in the Marianas exchanged food and water for metal. Iron tools could speed up the work of carving a canoe.\n\nWhen Miguel López de Legazpi’s expedition called in 1565, some islanders traded beside the vessels while resisting Spanish attempts to come ashore. The location of the market mattered. A canoe let its crew approach a ship, bargain and paddle away. Agreeing to an exchange offshore gave visitors no general permission to enter a village.",
+      "zh": "航海者远望关岛，或许首先想到上岸取淡水。坐在独木舟里的查莫罗商人看到来船，或许想到从船上换来铁。马里亚纳群岛的居民用食物和水换金属。用铁工具雕凿独木舟，能加快造舟的进度。\n\n1565年，米格尔·洛佩斯·德·莱加斯皮的船队到访时，一些岛民在船边交易，同时抵制西班牙人上岸。在哪里交易很重要。独木舟让人们能靠近大船、商议交换，再划船离去。答应在海面上做生意，并不等于准许访客随意进村。"
+    },
+    "dateNote": {
+      "en": "This visit took place on the outward voyage from New Spain in 1565. It predates the regular Manila trade.",
+      "zh": "这次到访发生在1565年从新西班牙向西航行的途中，早于马尼拉定期贸易。"
+    },
+    "relatedIds": [
+      "pacific-cebu",
+      "pacific-acapulco",
+      "pacific-coast-miwok"
+    ],
+    "sources": [
+      {
+        "title": "Islands in the Stream of Empire · Spanish proposals for the Marianas, 1565–1569",
+        "publisher": "Frank Quimby · Marianas History Conference 2012, pp. 47–48",
+        "url": "https://www.guampedia.com/wp-content/uploads/2013/12/4-Early-Colonial.pdf#page=63",
+        "evidenceNote": "Quimby contrasts the canoe trade with resistance to landings, drawing on Spanish accounts of the 1565 expedition.",
+        "evidenceNoteZh": "昆比依据西班牙人对1565年远航的记述，对照岛民乘独木舟做生意和抵制外人登陆的行为。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Blacksmithing · Iron in the Marianas",
+        "publisher": "Guampedia",
+        "url": "https://www.guampedia.com/blacksmithing-3/",
+        "evidenceNote": "Guampedia connects food and water exchange with the value of iron in local work, particularly the shaping of canoes.",
+        "evidenceNoteZh": "关岛百科把食水交换同铁在当地劳动中的用途联系起来，特别提到凿舟。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "OC1"
+      ],
+      "sourceReview": "Read the visit against a local account of metalworking and the social value of canoe building.",
+      "reviewLimit": {
+        "en": "Spanish witnesses described the transactions. Individual islanders’ intentions must be inferred with care.",
+        "zh": "留下交易记述的是西班牙见证者。推测具体岛民的用意需要谨慎。"
+      }
+    }
+  },
+  {
+    "id": "pacific-puebla",
+    "title": {
+      "en": "Blue and white, made in Mexico",
+      "zh": "蓝与白，也出自墨西哥"
+    },
+    "shortTitle": {
+      "en": "Puebla’s painted jars",
+      "zh": "普埃布拉的彩绘陶罐"
+    },
+    "start": 1700,
+    "end": 1750,
+    "region": "latin-america",
+    "theme": "culture",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 19.04,
+      "lon": -98.2,
+      "label": "Puebla, Mexico · ceramic production centre",
+      "labelI18n": {
+        "en": "Puebla, Mexico · ceramic production centre",
+        "zh": "墨西哥普埃布拉，陶器产地"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Flowers and leaves spread across the rounded sides of a jar. A band of geometric shapes circles its foot. The blue against white may look familiar after a visit to Jingdezhen. Yet the museum label gives the place of manufacture as Puebla, Mexico, and identifies the material as earthenware with a tin glaze.\n\nChinese porcelain reached Acapulco aboard galleons and travelled inland. Puebla potters borrowed shapes and patterns from these wares and drew on Spanish and Islamic traditions from Iberia. Try covering the label. Which details tell you something about what the painter had seen? Which could tell you where the clay was worked?",
+      "zh": "花叶在圆鼓鼓的罐身上舒展，靠近底足处环绕着一圈几何纹。看过景德镇的瓷器，眼前的白地蓝花或许很眼熟。翻看馆藏标签，产地却是墨西哥普埃布拉，材料栏里写的是锡釉陶。\n\n中国瓷器搭乘大帆船运到阿卡普尔科，再沿陆路进入内地。普埃布拉的陶工借鉴了这些瓷器的器形和纹样，也从伊比利亚半岛的西班牙和伊斯兰工艺传统中汲取灵感。试着遮住标签。哪些细节能提示画师见过什么？又有哪些细节能帮你判断陶坯在哪里制成？"
+    },
+    "dateNote": {
+      "en": "The window follows the approximate date of jar M.2014.160.1 at the Los Angeles County Museum of Art. Blue-and-white production in Puebla began earlier.",
+      "zh": "时间范围取自洛杉矶郡艺术博物馆藏陶罐 M.2014.160.1 的大致断代。普埃布拉更早就已生产白地蓝花陶器。"
+    },
+    "relatedIds": [
+      "pacific-kiln",
+      "pacific-acapulco",
+      "china-porcelain-oceanic-markets"
+    ],
+    "sources": [
+      {
+        "title": "Jar (Jarrón) · Puebla de los Ángeles, circa 1700–1750",
+        "publisher": "Los Angeles County Museum of Art",
+        "url": "https://collections.lacma.org/object/197906",
+        "evidenceNote": "The catalogue identifies the flowered jar, its date and material. Its curatorial note describes the different influences on Puebla ceramics.",
+        "evidenceNoteZh": "馆藏目录注明花卉纹罐的年代和材料。策展说明介绍了影响普埃布拉陶器的不同传统。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Jar · Puebla de los Angeles, second half of the eighteenth century",
+        "publisher": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/784872",
+        "evidenceNote": "A separate, later jar at the Met provides context for inland transport and the combination of Chinese forms and European decoration in Puebla.",
+        "evidenceNoteZh": "大都会艺术博物馆另一件年代稍晚的陶罐说明介绍了内陆运输和普埃布拉陶工融合中国器形与欧洲装饰的做法。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA3"
+      ],
+      "sourceReview": "Kept the LACMA jar’s dating separate from the later Met comparison.",
+      "reviewLimit": {
+        "en": "The resemblance suggests a shared vocabulary of design. It cannot identify a particular imported model or the person who painted this jar.",
+        "zh": "相似之处提示纹样之间的联系，却无法确定摹本是哪件进口器物，也无法据此查明画师身份。"
+      }
+    }
+  }
+]

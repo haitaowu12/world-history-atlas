@@ -1,0 +1,77 @@
+#ming-study { container:ming / inline-size; color:var(--ink); }
+#ming-study .ms-kicker, #ming-study .ms-count {
+  font:700 11px/1.4 var(--sans); letter-spacing:.13em; text-transform:uppercase;
+  color:var(--accent); font-variant-numeric:tabular-nums;
+}
+#ming-study h2 { margin:5px 26px 7px 0; font:600 clamp(24px,4cqi,34px)/1.15 var(--serif); }
+#ming-study .ms-lead { margin:0 0 18px; font-size:14px; line-height:1.5; color:var(--muted); }
+#ming-study .ms-layout { display:grid; grid-template-columns:1.08fr 1fr; gap:clamp(16px,3.5cqi,32px); align-items:start; }
+#ming-study .ms-map {
+  position:relative; container-type:inline-size; width:100%; aspect-ratio:420/430;
+  background:linear-gradient(140deg,#eaf4f7,#cbe1ed); color:#315a71;
+  border:1px solid #b6c9cf; border-radius:10px; overflow:hidden;
+}
+#ming-study .ms-map svg { display:block; position:absolute; inset:0; width:100%; height:100%; }
+#ming-study .ms-land { fill:#faf4e3; stroke:#92866e; stroke-width:1.1; }
+#ming-study .ms-grid { fill:none; stroke:#567c92; stroke-opacity:.24; stroke-width:.8; }
+#ming-study .ms-lat, #ming-study .ms-credit { fill:#526971; font:12px var(--sans); }
+#ming-study .ms-sea { fill:#325b75; font:italic 15px var(--serif); text-anchor:middle; }
+#ming-study [data-dot] { fill:var(--navy); stroke:var(--navy); stroke-width:1.5; }
+#ming-study [data-dot] circle { stroke:#fff; }
+#ming-study [data-dot].ms-selected { fill:var(--accent); stroke:var(--accent); stroke-width:2; }
+#ming-study .ms-pin {
+  position:absolute; display:grid; place-items:center; width:42px; height:42px;
+  transform:translate(-50%,-50%); padding:0; background:none; border:0;
+  color:var(--ink); border-radius:50%; touch-action:manipulation;
+}
+#ming-study .ms-number {
+  display:grid; place-items:center; width:clamp(23px,7.2cqi,32px); aspect-ratio:1;
+  color:#fff; background:var(--navy); border:2px solid white; border-radius:50%;
+  box-shadow:0 1px 4px #09284048; font:700 clamp(12px,3.4cqi,15px)/1 var(--sans);
+}
+#ming-study .ms-label {
+  position:absolute; left:calc(50% + clamp(14px,4.4cqi,20px)); white-space:nowrap;
+  font:650 clamp(12px,3.7cqi,16px)/1.2 var(--sans); padding:8px 0;
+  text-shadow:0 0 3px #fff,0 0 4px #fff,0 0 6px #fff;
+}
+#ming-study .ms-left .ms-label { left:auto; right:calc(50% + clamp(14px,4.4cqi,20px)); }
+#ming-study .ms-pin[aria-pressed=true] { color:#922b20; }
+#ming-study .ms-pin[aria-pressed=true] .ms-number { background:var(--accent); box-shadow:0 0 0 4px #b6452930,0 1px 4px #09284048; }
+#ming-study .ms-pin:hover .ms-label, #ming-study .ms-pin:focus-visible .ms-label { text-decoration:underline; text-underline-offset:3px; }
+#ming-study .ms-pin:focus-visible { outline:3px solid var(--navy); outline-offset:0; }
+#ming-study .ms-reader { min-width:0; overflow-wrap:anywhere; }
+#ming-study .ms-step { display:flex; justify-content:space-between; align-items:center; border-block:1px solid var(--line); }
+#ming-study .ms-step button { width:46px; height:44px; color:var(--navy); font-size:22px; }
+#ming-study .ms-step button:hover, #ming-study .ms-stories button:hover { background:var(--surface-soft); }
+#ming-study .ms-count { color:var(--muted); }
+#ming-study h3 { margin:18px 0 8px; font:600 clamp(22px,3cqi,26px)/1.2 var(--serif); }
+#ming-study .ms-copy p { font-size:16px; line-height:1.56; margin:0; }
+#ming-study .ms-stories { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+#ming-study .ms-stories button {
+  min-height:38px; padding:7px 10px; color:var(--navy); font-size:13px; font-weight:600;
+  border:1px solid #bacbd8; border-radius:7px; text-align:left;
+}
+#ming-study .ms-source { border-top:1px solid var(--line); margin-top:18px; padding-top:15px; font-size:14px; line-height:1.45; }
+#ming-study .ms-source a { display:inline-block; margin:6px 0 4px; color:var(--navy); text-underline-offset:3px; }
+#ming-study .ms-source small { display:block; font-size:13px; color:var(--muted); line-height:1.5; }
+#ming-study .ms-source summary { cursor:pointer; padding-block:8px; font-weight:600; font-size:13px; color:var(--navy); }
+@container ming (max-width:650px) {
+  #ming-study .ms-layout { grid-template-columns:minmax(0,1fr); gap:14px; }
+  #ming-study .ms-map { max-width:390px; justify-self:center; }
+  #ming-study .ms-lead { font-size:13px; margin-bottom:12px; }
+  #ming-study h3 { margin-top:12px; }
+  #ming-study .ms-copy p { font-size:15px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #ming-study .ms-number { transition:box-shadow .2s,background-color .2s,transform .2s; }
+  #ming-study .ms-pin[aria-pressed=true] .ms-number { transform:scale(1.08); }
+  #ming-study .ms-copy { animation:ming-place-in .21s ease-out; }
+}
+@keyframes ming-place-in { from { opacity:.35; transform:translateY(4px); } }
+.ming-context { display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:#f6f9fcf2; width:fit-content; border-left:3px solid #5287a5; padding:5px 8px; margin-top:4px; color:#21435a; font:600 11px/1.3 var(--sans); }
+.ming-context button { padding:3px; }
+#ming-study .ms-extent { fill:#669ccc; fill-opacity:.35; stroke:#38688c; stroke-dasharray:4 2; stroke-width:1; }
+#ming-study .ms-key:not([hidden]) { display:flex; flex-wrap:wrap; gap:6px 20px; margin:0 0 12px; align-items:baseline; color:#234c70; font:600 14px/1.5 var(--sans); }
+#ming-study .ms-key :is(label,summary) { cursor:pointer; padding:6px 0; }
+#ming-study .ms-key input { width:18px; height:18px; vertical-align:middle; margin:0 4px 0 0; accent-color:#38688c; }
+#ming-study .ms-key li { font-weight:400; overflow-wrap:anywhere; margin:0 0 9px; }

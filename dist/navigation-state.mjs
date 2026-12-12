@@ -1,3 +1,4 @@
+import {progressFor} from './connected-edition.mjs';
 import {REGIONS, THEMES, validYear} from './core.mjs';
 import {DEFAULT_LAYERS, selectMapView} from './map-views.mjs';
 
@@ -8,7 +9,7 @@ export const SHARED_LAYER_KEYS = Object.freeze([
   'waterways', 'corridors', 'regions', 'occupations'
 ]);
 const HISTORY_KEY = 'atlasNavigation';
-const PANELS = new Set(['atlas', 'people', 'places', 'readings', 'timeline', 'course']);
+const PANELS = new Set(['atlas', 'people', 'places', 'readings', 'timeline', 'course', 'compare', 'pairs', 'illustration', 'investigation']);
 const SORTS = new Set(['regions', 'chronological', 'alphabetical']);
 const SPANS = new Set([300, 600, 1200]);
 
@@ -66,6 +67,7 @@ export function navigationContext(value = {}) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) value = {};
   const panel = PANELS.has(value.panel) ? value.panel : 'atlas';
   const result = {panel};
+  if(panel==='investigation')Object.assign(result,progressFor(value.id,value)||{panel:'atlas'});
   if (panel === 'people' || panel === 'places') {
     result.query = typeof value.query === 'string' ? value.query.slice(0, 200) : '';
     result.region = REGIONS.includes(value.region) ? value.region : 'all';
@@ -85,7 +87,8 @@ export function navigationContext(value = {}) {
     result.span=[0,150,300,600,1200,3000,'all'].includes(value.span)?value.span:0;
     result.scope=value.scope==='all'?'all':'key';
   }
-  if (panel === 'course' && typeof value.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.id) && value.id.length <= 120) result.id = value.id;
+  if (panel === 'illustration') result.frame = boundedIndex(value.frame,3);
+  if ((panel === 'course'||panel === 'illustration') && typeof value.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.id) && value.id.length <= 120) result.id = value.id;
   result.scroll = Number.isFinite(value.scroll) ? Math.max(0, Math.min(1000000, Math.round(value.scroll))) : 0;
   return result;
 }

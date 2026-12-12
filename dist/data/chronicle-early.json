@@ -1,0 +1,2974 @@
+{
+  "sources": {
+    "z1": {
+      "title": "資治通鑑/卷001 · Three houses of Jin",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7001",
+      "evidenceNote": "Sima Guang starts with the recognition of the three Jin houses and also records Tian He, Wu Qi and the end of Zheng.",
+      "evidenceNoteZh": "司马光从三家受封写起，又记田和、吴起及郑国灭亡。"
+    },
+    "z2": {
+      "title": "資治通鑑/卷002 · Wei and Qin",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7002",
+      "evidenceNote": "The annals date the move of Wei, Duke Xiao’s appeal for talent and the handover of Handan.",
+      "evidenceNoteZh": "记魏国迁都、秦孝公求贤及邯郸归还赵国。"
+    },
+    "z3": {
+      "title": "資治通鑑/卷003 · Hangu and Shu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7003",
+      "evidenceNote": "The chronicle names the Hangu coalition and preserves arguments about whether to take Shu.",
+      "evidenceNoteZh": "记函谷关联军的成员，以及秦廷就是否取蜀展开的辩论。"
+    },
+    "z4": {
+      "title": "資治通鑑/卷004 · Shifting alliances",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7004",
+      "evidenceNote": "The annals identify a later alliance and its settlement with Qin and record the absorption of Zhongshan.",
+      "evidenceNoteZh": "记后来合纵的参与者、议和条件及中山归赵。"
+    },
+    "z6": {
+      "title": "資治通鑑/卷006 · The end of Zhou and Lu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7006",
+      "evidenceNote": "The chronicle distinguishes Eastern Zhou from the earlier royal court and records the end of Lu.",
+      "evidenceNoteZh": "记东周君与此前周王室的不同结局，并记鲁国灭亡。"
+    },
+    "z37": {
+      "title": "資治通鑑/卷037 · The Yellow River breach",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7037",
+      "evidenceNote": "The chronicle reports the breach in Wei and attributes the lack of repairs to concern for family graves.",
+      "evidenceNoteZh": "记魏郡河决，以元城祖坟的安危解释未堵决口的缘由。"
+    },
+    "z38": {
+      "title": "資治通鑑/卷038 · Fan Chong",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7038",
+      "evidenceNote": "The narrative separates Fan Chong’s first following at Ju from the later adoption of red eyebrows.",
+      "evidenceNoteZh": "分述樊崇在莒县起兵及后来染眉的经过。"
+    },
+    "z39": {
+      "title": "資治通鑑/卷039 · The Gengshi court",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7039",
+      "evidenceNote": "The chronicle follows Liu Xuan, Kunyang, the end of Xin, and the rival claim in Handan.",
+      "evidenceNoteZh": "记刘玄称帝、昆阳之战、新朝覆亡及邯郸另立政权。"
+    },
+    "s5": {
+      "title": "史記/卷005 · Qin before unification",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7005",
+      "evidenceNote": "The Qin annals place Shu, Hanzhong and the last Zhou acquisitions in the sequence of royal reigns.",
+      "evidenceNoteZh": "秦国本纪按各王在位次序记取蜀、汉中及周地。"
+    },
+    "s6": {
+      "title": "史記/卷006 · The First Emperor",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7006",
+      "evidenceNote": "The imperial annals trace Zheng’s early life, conquest, titles, tours, building projects and the succession crisis.",
+      "evidenceNoteZh": "记秦王政身世、兼并六国、帝号、巡行与工程及继承危机。"
+    },
+    "s7": {
+      "title": "史記/卷007 · Xiang Yu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7007",
+      "evidenceNote": "The biography follows the Xiang family in Wu, Julu, Hongmen, Emperor Yi’s removal and the Honggou settlement.",
+      "evidenceNoteZh": "本纪记项氏在吴中、巨鹿、鸿门的经历，以及义帝迁徙与鸿沟议和。"
+    },
+    "s8": {
+      "title": "史記/卷008 · Liu Bang",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7008",
+      "evidenceNote": "The annals follow Liu Bang from the Qin surrender through the Chu struggle to palace ceremonies and his return to Pei.",
+      "evidenceNoteZh": "本纪从受秦降、楚汉争衡写到汉初宫廷仪式与还乡沛县。"
+    },
+    "s10": {
+      "title": "史記/卷010 · Emperor Wen",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7010",
+      "evidenceNote": "The annals recount the invitation to the king of Dai and Tiying’s appeal on her father’s behalf.",
+      "evidenceNoteZh": "本纪记迎立代王与缇萦为父上书。"
+    },
+    "s26": {
+      "title": "史記/卷026 · Calendar reform",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7026",
+      "evidenceNote": "The calendar treatise identifies the specialists Tang Du and Luoxia Hong and their distinct roles.",
+      "evidenceNoteZh": "历书记唐都与落下闳参与改历的不同分工。"
+    },
+    "s28": {
+      "title": "史記/卷028 · Sacrifices and imperial journeys",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7028",
+      "evidenceNote": "The account of sacrifices links imperial travels along the coast to cult sites and searches at sea.",
+      "evidenceNoteZh": "封禅书将巡行海滨与沿海祭祀、出海寻访联系起来。"
+    },
+    "s29": {
+      "title": "史記/卷029 · Rivers and canals",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7029",
+      "evidenceNote": "The treatise describes waterways linked to Honggou and Li Bing’s work on channels in Shu.",
+      "evidenceNoteZh": "河渠书记鸿沟连接的水道及李冰在蜀地开渠。"
+    },
+    "s33": {
+      "title": "史記/卷033 · The house of Lu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7033",
+      "evidenceNote": "The Lu genealogy ends with the last ruler’s loss of rank and a move to Xiayi.",
+      "evidenceNoteZh": "鲁世家末尾记鲁君为庶人并迁下邑。"
+    },
+    "s40": {
+      "title": "史記/卷040 · The house of Chu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7040",
+      "evidenceNote": "The Chu genealogy records the move to Shouchun and the continued use of the name Ying.",
+      "evidenceNoteZh": "楚世家记迁都寿春后沿用郢名。"
+    },
+    "s41": {
+      "title": "史記/卷041 · Wu and Yue",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7041",
+      "evidenceNote": "The account of Yue describes Helü’s injury at Zuili and Fuchai’s remembrance of his father.",
+      "evidenceNoteZh": "越世家记檇李之事与夫差不忘父仇。"
+    },
+    "s43": {
+      "title": "史記/卷043 · The house of Zhao",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7043",
+      "evidenceNote": "The Zhao genealogy describes the dress debate, Zhongshan and the division of authority in the royal family.",
+      "evidenceNoteZh": "赵世家记服制之争、中山与赵国王室内部的权力分配。"
+    },
+    "s44": {
+      "title": "史記/卷044 · The house of Wei",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7044",
+      "evidenceNote": "The Wei genealogy connects Guiling, Prince Ang and the capital move in its own chronology.",
+      "evidenceNoteZh": "魏世家有关于桂陵、公子卬和迁都的纪年。"
+    },
+    "s45": {
+      "title": "史記/卷045 · The house of Han",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7045",
+      "evidenceNote": "The Han genealogy records the partition of Jin and the incorporation of Zheng.",
+      "evidenceNoteZh": "韩世家记分晋及灭郑。"
+    },
+    "s47": {
+      "title": "史記/卷047 · Confucius",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7047",
+      "evidenceNote": "The biography concludes with the Han emperor’s sacrifice to Confucius in Lu.",
+      "evidenceNoteZh": "孔子世家末尾记汉高祖过鲁祭孔。"
+    },
+    "s48": {
+      "title": "史記/卷048 · Chen Sheng",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7048",
+      "evidenceNote": "The account preserves the names invoked in the uprising, the claim of Zhang Chu and the fate of Chen Sheng.",
+      "evidenceNoteZh": "陈涉世家记起事所借的名号、张楚政权与陈胜身后事。"
+    },
+    "s53": {
+      "title": "史記/卷053 · Xiao He",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7053",
+      "evidenceNote": "The biography credits Xiao He with preserving Qin administrative records and recommending Han Xin.",
+      "evidenceNoteZh": "萧相国世家记收秦档案与举荐韩信。"
+    },
+    "s55": {
+      "title": "史記/卷055 · Zhang Liang",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7055",
+      "evidenceNote": "The account links Zhang Liang’s ancestral service in Han, Bolangsha and his later choice of a fief.",
+      "evidenceNoteZh": "留侯世家记张良家世、博浪沙之事与受封时的选择。"
+    },
+    "s57": {
+      "title": "史記/卷057 · Zhou Yafu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7057",
+      "evidenceNote": "The Xiliu episode describes the formalities observed even during an imperial visit.",
+      "evidenceNoteZh": "绛侯世家记天子亲至细柳仍须遵守的礼节。"
+    },
+    "s65": {
+      "title": "史記/卷065 · Sun Bin and Wu Qi",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7065",
+      "evidenceNote": "The paired biographies recount Wu Qi’s opponents in Chu and the horse race and Guiling episodes of Sun Bin.",
+      "evidenceNoteZh": "合传记吴起在楚国遭遇的反对者及孙膑赛马、桂陵诸事。"
+    },
+    "s68": {
+      "title": "史記/卷068 · Shang Yang",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7068",
+      "evidenceNote": "The account relates the pole episode, administrative reforms, grant of Shang and refusal of lodging.",
+      "evidenceNoteZh": "列传记徙木、变法、受封于商和投宿遭拒。"
+    },
+    "s73": {
+      "title": "史記/卷073 · Bai Qi",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7073",
+      "evidenceNote": "The biography follows Bai Qi’s honours, his refusal of a further command and his death at Duyou.",
+      "evidenceNoteZh": "列传记白起受封、拒绝奉命及死于杜邮。"
+    },
+    "s74": {
+      "title": "史記/卷074 · Mencius",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7074",
+      "evidenceNote": "The biography relates Mencius’s exchange about profit and associates his teaching with seven books.",
+      "evidenceNoteZh": "列传记孟子与梁惠王论利，又述《孟子》七篇。"
+    },
+    "s75": {
+      "title": "史記/卷075 · Lord Mengchang",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7075",
+      "evidenceNote": "The account describes Lord Mengchang’s request to Western Zhou for provisions.",
+      "evidenceNoteZh": "列传记孟尝君向西周请求供应物资。"
+    },
+    "s77": {
+      "title": "史記/卷077 · Lord Xinling",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7077",
+      "evidenceNote": "The account places the appeal from Pingyuan in the context of family ties to Lord Xinling.",
+      "evidenceNoteZh": "列传交代平原君向信陵君求助背后的姻亲关系。"
+    },
+    "s80": {
+      "title": "史記/卷080 · Yue Yi",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7080",
+      "evidenceNote": "The biography reports the extent of Yan’s control in Qi and the exceptions of Ju and Jimo.",
+      "evidenceNoteZh": "列传记燕占齐地的范围及莒、即墨两城的例外。"
+    },
+    "s81": {
+      "title": "史記/卷081 · Lian Po and Lin Xiangru",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7081",
+      "evidenceNote": "The paired biographies recount Mianchi, the dispute over rank and Lian Po’s apology.",
+      "evidenceNoteZh": "合传记渑池之会、位次之争与廉颇谢罪。"
+    },
+    "s82": {
+      "title": "史記/卷082 · Tian Dan",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7082",
+      "evidenceNote": "The narrative links Tian Dan in Jimo with the king in Ju and the return to Linzi.",
+      "evidenceNoteZh": "列传串联田单在即墨、齐王在莒及迎王归临淄的经历。"
+    },
+    "s84": {
+      "title": "史記/卷084 · Qu Yuan",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7084",
+      "evidenceNote": "The literary biography connects Qu Yuan to court rivalry, the Wu Pass warning, the Li Sao and a fisherman dialogue.",
+      "evidenceNoteZh": "文学性传记把屈原与宫廷争执、武关之谏、《离骚》及渔父问答相连。"
+    },
+    "s85": {
+      "title": "史記/卷085 · Lü Buwei",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7085",
+      "evidenceNote": "The biography sets Lü Buwei’s encounter with the Qin prince in Handan.",
+      "evidenceNoteZh": "列传把吕不韦与秦公子相遇的故事置于邯郸。"
+    },
+    "s86": {
+      "title": "史記/卷086 · Jing Ke",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7086",
+      "evidenceNote": "The account of Jing Ke preserves the farewell scene with Gao Jianli at the Yi River.",
+      "evidenceNoteZh": "列传保留荆轲与高渐离在易水送别的场景。"
+    },
+    "s88": {
+      "title": "史記/卷088 · Meng Tian",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7088",
+      "evidenceNote": "The biography describes the unfinished road, the succession and Sima Qian’s own travels.",
+      "evidenceNoteZh": "列传记直道未完、皇位继承及司马迁亲历。"
+    },
+    "s92": {
+      "title": "史記/卷092 · Han Xin",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7092",
+      "evidenceNote": "The biography traces Han Xin’s early poverty, his dealings with the kings of Wei and Zhao, his years as king and his fall.",
+      "evidenceNoteZh": "列传记韩信早年贫困、魏赵之事、称王与失势。"
+    },
+    "s106": {
+      "title": "史記/卷106 · The king of Wu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7106",
+      "evidenceNote": "The biography preserves the grievances over the reduction of princely territory leading to the revolt.",
+      "evidenceNoteZh": "列传记削减诸侯封地所激起的不满。"
+    },
+    "s110": {
+      "title": "史記/卷110 · The Xiongnu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7110",
+      "evidenceNote": "The account describes frontier administration, relations with Yiqu, Baideng, marriage agreements, markets and Mayi.",
+      "evidenceNoteZh": "列传记北方边郡、义渠、白登、和亲、互市与马邑之事。"
+    },
+    "s111": {
+      "title": "史記/卷111 · Wei Qing",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7111",
+      "evidenceNote": "The biographies relate Wei Qing’s honours, Shuofang and the grants to his sons.",
+      "evidenceNoteZh": "列传记卫青受赏、朔方及其子受封。"
+    },
+    "s112": {
+      "title": "史記/卷112 · Debates over imperial policy",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7112",
+      "evidenceNote": "The text preserves Zhufu Yan’s inheritance proposal and debates about costs associated with Gongsun Hong.",
+      "evidenceNoteZh": "记主父偃的分封建议和公孙弘参与的开支争议。"
+    },
+    "s113": {
+      "title": "史記/卷113 · Nanyue",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7113",
+      "evidenceNote": "The account follows Zhao Tuo and the succession of five rulers in Nanyue.",
+      "evidenceNoteZh": "列传记赵佗与南越五世统治者的兴替。"
+    },
+    "s114": {
+      "title": "史記/卷114 · Eastern Yue",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7114",
+      "evidenceNote": "The account distinguishes the Dong’ou dispute from the later removal of people from Eastern Yue.",
+      "evidenceNoteZh": "列传区分东瓯求援与后来东越居民内迁。"
+    },
+    "s115": {
+      "title": "史記/卷115 · Joseon",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7115",
+      "evidenceNote": "The account records the surrender in Joseon, grants to participants and the four commanderies.",
+      "evidenceNoteZh": "列传记朝鲜降汉、相关封赏及置四郡。"
+    },
+    "s116": {
+      "title": "史記/卷116 · Southwestern polities",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7116",
+      "evidenceNote": "The text links Qiongdu to Yuexi and records the Dian king’s seal alongside the creation of Yizhou.",
+      "evidenceNoteZh": "列传记邛都与越巂郡的关系，也记置益州郡与滇王受印。"
+    },
+    "s121": {
+      "title": "史記/卷121 · Court scholars",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7121",
+      "evidenceNote": "The text records a proposal for fifty students attached to the court academicians.",
+      "evidenceNoteZh": "儒林列传记为博士置弟子五十人的提议。"
+    },
+    "s123": {
+      "title": "史記/卷123 · Dayuan",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
+      "evidenceNote": "The account describes the failed offer for horses, later settlement and selection of horses from Dayuan.",
+      "evidenceNoteZh": "列传记求马遭拒、后来订盟及挑选大宛马匹。"
+    },
+    "s130": {
+      "title": "史記/卷130 · The Grand Historian’s postface",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7130",
+      "evidenceNote": "Sima Qian’s own account describes Longmen, his travels, his father and the plan of the 130 chapters.",
+      "evidenceNoteZh": "自序记龙门、游历、父命与一百三十篇的编排。"
+    },
+    "h001上": {
+      "title": "漢書/卷001 · The first Han year",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7001%E4%B8%8A",
+      "evidenceNote": "The Han annals place Ziying’s surrender in the winter tenth month of the first Han year.",
+      "evidenceNoteZh": "汉纪把子婴投降记在汉元年冬十月。"
+    },
+    "h004": {
+      "title": "漢書/卷004 · Emperor Wen",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7004",
+      "evidenceNote": "The annals date the punishment reforms separately from the land tax exemption.",
+      "evidenceNoteZh": "本纪分年记载刑罚改革和免除田租。"
+    },
+    "h6": {
+      "title": "漢書/卷006 · Emperor Wu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7006",
+      "evidenceNote": "The annals date court appointments, frontier commanderies, imperial tours, inspectors and calendar reform.",
+      "evidenceNoteZh": "本纪记武帝朝各项任命、边郡设置、巡行、刺史与改历的年代。"
+    },
+    "h008": {
+      "title": "漢書/卷008 · Emperor Xuan",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7008",
+      "evidenceNote": "The annals recount Xuan’s survival as a child, Liu He’s later title and the protocol for Huhanye.",
+      "evidenceNoteZh": "本纪记宣帝幼年幸存、刘贺后来受封及接待呼韩邪的礼仪。"
+    },
+    "h10": {
+      "title": "漢書/卷010 · Emperor Cheng",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7010",
+      "evidenceNote": "The annals describe the reorganization of high offices and their stipends.",
+      "evidenceNoteZh": "本纪记成帝改置高级官职及调整俸禄。"
+    },
+    "h028下": {
+      "title": "漢書/卷028 · Southern commanderies",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028%E4%B8%8B",
+      "evidenceNote": "The geographical treatise lists Guangxin in Cangwu and the commandery and county of Hepu.",
+      "evidenceNoteZh": "地理志列苍梧郡广信县与合浦郡、合浦县。"
+    },
+    "h54": {
+      "title": "漢書/卷054 · Su Wu",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7054",
+      "evidenceNote": "The biography distinguishes the time at the Northern Sea from the full detention and lists the eleven portraits.",
+      "evidenceNoteZh": "列传区分苏武在北海的经历与被扣总年数，篇末列麒麟阁十一人。"
+    },
+    "h062": {
+      "title": "漢書/卷062 · Sima Qian",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7062",
+      "evidenceNote": "Sima Qian’s biography and letter describe his work, the Li Ling affair and his hopes for readers.",
+      "evidenceNoteZh": "本传与书信记撰史、李陵事件及传书后世的心愿。"
+    },
+    "h063": {
+      "title": "漢書/卷063 · Crown Prince Liu Ju",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7063",
+      "evidenceNote": "The biography recounts the accusations, refuge in Hu and commemorative building there.",
+      "evidenceNoteZh": "列传记巫蛊指控、太子避居湖县与当地纪念建筑。"
+    },
+    "h68": {
+      "title": "漢書/卷068 · Huo Guang",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7068",
+      "evidenceNote": "The biography reproduces the count of twenty-seven days and relates the two decisions at Weiyang Palace.",
+      "evidenceNoteZh": "列传保留二十七日的计算，记未央宫议废立。"
+    },
+    "h69": {
+      "title": "漢書/卷069 · Zhao Chongguo",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7069",
+      "evidenceNote": "The memorial calculates monthly provisions in support of a farming proposal.",
+      "evidenceNoteZh": "奏疏列出每月所需物资，论证屯田建议。"
+    },
+    "h70": {
+      "title": "漢書/卷070 · Duan Huizong",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7070",
+      "evidenceNote": "The account describes petitions for Duan’s return and several subsequent assignments in Wusun.",
+      "evidenceNoteZh": "列传记西域诸国请段会宗复任及其后来多次出使乌孙。"
+    },
+    "h094下": {
+      "title": "漢書/卷094下 · Huhanye",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7094%E4%B8%8B",
+      "evidenceNote": "The biography records the marriage, Huhanye’s proposal and the emperor’s decision on frontier posts.",
+      "evidenceNoteZh": "列传记和亲、呼韩邪的建议及元帝对边塞设置的决定。"
+    },
+    "h096上": {
+      "title": "漢書/卷096上 · Routes through the Western Regions",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7096%E4%B8%8A",
+      "evidenceNote": "The text outlines the routes beyond the passes, Zheng Ji’s remit and the choice of Wulei.",
+      "evidenceNoteZh": "列传记两关外道路、郑吉职掌及选择乌垒的原因。"
+    },
+    "h096下": {
+      "title": "漢書/卷096下 · The Luntai edict",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7096%E4%B8%8B",
+      "evidenceNote": "The edict quotes the proposal for Luntai and explains the grounds for rejecting it.",
+      "evidenceNoteZh": "诏文引述轮台屯田提议并说明否决原因。"
+    },
+    "h099上": {
+      "title": "漢書/卷099上 · Wang Mang’s rise",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7099%E4%B8%8A",
+      "evidenceNote": "The biography describes Wang Mang’s promotion, the naming of Xihai, resistance there and his regency.",
+      "evidenceNoteZh": "传记载王莽升迁、西海郡命名、当地反抗及摄政。"
+    },
+    "h099中": {
+      "title": "漢書/卷099中 · Xin government",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7099%E4%B8%AD",
+      "evidenceNote": "The account lists new names, rules on sales and their relaxation, and the Yellow River breach.",
+      "evidenceNoteZh": "传记载新朝更名、买卖禁令及其松动与黄河决口。"
+    },
+    "b1上": {
+      "title": "後漢書/卷1上 · Liu Xiu before accession",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B71%E4%B8%8A",
+      "evidenceNote": "The later annals give the figures at Kunyang, describe Wang Lang, and recount the handling of letters and the Tongma nickname.",
+      "evidenceNoteZh": "后出的本纪记录昆阳人数、王郎、焚毁文书及铜马帝称号。"
+    },
+    "bells": {
+      "title": "Ambition and luxury · Marquis Yi of the Zeng State",
+      "publisher": "Smarthistory",
+      "url": "https://smarthistory.org/tomb-of-marquis-yi-of-zeng-ambition/",
+      "evidenceNote": "The illustrated study describes the arrangement of sixty-five bells on a three-tier frame.",
+      "evidenceNoteZh": "图文研究介绍六十五件钟在三层钟架上的排列。"
+    },
+    "hubei": {
+      "title": "Tomb of Marquis Yi of Zeng",
+      "publisher": "Hubei Provincial Museum",
+      "url": "https://hbsbwg.cjyun.org/permanentexhibition/p/5200.html",
+      "evidenceNote": "The museum discusses the inscribed bell from Chu and the dating of the tomb.",
+      "evidenceNoteZh": "博物馆介绍楚赠镈钟铭文及墓葬年代。"
+    },
+    "langya": {
+      "title": "琅琊故事 · 越都琅琊",
+      "publisher": "青岛西海岸新区",
+      "url": "https://www.xihaian.gov.cn/zwgk/jzgk/lyz/gkml/zdgz/202408/t20240801_8158035.shtml",
+      "evidenceNote": "The local account presents the case for the move of Yue to Langya and acknowledges disagreement.",
+      "evidenceNoteZh": "地方资料介绍越都琅琊一说，同时提及不同看法。"
+    },
+    "mencius": {
+      "title": "Mencius",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/entries/mencius/index.html",
+      "evidenceNote": "The philosophical survey discusses the compilation of the seven books and the episode of the king and the ox.",
+      "evidenceNoteZh": "哲学综述讨论七篇的编纂及齐王与牛的故事。"
+    },
+    "duj": {
+      "title": "Mount Qingcheng and the Dujiangyan Irrigation System",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1001",
+      "evidenceNote": "The heritage description links the Min River system to irrigation of the Chengdu Plain and continued use.",
+      "evidenceNoteZh": "遗产介绍说明岷江水系与成都平原灌溉及持续使用的关系。"
+    },
+    "metqin": {
+      "title": "Age of Empires · Exhibition galleries",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/exhibitions/listings/2017/age-of-empires/exhibition-galleries",
+      "evidenceNote": "The exhibition contextualizes the imperial title and Qin administrative standards.",
+      "evidenceNoteZh": "展览介绍皇帝称号与秦代行政标准化的背景。"
+    },
+    "ling": {
+      "title": "Lingqu Canal · Tentative List",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/tentativelists/5814/",
+      "evidenceNote": "China’s tentative-list submission describes the Xiang and Li connection and grain transport.",
+      "evidenceNoteZh": "中国申报预备名单的材料介绍湘漓水系相通及运粮用途。"
+    },
+    "qinmo": {
+      "title": "漢書補注 · 卷一上",
+      "publisher": "Wikisource · 维基文库",
+      "url": "https://zh.wikisource.org/zh-hans/%E6%BC%A2%E6%9B%B8%E8%A3%9C%E6%B3%A8/%E5%8D%B7%E4%B8%80%E4%B8%8A",
+      "evidenceNote": "The commentary explains the Qin and early Han convention of opening a year in the tenth month.",
+      "evidenceNoteZh": "补注解释秦及汉初以十月为岁首的惯例。"
+    },
+    "birth": {
+      "title": "评赵生群“司马迁生于前135年说”之新证",
+      "publisher": "渭南师范学院学报",
+      "url": "https://html.rhhz.net/WNSFXYXB/html/c08bbeba-7e63-455a-8b0a-77ecbc20b4b7.htm",
+      "evidenceNote": "The article contests a birth date of 135 BCE and discusses the competing date of 145 BCE.",
+      "evidenceNoteZh": "论文反驳前135年生说，讨论另一种前145年生说。"
+    },
+    "loewe": {
+      "title": "‘Confucian’ values and practices in Han China",
+      "publisher": "Collège de France",
+      "url": "https://www.college-de-france.fr/media/en-anne-cheng/UPL2290477444252900003_Michael_Loewe.pdf#page=1",
+      "evidenceNote": "Michael Loewe examines the chronology and terminology of Confucian practice at the Han court.",
+      "evidenceNoteZh": "鲁惟一讨论汉廷儒学实践的年代与称谓问题。"
+    },
+    "hepu": {
+      "title": "The Hepu Han tombs and the maritime Silk Road of the Han Dynasty",
+      "publisher": "Antiquity",
+      "url": "https://www.cambridge.org/core/journals/antiquity/article/abs/hepu-han-tombs-and-the-maritime-silk-road-of-the-han-dynasty/E25B5D92D22A110D3CFB5AD74F89F38A",
+      "evidenceNote": "The abstract discusses imported luxury goods in the tombs at Hepu.",
+      "evidenceNoteZh": "论文摘要讨论合浦汉墓中的舶来奢侈品。"
+    },
+    "guang": {
+      "title": "“广信”文化 · 关于家乡历史的建构",
+      "publisher": "中国社会科学网",
+      "url": "https://www.cssn.cn/ztzl/jzz/jzz_rwln/rwln_wh/wh_tswh/202209/t20220923_5541295.shtml",
+      "evidenceNote": "The discussion traces competing claims for the site of Guangxin in Wuzhou and Fengkai.",
+      "evidenceNoteZh": "文章梳理广信治所在梧州或封开的不同说法。"
+    },
+    "slips": {
+      "title": "Grain Distribution Records · Granary Register of 2 BCE",
+      "publisher": "Museum of the Institute of History and Philology, Academia Sinica",
+      "url": "https://museum.sinica.edu.tw/en/exhibition/93/item/1004/",
+      "evidenceNote": "The museum identifies a register of grain and salt for officials and soldiers dated to 2 BCE.",
+      "evidenceNoteZh": "馆藏说明记录前2年发给官兵的粮盐账目。"
+    },
+    "mong": {
+      "title": "Appendix 5 · Reign Titles, Han through Tang",
+      "publisher": "Brill",
+      "url": "https://ll-staging-dictionaries.brillonline.com/chinese-english/pdfdocument/appendix5#page=2",
+      "evidenceNote": "The reign table dates accession and the start of the Shijianguo era to January of 9 CE.",
+      "evidenceNoteZh": "年号表把王莽即位与始建国纪年的开端换算到公元9年1月。"
+    }
+  },
+  "entries": [
+    {
+      "id": "china-event-zhanguo-001",
+      "summary": {
+        "en": "Three powerful houses already governed much of Jin. Recognition by the Zhou king gave each its own standing among the regional rulers. A remnant of Jin survived for another generation.",
+        "zh": "韩、赵、魏三家早已掌握晋国大片土地。周王册命使他们各自有了诸侯名分，晋君却仍保有一小片领地。获封和晋国最终消失相隔一代人。"
+      },
+      "sourceKeys": [
+        "z1",
+        "s45"
+      ],
+      "relatedIds": [
+        "china-landmark-027",
+        "china-event-zhanguo-004",
+        "china-event-zhanguo-024"
+      ]
+    },
+    {
+      "id": "china-landmark-027",
+      "summary": {
+        "en": "At the royal court the question was who could confer a title. Sima Guang opened his eleventh-century chronicle with this decision, blaming the Zhou king for rewarding men who had divided their lord’s lands.",
+        "zh": "从周王室看，关键在于谁能授予名分。北宋司马光把这次册命放在《资治通鉴》开篇，批评周王反而奖赏了瓜分主君土地的大夫。"
+      },
+      "sourceKeys": [
+        "z1"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-001",
+        "china-event-zhanguo-002"
+      ]
+    },
+    {
+      "id": "china-landmark-187",
+      "summary": {
+        "en": "The Jiaxing area lay between the centres of Wu and Yue. In the account of Goujian, the wounding of the Wu king at Zuili sets a family obligation of revenge in motion. The encounter predates the map year.",
+        "zh": "今嘉兴一带恰在吴、越两国核心地带之间。《越王勾践世家》写吴王阖闾在槜李受伤，临终嘱咐夫差勿忘越国。这场战事早于地图所示的前403年。"
+      },
+      "sourceKeys": [
+        "s41"
+      ],
+      "relatedIds": [
+        "china-landmark-146"
+      ],
+      "title": {
+        "en": "Zuili in the memory of Wu and Yue",
+        "zh": "吴越旧事里的槜李"
+      }
+    },
+    {
+      "id": "china-landmark-222",
+      "summary": {
+        "en": "One bell bears a dedication from the king of Chu. Its inscription helps date the burial to around 433 BCE, decades before the map’s round date. Sixty-five bells hung on a three-tiered frame.",
+        "zh": "钟架分三层，悬挂六十五件编钟。其中一件有楚王赠钟的铭文，为墓葬断代提供了线索。曾侯乙下葬约在前433年，比图上的前400年早了几十年。"
+      },
+      "sourceKeys": [
+        "bells",
+        "hubei"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-002"
+      ],
+      "title": {
+        "en": "A gift from Chu among the bells of Marquis Yi of Zeng",
+        "zh": "曾侯乙编钟中的楚王赠礼"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-002",
+      "summary": {
+        "en": "Qi kept its name as the ruling family changed. Tian He had already moved the old ruler to the coast, leaving him a single town to support the rites for his ancestors. Royal recognition followed.",
+        "zh": "齐国易主，国名却沿用下来。田和早已把齐康公迁到海边，留给他一座城的收入以供祖先祭祀。周王此后才正式册命田和为诸侯。"
+      },
+      "sourceKeys": [
+        "z1"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-001",
+        "china-landmark-484"
+      ],
+      "title": {
+        "en": "The Tian house gains recognition as rulers of Qi",
+        "zh": "田氏取得齐国诸侯的名分"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-003",
+      "summary": {
+        "en": "Wu Qi cut offices and the privileges of distant branches of the ruling family. His patron King Dao’s death exposed how much the reforms depended on royal protection. The king’s relatives turned on the minister.",
+        "zh": "吴起裁撤冗官，削减疏远宗室的特权。楚悼王一死，宗室大臣便向吴起发难。前381年这个时间点，恰好显出推行新政有多依赖国君的支持。"
+      },
+      "sourceKeys": [
+        "z1",
+        "s65"
+      ],
+      "relatedIds": [
+        "china-landmark-271"
+      ],
+      "title": {
+        "en": "Wu Qi loses his royal protector in Chu",
+        "zh": "楚悼王去世，吴起失去新政的靠山"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-004",
+      "summary": {
+        "en": "Han’s rulers helped divide the last lands of Jin. They then took over the seat of a different state, Zheng. Xinzheng would remain linked to the Han royal house until Qin captured its last king.",
+        "zh": "韩氏参与瓜分晋国最后的土地，接着又占领郑国，把都城迁到郑国旧都。新郑从此成为韩王室的政治中心，直到秦军俘获末代韩王。"
+      },
+      "sourceKeys": [
+        "s45",
+        "z1",
+        "s6"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-001",
+        "china-event-zhanguo-024"
+      ]
+    },
+    {
+      "id": "china-landmark-146",
+      "summary": {
+        "en": "A tradition places a court of Yue on the Shandong coast before its return south to Wu. Moving the court that far north would change our picture of Yue’s reach. Scholars dispute the account of Langya as a capital.",
+        "zh": "有一支记载说，越国朝廷一度远迁山东海岸的琅琊，后来才南返吴地。这种说法会改变人们对越国北方影响范围的认识。琅琊是否曾为越都，学界仍有争论。"
+      },
+      "sourceKeys": [
+        "langya"
+      ],
+      "relatedIds": [
+        "china-landmark-187",
+        "china-landmark-147"
+      ],
+      "title": {
+        "en": "Did Yue once rule from Langya?",
+        "zh": "越国曾经定都琅琊吗？"
+      }
+    },
+    {
+      "id": "china-landmark-075",
+      "summary": {
+        "en": "Moving from Anyi to Daliang shifted Wei east, closer to waterways connecting the Yellow River with the Huai basin. The chronologies differ. The Tongjian places the move under 361 BCE and the Shiji associates it with later losses to Qin.",
+        "zh": "从安邑迁往大梁，魏国重心东移，靠近沟通黄河与淮河流域的水网。迁都年代有异说，《资治通鉴》系于前361年，《史记》则把它与后来魏国败于秦相连。"
+      },
+      "sourceKeys": [
+        "z2",
+        "s44",
+        "s29"
+      ],
+      "relatedIds": [
+        "china-landmark-483",
+        "china-event-zhanguo-027",
+        "china-landmark-289"
+      ],
+      "title": {
+        "en": "Wei looks east to Daliang and the waterways",
+        "zh": "从安邑到大梁，魏国重心东移"
+      }
+    },
+    {
+      "id": "china-landmark-269",
+      "summary": {
+        "en": "Would Qin keep a public promise? In Sima Qian’s story, people hesitated to move a wooden pole between market gates. The official paid the increased reward in full before publishing new laws.",
+        "zh": "在司马迁笔下，市民起初不肯相信把木柱从南门搬到北门就能获赏。卫鞅提高赏金，有人照办后立刻领足了钱。新法尚未公布，官府先得让人相信它会兑现诺言。"
+      },
+      "sourceKeys": [
+        "s68",
+        "z2"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-005",
+        "china-landmark-271"
+      ],
+      "title": {
+        "en": "A public promise at Qin’s market gate",
+        "zh": "秦国市门前的徙木之约"
+      }
+    },
+    {
+      "id": "china-landmark-272",
+      "summary": {
+        "en": "Tian Ji’s horses ran in three classes. The biography says Sun Bin saw that the differences in speed were small. His advice about the matches earned him an introduction to Qi’s ruler through his host.",
+        "zh": "田忌的马分上、中、下三等。传记说孙膑发现各家的马快慢相差不远，便就赛马配对提出建议。田忌获胜后向齐王举荐门客，孙膑由此进入朝廷的视野。"
+      },
+      "sourceKeys": [
+        "s65"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-006"
+      ]
+    },
+    {
+      "id": "china-event-zhanguo-005",
+      "summary": {
+        "en": "Reform reached into neighbourhoods. Households grouped in fives and tens shared responsibility for reporting offences. For the ruler, a neighbour could now become a source of information about what happened inside a household.",
+        "zh": "变法深入邻里。编入什伍的各户共同承担告发违法行为的责任。这样一来，一家人的活动也可能通过邻居的报告传到官府。"
+      },
+      "sourceKeys": [
+        "s68"
+      ],
+      "relatedIds": [
+        "china-landmark-269",
+        "china-landmark-001",
+        "china-landmark-271"
+      ]
+    },
+    {
+      "id": "china-event-zhanguo-006",
+      "summary": {
+        "en": "Qi’s victory at Guiling and the restoration of Handan to Zhao were distinct events. The Tongjian records Wei returning the city and making a covenant with Zhao on the Zhang River in a later year.",
+        "zh": "齐军在桂陵取胜，赵国却还要等一段时间才收回邯郸。《资治通鉴》另记魏人在后来一年归还城池，并与赵国在漳水边订立盟约。"
+      },
+      "sourceKeys": [
+        "s65",
+        "z2"
+      ],
+      "relatedIds": [
+        "china-landmark-272",
+        "china-event-zhanguo-017"
+      ],
+      "title": {
+        "en": "The battle of Guiling and the return of Handan",
+        "zh": "桂陵之战与邯郸的归还"
+      }
+    },
+    {
+      "id": "china-landmark-001",
+      "summary": {
+        "en": "Smaller settlements were grouped into counties with appointed heads and deputies. Common measures for grain, weight and length gave those officials a way to compare assessments across the enlarged districts.",
+        "zh": "秦把许多小乡邑合并为县，设县令、县丞。各地量粮、称重、丈量土地有了共同尺度，官府也就能比较合并后各县的赋税负担。"
+      },
+      "sourceKeys": [
+        "s68"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-005",
+        "china-event-qin-001"
+      ]
+    },
+    {
+      "id": "china-landmark-270",
+      "summary": {
+        "en": "The minister known earlier as Wei Yang received towns in Shang and Yu. His new title, Lord of Shang, explains why readers meet the same man under different names in accounts of Qin’s rise.",
+        "zh": "早年被称为卫鞅的这位大臣，受封商、於一带的城邑，因而有了商君之号。读秦国兴起的记载时遇到卫鞅和商鞅，指的其实是同一个人。"
+      },
+      "sourceKeys": [
+        "s68",
+        "s44"
+      ],
+      "relatedIds": [
+        "china-landmark-075",
+        "china-landmark-271"
+      ]
+    },
+    {
+      "id": "china-landmark-271",
+      "summary": {
+        "en": "Fleeing after Duke Xiao’s death, Shang Yang tried to stay at an inn. The keeper feared the penalty for taking in an undocumented traveller. The biography turns the minister’s own rule against its author.",
+        "zh": "秦孝公去世后，商鞅出逃投宿。店主人怕留宿没有凭证的旅客会受罚，拒绝接待。《商君列传》借一间旅舍写出了立法者自己受制于法令的处境。"
+      },
+      "sourceKeys": [
+        "s68"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-003",
+        "china-landmark-269"
+      ]
+    },
+    {
+      "id": "china-event-zhanguo-008",
+      "summary": {
+        "en": "A ruler could secure recognition as king from his neighbours and still struggle to organize joint action. Compare the exchange of titles with the coalition that reached Hangu Pass five years later, in 318 BCE.",
+        "zh": "邻国互认王号，并不保证各国此后就能一致行动。把前323年的相王与五年后抵达函谷关的联军放在一起看，便能分清名分上的承认与实际结盟。"
+      },
+      "sourceKeys": [
+        "z3"
+      ],
+      "relatedIds": [
+        "china-landmark-115",
+        "china-event-zhanguo-002"
+      ],
+      "title": {
+        "en": "Royal titles and the later coalition against Qin",
+        "zh": "相互称王与后来的合纵攻秦"
+      }
+    },
+    {
+      "id": "china-landmark-483",
+      "summary": {
+        "en": "Why does a king of Wei appear as a king of Liang? The court’s seat at Daliang supplied another name. Mencius used their encounter to ask what happens when every rank pursues its own gain.",
+        "zh": "魏国君主为何又称梁惠王？别称来自魏都大梁。孟子借君王询问怎样利国的机会，追问从上到下每个人都只顾自身利益，国家会变成什么样。"
+      },
+      "sourceKeys": [
+        "s74",
+        "mencius",
+        "s44"
+      ],
+      "relatedIds": [
+        "china-landmark-075",
+        "china-landmark-484"
+      ]
+    },
+    {
+      "id": "china-landmark-484",
+      "summary": {
+        "en": "A king spared an ox he saw being led away. In a dialogue with King Xuan of Qi, Mencius asks whether the same concern could reach ordinary people whose suffering the ruler could not see.",
+        "zh": "齐宣王曾因不忍看见一头牛被牵去祭祀而放过它。孟子追问，百姓的苦楚虽然不在国君眼前，他能否把这份不忍之心也用在他们身上？"
+      },
+      "sourceKeys": [
+        "mencius"
+      ],
+      "relatedIds": [
+        "china-landmark-483",
+        "china-landmark-485"
+      ],
+      "title": {
+        "en": "Mencius asks King Xuan whom his compassion reaches",
+        "zh": "孟子问齐宣王，恻隐之心能及谁"
+      }
+    },
+    {
+      "id": "china-landmark-115",
+      "summary": {
+        "en": "The Tongjian names Chu, Zhao, Wei, Han and Yan in the coalition at Hangu. A later agreement with Qin involved a different set of states. The label “alliance” can conceal these changes of membership.",
+        "zh": "《资治通鉴》列出在函谷关会合的楚、赵、魏、韩、燕五国。后来再度联合而与秦议和时，参加的国家已有变化。单看“合纵”两字，很容易忽略盟国名单的更替。"
+      },
+      "sourceKeys": [
+        "z3",
+        "z4"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-008",
+        "china-landmark-116"
+      ]
+    },
+    {
+      "id": "china-event-zhanguo-009",
+      "summary": {
+        "en": "A debate at court set the wealth of Shu against opportunities in the east. Sima Cuo urged the king to look towards the Sichuan basin. Qin’s annals record a separate expansion into Hanzhong four years later.",
+        "zh": "秦廷讨论应当向东还是转向蜀地，司马错力陈四川盆地的富庶。到四年后，《秦本纪》才又记下秦夺取汉中、设置汉中郡的经过。"
+      },
+      "sourceKeys": [
+        "z3",
+        "s5"
+      ],
+      "relatedIds": [
+        "china-landmark-088",
+        "china-event-zhanguo-018"
+      ]
+    },
+    {
+      "id": "china-landmark-088",
+      "summary": {
+        "en": "Taking Shu brought Qin to the Chengdu plain. How would officials manage its rivers? The Shiji later describes a governor directing two channels through Chengdu, with boats and irrigated fields sharing the water.",
+        "zh": "秦取得蜀地后，如何治理成都平原的河流成了地方官的课题。《史记》后来写到蜀守引两条水道穿过成都，河水既可行舟，又能灌田。"
+      },
+      "sourceKeys": [
+        "s5",
+        "s29"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-009",
+        "china-event-zhanguo-018"
+      ],
+      "title": {
+        "en": "Qin takes Shu and inherits the rivers of the Chengdu Plain",
+        "zh": "秦取蜀后，如何治理成都平原的河流？"
+      }
+    },
+    {
+      "id": "china-landmark-273",
+      "summary": {
+        "en": "Qu Yuan’s biography links a quarrel over a draft law to the king’s loss of trust. Sima Qian reads the poet’s sense of injury into the Li Sao. A biographer’s interpretation leaves the poem’s exact date open.",
+        "zh": "《屈原列传》把草拟法令时的争执与怀王逐渐疏远屈原联系起来。司马迁从《离骚》中读出作者受屈的心情，诗篇写成的确切年份却难由此推定。"
+      },
+      "sourceKeys": [
+        "s84"
+      ],
+      "relatedIds": [
+        "china-landmark-274",
+        "china-landmark-275"
+      ],
+      "title": {
+        "en": "Qu Yuan in the court and poetry of Chu",
+        "zh": "楚国朝廷与诗歌中的屈原"
+      }
+    },
+    {
+      "id": "china-landmark-485",
+      "summary": {
+        "en": "The seven books preserve exchanges with rulers and pupils. Sima Qian gives Mencius a central role in their composition. Modern scholarship also asks how disciples and later editors shaped the text readers inherited.",
+        "zh": "《孟子》七篇保存了与君主、弟子的问答。司马迁记述孟子退居后与门人著述，今天的研究还追问，弟子和后来的整理者怎样塑造了传世文本。"
+      },
+      "sourceKeys": [
+        "s74",
+        "mencius"
+      ],
+      "relatedIds": [
+        "china-landmark-483",
+        "china-landmark-484"
+      ],
+      "title": {
+        "en": "Who put the conversations of Mencius into writing?",
+        "zh": "谁把孟子的问答写成了书？"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-010",
+      "summary": {
+        "en": "The king wanted even his uncle to wear the unfamiliar clothing at court. A family dispute over dress became a public test of royal authority. The final absorption of Zhongshan came eleven years later.",
+        "zh": "赵武灵王希望自己的叔父也穿上胡服入朝。宗室内部关于衣冠礼俗的争论，成了众目睽睽之下对王命效力的考验。赵最终兼并中山还要再等十一年。"
+      },
+      "sourceKeys": [
+        "s43",
+        "z4"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-012",
+        "china-event-zhanguo-011"
+      ],
+      "title": {
+        "en": "King Wuling of Zhao challenges court dress conventions",
+        "zh": "赵武灵王在朝廷推行胡服"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-011",
+      "summary": {
+        "en": "Before serving Yan on its northern frontier, Qin Kai had lived as a hostage among its neighbours. The Shiji follows his story with the names of five commanderies stretching east to Liaodong. Their boundaries remain uncertain.",
+        "zh": "秦开曾在北方邻族中做人质，后来才为燕国经营北境。《史记》接着列举上谷至辽东五郡的名字。仅据这份名单，很难在地图上画出当时各郡的准确界线。"
+      },
+      "sourceKeys": [
+        "s110"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-010",
+        "china-event-qin-002"
+      ],
+      "title": {
+        "en": "Qin Kai and Yan’s five northern commanderies",
+        "zh": "秦开与燕国北方五郡"
+      }
+    },
+    {
+      "id": "china-landmark-274",
+      "summary": {
+        "en": "A meeting between rulers depended on a promise of safe passage. After King Huai entered Wu Pass, Qin detained him and demanded land. The biography of Qu Yuan makes the ignored warning central to the episode.",
+        "zh": "国君赴会，须相信对方会让自己平安回国。楚怀王入武关后被秦扣留，秦方索要土地。《屈原列传》讲这段往事时，特意写到怀王出发前没有听从的劝告。"
+      },
+      "sourceKeys": [
+        "s84"
+      ],
+      "relatedIds": [
+        "china-landmark-273",
+        "china-landmark-117"
+      ]
+    },
+    {
+      "id": "china-landmark-116",
+      "summary": {
+        "en": "Lord Mengchang’s biography follows a request for provisions from Western Zhou. The Tongjian’s account of the settlement names concessions to Han and Wei. Financing the coalition and sharing its gains were different negotiations.",
+        "zh": "《孟尝君列传》写到向西周借粮的交涉，《资治通鉴》则记下秦为求和给韩、魏的土地。筹集联合行动所需的粮食、分配事后所得，各有一番谈判。"
+      },
+      "sourceKeys": [
+        "s75",
+        "z4"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-008",
+        "china-landmark-115",
+        "china-event-zhanguo-012"
+      ],
+      "title": {
+        "en": "How did Lord Mengchang sustain a coalition?",
+        "zh": "孟尝君怎样维系合纵？"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-012",
+      "summary": {
+        "en": "The Zhao annals single out a practical effect of absorbing Zhongshan. The route to Dai in the north opened up. A smaller state had occupied a crucial space between regions claimed by a larger neighbour.",
+        "zh": "《赵世家》说，吞并中山后，通往北部代地的道路大为畅通。从这里能看出，中山虽小，却处在赵国几片辖地之间的关键位置。"
+      },
+      "sourceKeys": [
+        "s43",
+        "z4"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-010",
+        "china-landmark-116"
+      ],
+      "title": {
+        "en": "Zhongshan and the road to Dai",
+        "zh": "中山国与通往代地的道路"
+      }
+    },
+    {
+      "id": "china-landmark-275",
+      "summary": {
+        "en": "A fisherman in the biography asks why Qu Yuan will not change with the times. The riverbank gives the debate over compromise a setting. It cannot fix where or when each poem attributed to Qu Yuan took shape.",
+        "zh": "《屈原列传》里，渔父问屈原为何不肯随世变化。水边相遇给这场关于进退取舍的对话提供了场景。仅凭这一幕，难以断定相传出于屈原的各篇作品写于何时何地。"
+      },
+      "sourceKeys": [
+        "s84"
+      ],
+      "relatedIds": [
+        "china-landmark-273",
+        "china-landmark-274",
+        "china-landmark-306"
+      ],
+      "title": {
+        "en": "Qu Yuan and the fisherman in literary memory",
+        "zh": "文学记忆中的屈原与渔父"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-013",
+      "summary": {
+        "en": "Even after Linzi fell, Ju and Jimo remained outside Yan’s control. Yue Yi’s biography describes other towns being organized as counties under Yan. The two exceptions would matter when Qi’s court returned.",
+        "zh": "临淄虽失，莒与即墨仍未归燕。《乐毅列传》记载其他城邑已被编为郡县，隶属于燕。齐国朝廷后来得以重返临淄，恰与这两座例外的城有关。"
+      },
+      "sourceKeys": [
+        "s80"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-014",
+        "china-event-zhanguo-002"
+      ]
+    },
+    {
+      "id": "china-event-zhanguo-014",
+      "summary": {
+        "en": "The Shiji separates two roles in Qi’s recovery. Tian Dan directed events at Jimo, while the future king had found refuge at Ju. Only afterwards did they bring King Xiang back to Linzi to govern.",
+        "zh": "《史记》把齐国复兴的叙事分在两座城里。田单在即墨主持大局，日后的齐襄王则在莒地避难。收复失地后，人们才从莒迎襄王回临淄听政。"
+      },
+      "sourceKeys": [
+        "s82",
+        "s80"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-013",
+        "china-landmark-484"
+      ],
+      "title": {
+        "en": "Qi restores its court at Linzi",
+        "zh": "齐国朝廷重返临淄"
+      }
+    },
+    {
+      "id": "china-landmark-516",
+      "summary": {
+        "en": "After the meeting at Mianchi, Lin Xiangru outranked the veteran Lian Po. The biography says Lin went out of his way to avoid a public quarrel. When Lian heard why, he came to apologize.",
+        "zh": "渑池会后，蔺相如位居老将廉颇之上。《史记》写蔺相如出门时特意避让，担心两人在众人面前相争会损害赵国。廉颇听说缘由后登门请罪。"
+      },
+      "sourceKeys": [
+        "s81"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-017"
+      ],
+      "title": {
+        "en": "Lin Xiangru and Lian Po put rank aside",
+        "zh": "蔺相如与廉颇化解位次之争"
+      }
+    },
+    {
+      "id": "china-landmark-246",
+      "summary": {
+        "en": "Yiqu appears in Qin’s history as a neighbouring polity with its own ruler. The Shiji goes on to describe Beidi among the commanderies of Qin. A change in administrative names tells us little about how fast local customs changed.",
+        "zh": "义渠曾是有自己君长的秦国邻邦。《史记》叙述双方关系的变化后，又把北地列入秦的郡名。郡名的出现，无法说明当地人的习俗也随之迅速改变。"
+      },
+      "sourceKeys": [
+        "s110"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-011",
+        "china-event-qin-002"
+      ],
+      "title": {
+        "en": "From the Yiqu kingdom to Beidi Commandery",
+        "zh": "从义渠国到北地郡"
+      }
+    },
+    {
+      "id": "china-landmark-282",
+      "summary": {
+        "en": "The future emperor was born in Zhao’s capital because his father lived there as a royal hostage. The merchant Lü Buwei saw a chance to influence succession in Qin through this little-favoured prince.",
+        "zh": "未来的始皇帝出生在赵都，因为父亲当时是留在赵国的秦宗室人质。商人吕不韦却从这位不大受重视的公子身上，看到了影响秦国继承人选的机会。"
+      },
+      "sourceKeys": [
+        "s6",
+        "s85"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-017",
+        "china-event-zhanguo-022"
+      ],
+      "title": {
+        "en": "The future First Emperor is born in Handan",
+        "zh": "秦王政生于邯郸"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-017",
+      "summary": {
+        "en": "The lord of Xinling’s sister had married into the ruling house of Zhao. During the siege she repeatedly wrote to her brother and the king of Wei. Family connections carried requests across a state boundary.",
+        "zh": "信陵君的姐姐嫁给了赵国宗室平原君。邯郸被围时，她一再写信给魏王和弟弟求援。两国王室之间的婚姻给跨国求助开辟了一条私人渠道。"
+      },
+      "sourceKeys": [
+        "s77"
+      ],
+      "relatedIds": [
+        "china-landmark-282",
+        "china-landmark-278"
+      ],
+      "title": {
+        "en": "Letters from besieged Handan",
+        "zh": "邯郸之围中的求援家书"
+      }
+    },
+    {
+      "id": "china-landmark-278",
+      "summary": {
+        "en": "Bai Qi’s earlier victories had brought him high rank at Qin. His refusal to take another command raised a different question at court. Could a celebrated servant of the king decline a royal order and retain the king’s trust?",
+        "zh": "白起凭借以往功绩在秦国身居高位。邯郸之围中他拒绝再次受命，引出了另一个问题。功名卓著的大臣违背君命后，还能否获得国君信任？"
+      },
+      "sourceKeys": [
+        "s73"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-017",
+        "china-landmark-271"
+      ],
+      "title": {
+        "en": "Bai Qi’s break with the Qin court",
+        "zh": "白起与秦廷决裂"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-018",
+      "summary": {
+        "en": "Qin gained ground around the old Zhou court while its officials in Shu were reorganizing water use. The Min River system supplied the Chengdu plain over many generations. Its construction and upkeep cannot be compressed into 256 BCE.",
+        "zh": "秦向周王畿扩展时，蜀地官员也在重新安排水利。岷江水系滋养成都平原，工程由一代代人修建维护，不能把整个过程都系在前256年。"
+      },
+      "sourceKeys": [
+        "s5",
+        "s29",
+        "duj"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-009",
+        "china-landmark-088",
+        "china-event-zhanguo-019"
+      ],
+      "title": {
+        "en": "Two changes under Qin, in Zhou territory and in Shu",
+        "zh": "周地易主与蜀地治水"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-019",
+      "summary": {
+        "en": "The last Eastern Zhou domain held only a handful of towns. Qin absorbed it and also gained Chenggao and neighbouring lands from Han. These separate acquisitions help explain the emergence of Sanchuan Commandery around the old royal region.",
+        "zh": "东周君最后只领有几座城邑。秦吞并这些土地，又从韩国取得成皋等地。把几次不同来源的土地变动放在一起，能看出旧王畿一带三川郡的形成过程。"
+      },
+      "sourceKeys": [
+        "s5",
+        "z6"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-018",
+        "china-landmark-141",
+        "china-landmark-289"
+      ],
+      "title": {
+        "en": "Qin absorbs the last Eastern Zhou domain",
+        "zh": "秦兼并东周君的领地"
+      }
+    },
+    {
+      "id": "china-landmark-141",
+      "summary": {
+        "en": "The annals of Lu end by reducing its last ruler to the status of a private person. Accounts differ about his destination. Half a century later an emperor would visit Lu to honour Confucius, preserving a different association with the place.",
+        "zh": "《鲁周公世家》写到末代鲁君失国后降为平民。关于他的迁居地，记载并不一致。数十年后，汉帝又到鲁地祭祀孔子，让人看到这里延续下来的另一重意义。"
+      },
+      "sourceKeys": [
+        "s33",
+        "z6",
+        "s47"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-019",
+        "china-landmark-142"
+      ],
+      "title": {
+        "en": "Lu’s last ruler loses his state",
+        "zh": "鲁国末代君主失国"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-021",
+      "summary": {
+        "en": "Chu moved its court to Shouchun and gave the new capital an old name, Ying. Following a place name through the sources can therefore lead to more than one city as a court moves east.",
+        "zh": "楚国把朝廷迁到寿春后，又把新都称为郢。跟着楚国朝廷东迁的脚步读史，会发现记载中的同一个“郢”字，可以指向不同的城市。"
+      },
+      "sourceKeys": [
+        "s40",
+        "s6"
+      ],
+      "relatedIds": [
+        "china-landmark-115",
+        "china-landmark-452"
+      ]
+    },
+    {
+      "id": "china-event-zhanguo-022",
+      "summary": {
+        "en": "Zheng had been king since childhood. His coming-of-age ceremony and the exposure of Lao Ai’s revolt belong to the same year in the annals. The removal of Chancellor Lü Buwei follows in the next year.",
+        "zh": "秦王政少年即位。《史记》把他的加冠礼与嫪毐之乱记在同一年，免去吕不韦相职则在下一年。国君从成年到掌握朝政，经历了几次权力变动。"
+      },
+      "sourceKeys": [
+        "s6"
+      ],
+      "relatedIds": [
+        "china-landmark-282",
+        "china-event-zhanguo-023"
+      ],
+      "title": {
+        "en": "King Zheng comes of age in Qin",
+        "zh": "秦王政加冠亲政"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-023",
+      "summary": {
+        "en": "Read the two courts’ annals side by side. Qin counts towns acquired around Ye. Zhao records the loss of Ye next to a royal succession. For Zhao, the transfer of power came amid a shrinking realm.",
+        "zh": "把两国纪年并排来看，秦方清点在邺一带取得的城邑，赵方把邺城失守与君位交接写在一起。新王接手时，赵国疆域正在缩小。"
+      },
+      "sourceKeys": [
+        "s6",
+        "s43"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-022",
+        "china-event-zhanguo-025"
+      ]
+    },
+    {
+      "id": "china-event-zhanguo-024",
+      "summary": {
+        "en": "Where Han’s king had ruled, Qin established Yingchuan Commandery. The following entries still mention unrest at Xinzheng. Taking a king captive and winning the allegiance of his former subjects could run on different timetables.",
+        "zh": "秦把韩王原来统治的土地改为颍川郡。《史记》随后仍记有新郑的反抗。俘获一位君王后，要让他原来的臣民接受新的统治，还需要时间。"
+      },
+      "sourceKeys": [
+        "s6"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-004",
+        "china-landmark-298"
+      ],
+      "title": {
+        "en": "Qin captures King An of Han and establishes Yingchuan",
+        "zh": "秦俘韩王安，置颍川郡"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-025",
+      "summary": {
+        "en": "Former Zhao officials gathered around Prince Jia at Dai after the capture of Handan. He assumed a new royal title there. A timeline ending Zhao at its capital’s fall can hide six more years of rule by this branch.",
+        "zh": "邯郸失守后，赵国旧臣在代地拥立公子嘉，嘉改称代王。如果只在都城陷落处给赵国画上句号，便会漏掉这支王族此后延续的六年。"
+      },
+      "sourceKeys": [
+        "s43",
+        "s6"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-012",
+        "china-event-zhanguo-029"
+      ]
+    },
+    {
+      "id": "china-landmark-517",
+      "summary": {
+        "en": "White clothes, a stringed instrument and a farewell song make this riverbank memorable in Sima Qian’s narrative. The mourners behave as though Jing Ke’s death were already certain before he leaves Yan.",
+        "zh": "在司马迁笔下，白衣冠、筑声和送行歌把易水岸边写成了难忘的一幕。荆轲还没有离开燕国，送行人已像在为他举哀。"
+      },
+      "sourceKeys": [
+        "s86"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-026",
+        "china-landmark-297"
+      ]
+    },
+    {
+      "id": "china-event-zhanguo-026",
+      "summary": {
+        "en": "Jing Ke’s visit to Qin and the fall of Ji occupy successive years in the annals. The failed mission made a lasting story about an individual. Yan’s court then faced the problem of governing in exile.",
+        "zh": "荆轲赴秦和蓟城陷落在纪年中分属相邻两年。前者留下广为流传的个人故事，后者则使燕国朝廷面临离开都城后如何继续维持统治的问题。"
+      },
+      "sourceKeys": [
+        "s86",
+        "s6"
+      ],
+      "relatedIds": [
+        "china-landmark-517",
+        "china-landmark-056"
+      ],
+      "title": {
+        "en": "From Jing Ke’s mission to the loss of Ji",
+        "zh": "从荆轲赴秦到蓟城失守"
+      }
+    },
+    {
+      "id": "china-landmark-056",
+      "summary": {
+        "en": "The king who lost Ji continued to rule from Liaodong. Compare Zhao’s surviving house at Dai. The old capitals fell in different years, yet both remaining courts disappear from Qin’s annals in the same campaign year.",
+        "zh": "燕王失去蓟城后仍在辽东称王。对照退往代地的赵国宗室，两国旧都陷落有先后，两个残存政权却在秦的同一个纪年里终结。"
+      },
+      "sourceKeys": [
+        "s6"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-025",
+        "china-event-zhanguo-029"
+      ],
+      "title": {
+        "en": "Yan’s capital falls and its court withdraws to Liaodong",
+        "zh": "蓟城失守，燕王退至辽东"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-027",
+      "summary": {
+        "en": "Wei’s court had once moved east from Anyi as pressure mounted in the west. At Daliang the final king surrendered. The annals report that Qin then took all of Wei’s remaining land.",
+        "zh": "魏国曾在西面压力加重时从安邑东迁大梁。如今末代魏王在大梁请降，《史记》记秦接收了魏国剩余的全部土地。"
+      },
+      "sourceKeys": [
+        "s6",
+        "s44"
+      ],
+      "relatedIds": [
+        "china-landmark-075",
+        "china-landmark-076"
+      ],
+      "title": {
+        "en": "Daliang and the last king of Wei",
+        "zh": "大梁与末代魏王"
+      }
+    },
+    {
+      "id": "china-landmark-076",
+      "summary": {
+        "en": "Daliang belonged to a regional network of waterways. The account of its fall describes a flood and the collapse of the city walls. The history of the canals offers another perspective on the vulnerability of a riverside capital.",
+        "zh": "大梁坐落在区域水网中。纪年记下洪水与城墙的毁坏，另读《河渠书》所载的水道联系，便能看出沿河都城的便利和风险。"
+      },
+      "sourceKeys": [
+        "s6",
+        "s29"
+      ],
+      "relatedIds": [
+        "china-landmark-075",
+        "china-event-zhanguo-027",
+        "china-landmark-289"
+      ],
+      "title": {
+        "en": "A riverside capital in flood",
+        "zh": "洪水中的大梁城"
+      }
+    },
+    {
+      "id": "china-event-zhanguo-029",
+      "summary": {
+        "en": "Read across the map for this year. Qin’s annals pair the end of the courts at Dai and Liaodong with the creation of Kuaiji Commandery in the southeast. Qi still had a king of its own.",
+        "zh": "把同一年地图上的几处地点连起来看，《史记》既写北方代地和辽东两处政权的终结，也写东南置会稽郡。此时齐国仍有自己的君主。"
+      },
+      "sourceKeys": [
+        "s6"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-025",
+        "china-landmark-056",
+        "china-event-qin-001"
+      ]
+    },
+    {
+      "id": "china-event-qin-001",
+      "summary": {
+        "en": "Zheng chose a title that would outlast him. His successors were to be numbered Second Emperor, Third Emperor and so on indefinitely. Qin’s last ruler would return to the older title of king.",
+        "zh": "嬴政为后世设计了一套称号，继位者依次为二世、三世，直至万世。秦朝走到最后，子婴却又用回了较早的“王”号。"
+      },
+      "sourceKeys": [
+        "s6",
+        "metqin"
+      ],
+      "relatedIds": [
+        "china-landmark-001",
+        "china-event-qin-006",
+        "china-event-qin-009"
+      ]
+    },
+    {
+      "id": "china-landmark-002",
+      "summary": {
+        "en": "The Qin annals describe twelve colossal metal figures at the palace in Xianyang. The court also issued common standards for writing and measures. Most subjects encountered imperial authority far from the capital, in documents and transactions.",
+        "zh": "《秦始皇本纪》写到咸阳宫廷里的十二尊金人。同一段记载还谈到书写和度量标准的统一。远离都城的人也会在文书往来、称量买卖中接触皇权。"
+      },
+      "sourceKeys": [
+        "s6",
+        "metqin"
+      ],
+      "relatedIds": [
+        "china-event-qin-001",
+        "china-landmark-147",
+        "china-landmark-003"
+      ]
+    },
+    {
+      "id": "china-landmark-147",
+      "summary": {
+        "en": "Who paid for a royal stop on the coast? The annals report that families resettled below Langya Terrace received twelve years of exemptions. The stone inscription praised imperial rule while the move reshaped a local community.",
+        "zh": "皇帝巡海停驻，台下还要安置大批迁来的人家。《史记》记载，迁户获得了十二年的赋役优免。石刻颂扬秦的功业，迁徙则改变了当地居民的生活。"
+      },
+      "sourceKeys": [
+        "s6"
+      ],
+      "relatedIds": [
+        "china-landmark-146",
+        "china-landmark-148"
+      ],
+      "title": {
+        "en": "Households resettle below the First Emperor’s terrace at Langya",
+        "zh": "秦始皇迁民琅琊台下"
+      }
+    },
+    {
+      "id": "china-landmark-298",
+      "summary": {
+        "en": "Zhang Liang’s father and grandfather had held office under the kings of Han. The biography traces his hostility to Qin to the loss of that kingdom. After the attempt at Bolangsha he lived under an assumed name.",
+        "zh": "张良的父祖曾在韩国几代君主手下任相。《留侯世家》把他对秦的敌意追溯到韩国灭亡。博浪沙事败后，他改换姓名，藏身下邳。"
+      },
+      "sourceKeys": [
+        "s55"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-024",
+        "china-landmark-287",
+        "china-landmark-471"
+      ],
+      "title": {
+        "en": "Zhang Liang and the memory of the fallen state of Han",
+        "zh": "张良与故国韩国的记忆"
+      }
+    },
+    {
+      "id": "china-event-qin-002",
+      "summary": {
+        "en": "The northern frontier drew settlers as well as officials. The account in the Shiji lists new county seats along the Yellow River and people moved there to populate them. Earlier northern states had already built long walls.",
+        "zh": "秦朝经营北部边地，既设官也迁民。《史记》记载沿黄河新建县城并迁人居住。燕、赵等国早已各自修过长城，秦的工程接续了更早的边地经营。"
+      },
+      "sourceKeys": [
+        "s110",
+        "s88"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-011",
+        "china-event-qin-005",
+        "china-landmark-300"
+      ],
+      "title": {
+        "en": "Settlement on Qin’s northern frontier",
+        "zh": "秦朝沿黄河北部边地设县迁民"
+      }
+    },
+    {
+      "id": "china-event-qin-003",
+      "summary": {
+        "en": "The Lingqu Canal connected river systems across the mountains. Farther south Qin set up three commanderies. One of them, Nanhai, employed officials who later helped establish the independent kingdom of Nanyue.",
+        "zh": "灵渠把岭南与岭北的水系连在一起。秦在更南方新设三郡。其中的南海郡后来成为地方势力的依托，在这里任职的秦吏参与建立了独立的南越国。"
+      },
+      "sourceKeys": [
+        "s6",
+        "ling",
+        "s113"
+      ],
+      "relatedIds": [
+        "china-landmark-283",
+        "china-landmark-112"
+      ],
+      "title": {
+        "en": "Three Qin commanderies beyond the southern ranges",
+        "zh": "秦在岭南置三郡"
+      }
+    },
+    {
+      "id": "china-landmark-283",
+      "summary": {
+        "en": "Near Xing’an the headwaters of two river systems approach each other. A canal could take grain from the Xiang towards the Li, linking the Yangtze basin to waterways draining into the Pearl River.",
+        "zh": "兴安附近，两大水系的上游彼此靠近。灵渠使粮船能从湘水转入漓水，把长江流域与南流汇入珠江的水道连接起来。"
+      },
+      "sourceKeys": [
+        "ling"
+      ],
+      "relatedIds": [
+        "china-event-qin-003",
+        "china-event-zhanguo-018"
+      ],
+      "title": {
+        "en": "A canal between the Yangtze and Pearl River basins",
+        "zh": "灵渠沟通长江与珠江两大流域"
+      }
+    },
+    {
+      "id": "china-event-qin-005",
+      "summary": {
+        "en": "Meng Tian’s biography names Jiuyuan and Ganquan as the endpoints and says work remained unfinished. Sima Qian later travelled along the road himself. Seeing the cuts through the landscape made him question the labour demanded of ordinary people.",
+        "zh": "《蒙恬列传》把九原和甘泉列为直道两端，并记工程尚未完工。司马迁后来亲自沿直道南归，见到开山填谷的痕迹，感叹百姓负担之重。"
+      },
+      "sourceKeys": [
+        "s88",
+        "s6"
+      ],
+      "relatedIds": [
+        "china-event-qin-002",
+        "china-event-qin-006"
+      ],
+      "title": {
+        "en": "The unfinished road from Jiuyuan to Ganquan",
+        "zh": "从九原到甘泉，未完工的秦直道"
+      }
+    },
+    {
+      "id": "china-event-qin-006",
+      "summary": {
+        "en": "The emperor died on tour. Li Si delayed the public announcement while the travelling court returned towards Xianyang. That interval gave the small group around the imperial carriage unusual influence over the succession.",
+        "zh": "始皇帝死于巡行途中。李斯推迟发丧，随驾的朝廷继续向咸阳行进。死讯尚未公开的这段时间，让车驾周围的少数人有机会左右皇位继承。"
+      },
+      "sourceKeys": [
+        "s6",
+        "s88"
+      ],
+      "relatedIds": [
+        "china-event-qin-001",
+        "china-event-qin-005",
+        "china-landmark-284"
+      ]
+    },
+    {
+      "id": "china-landmark-148",
+      "summary": {
+        "en": "Xu Fu had petitioned to seek immortals years earlier. By the final visit to Langya, the expedition had consumed considerable resources and returned without the promised medicine. The account preserves the court’s growing impatience.",
+        "zh": "徐福早在数年前就已请求入海寻仙。到始皇最后一次抵达琅琊时，海上寻访已经耗资甚多，仍未带回仙药。记载中可以读出朝廷日益加深的不满。"
+      },
+      "sourceKeys": [
+        "s6"
+      ],
+      "relatedIds": [
+        "china-landmark-147",
+        "china-landmark-149"
+      ],
+      "title": {
+        "en": "An expensive search for immortality at Langya",
+        "zh": "琅琊海上求仙的代价"
+      }
+    },
+    {
+      "id": "china-landmark-284",
+      "summary": {
+        "en": "News from the travelling court reached Fusu and Meng Tian through a messenger. The biography contrasts Fusu’s immediate acceptance with Meng Tian’s demand for confirmation. Distance made it difficult to know whose wishes the order expressed.",
+        "zh": "巡行朝廷的命令经使者传到扶苏和蒙恬手中。《蒙恬列传》对照两人的反应，扶苏立即接受，蒙恬则要求复核。相隔千里，一道命令究竟出自谁意，难以当场查证。"
+      },
+      "sourceKeys": [
+        "s88",
+        "s6"
+      ],
+      "relatedIds": [
+        "china-event-qin-006",
+        "china-event-qin-007"
+      ],
+      "title": {
+        "en": "An order reaches Fusu and Meng Tian",
+        "zh": "传到扶苏和蒙恬手中的命令"
+      }
+    },
+    {
+      "id": "china-event-qin-007",
+      "summary": {
+        "en": "Chen Sheng and Wu Guang invoked two figures people might still follow, the Qin prince Fusu and the former Chu general Xiang Yan. Their appeal drew together loyalties that had once belonged to opposing states.",
+        "zh": "陈胜、吴广借用了两位仍有号召力的人物的名义，一位是秦公子扶苏，一位是故楚将领项燕。原本分属敌对两国的旧日人望，在这里被用来共同号召起事。"
+      },
+      "sourceKeys": [
+        "s48"
+      ],
+      "relatedIds": [
+        "china-landmark-284",
+        "china-landmark-452"
+      ]
+    },
+    {
+      "id": "china-landmark-181",
+      "summary": {
+        "en": "A woman washing silk fed the hungry Han Xin and rebuked him when he promised a reward. The biography returns to her after his rise. The new king sought her out and gave her gold.",
+        "zh": "一位漂洗丝絮的妇人让饥饿的韩信吃饭，听说他日后要报答，反倒责备起他。传记在韩信显贵后又写到她，已封王的韩信找来漂母，赠金答谢。"
+      },
+      "sourceKeys": [
+        "s92"
+      ],
+      "relatedIds": [
+        "china-landmark-294",
+        "china-landmark-296"
+      ]
+    },
+    {
+      "id": "china-landmark-285",
+      "summary": {
+        "en": "Xiang Liang had organized important local work and funerals in Wu. When authority changed hands, he drew on those experiences to select people for office. The biography even recalls an applicant passed over for an earlier failure.",
+        "zh": "项梁在吴中曾主持地方大事与丧葬事务。起事后，他凭着对众人才干的了解安排职务。传记还写到一位因先前办事失误而未获任用的人。"
+      },
+      "sourceKeys": [
+        "s7"
+      ],
+      "relatedIds": [
+        "china-landmark-452",
+        "china-event-qin-008"
+      ],
+      "title": {
+        "en": "Xiang Liang draws on local networks in Wu",
+        "zh": "项梁借助吴中的地方关系起事"
+      }
+    },
+    {
+      "id": "china-landmark-452",
+      "summary": {
+        "en": "The elders and prominent men assembled at Chen urged Chen Sheng to become king. By calling his realm Zhang Chu, he gave an uprising against Qin the name of a kingdom many people still remembered.",
+        "zh": "陈地父老和有声望的人聚集起来，劝陈胜称王。新政权号称“张楚”，使反秦起事与当地人记忆犹新的楚国联系在一起。"
+      },
+      "sourceKeys": [
+        "s48"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-021",
+        "china-event-qin-007",
+        "china-landmark-453"
+      ]
+    },
+    {
+      "id": "china-landmark-453",
+      "summary": {
+        "en": "Chen Sheng’s driver killed him at Xiachengfu. His former attendant Lü Chen then recovered Chen and avenged his death. Even the fall of the first rebel king left other claimants to Chu’s political inheritance.",
+        "zh": "陈胜在下城父被车夫杀害，旧部吕臣随后夺回陈地并为他报仇。首位起事称王者身亡后，仍有人要延续楚国的名号和政治遗产。"
+      },
+      "sourceKeys": [
+        "s48"
+      ],
+      "relatedIds": [
+        "china-landmark-452",
+        "china-landmark-479"
+      ],
+      "title": {
+        "en": "What followed Chen Sheng’s death at Xiachengfu?",
+        "zh": "陈胜死于下城父以后"
+      }
+    },
+    {
+      "id": "china-landmark-479",
+      "summary": {
+        "en": "The account distinguishes Xiachengfu, the place of death, from Dang, the burial place. It credits the early Han court with assigning thirty households to tend the grave of the man who first challenged Qin.",
+        "zh": "史书把陈胜遇害的下城父和埋葬他的砀地分开记载。汉高祖时，朝廷还为这位率先反秦的人安排三十户人家守墓。"
+      },
+      "sourceKeys": [
+        "s48"
+      ],
+      "relatedIds": [
+        "china-landmark-453",
+        "china-landmark-142"
+      ],
+      "title": {
+        "en": "Two places in the story of Chen Sheng’s burial",
+        "zh": "陈胜身后的下城父与砀地"
+      }
+    },
+    {
+      "id": "china-event-qin-008",
+      "summary": {
+        "en": "At Julu, Xiang Yu emerged as the acknowledged leader of the other commanders. Farther west Liu Bang was approaching Qin’s capital. Leadership of the coalition and priority of entry into Guanzhong would become competing claims to authority.",
+        "zh": "巨鹿之战使项羽成为诸将公认的领袖。与此同时，刘邦正逼近秦都。统领诸侯的威望与先入关中的资格，后来成了争夺权力的两种依据。"
+      },
+      "sourceKeys": [
+        "s7",
+        "s8"
+      ],
+      "relatedIds": [
+        "china-landmark-285",
+        "china-landmark-117",
+        "china-landmark-287"
+      ],
+      "title": {
+        "en": "Xiang Yu at Julu, Liu Bang on the road to Qin",
+        "zh": "项羽在巨鹿，刘邦趋近秦都"
+      }
+    },
+    {
+      "id": "china-landmark-117",
+      "summary": {
+        "en": "Wu Pass marked Liu Bang’s entry into Qin. Closer to the capital, Ziying arrived in a plain carriage with white horses and handed over the imperial seals. The Han annals place the surrender in winter, in the tenth month that opened the year under the calendar then in use.",
+        "zh": "刘邦经武关入秦。到了秦都附近，子婴乘素车、驾白马而来，交出皇帝玺印。《汉书》把这次投降记在汉元年冬十月，恰是当时历法中新的一年开始的月份。"
+      },
+      "sourceKeys": [
+        "s8",
+        "h001上",
+        "qinmo"
+      ],
+      "relatedIds": [
+        "china-landmark-274",
+        "china-event-qin-009",
+        "china-landmark-003"
+      ],
+      "title": {
+        "en": "From Liu Bang’s arrival at Wu Pass to Ziying’s surrender",
+        "zh": "从刘邦入武关到子婴投降"
+      }
+    },
+    {
+      "id": "china-event-qin-009",
+      "summary": {
+        "en": "By the time the rivals met at Hongmen, Ziying had already surrendered to Liu Bang. The guests now confronted a question the fall of Qin had left unanswered. Who would govern its heartland?",
+        "zh": "鸿门相会时，子婴已经向刘邦投降。秦的覆亡留下一个未决的问题，关中这片秦朝腹地日后该由谁来统治？"
+      },
+      "sourceKeys": [
+        "s8",
+        "s6",
+        "h001上"
+      ],
+      "relatedIds": [
+        "china-landmark-117",
+        "china-landmark-287"
+      ],
+      "title": {
+        "en": "After Qin’s surrender, a dispute over Guanzhong",
+        "zh": "秦降以后，关中归谁"
+      }
+    },
+    {
+      "id": "china-landmark-003",
+      "summary": {
+        "en": "Liu Bang promised local elders a drastic reduction in Qin laws. Meanwhile Xiao He took charge of Qin’s administrative records. Even a government promising a fresh start had uses for the old regime’s maps and registers.",
+        "zh": "刘邦向关中父老许诺大幅削减秦法。与此同时，萧何接管了秦朝官署的档案。新政权即使承诺改弦更张，仍然用得上旧朝的地图和簿册。"
+      },
+      "sourceKeys": [
+        "s8",
+        "s53"
+      ],
+      "relatedIds": [
+        "china-landmark-002",
+        "china-landmark-117",
+        "china-landmark-004"
+      ],
+      "title": {
+        "en": "Liu Bang’s promise and Xiao He’s archives",
+        "zh": "刘邦约法，萧何收图籍"
+      }
+    },
+    {
+      "id": "china-landmark-227",
+      "summary": {
+        "en": "The man honoured as Emperor Yi lost effective power as he was sent south to Chen in present-day Hunan. Liu Bang later held public mourning for him and used his death to rally opposition to Xiang Yu.",
+        "zh": "被尊为义帝的楚王心在南迁今湖南郴州的过程中失去了实权。刘邦后来为他公开发丧，并以义帝之死为由，号召诸侯反对项羽。"
+      },
+      "sourceKeys": [
+        "s7",
+        "s8"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-021",
+        "china-landmark-289"
+      ],
+      "title": {
+        "en": "Emperor Yi’s forced move to southern Hunan",
+        "zh": "义帝被迫南迁郴县"
+      }
+    },
+    {
+      "id": "china-landmark-287",
+      "summary": {
+        "en": "Watch who speaks for whom at Hongmen. Fan Kuai openly defends Liu Bang’s conduct, while Zhang Liang stays behind to present gifts once his lord leaves. The account gives their political judgement a place at the table.",
+        "zh": "读鸿门宴，可以留意谁在替谁说话。樊哙当面为刘邦申辩，张良则在刘邦离开后留下献礼。史家通过席间的分工写出两人的政治判断。"
+      },
+      "sourceKeys": [
+        "s7",
+        "s55"
+      ],
+      "relatedIds": [
+        "china-landmark-298",
+        "china-event-qin-008",
+        "china-event-qin-009"
+      ]
+    },
+    {
+      "id": "china-landmark-294",
+      "summary": {
+        "en": "A king of Wei appears here twenty years after Qin ended the earlier kingdom. Bao’s break with Liu Bang shows how quickly old state names returned during the struggle over Qin’s inheritance.",
+        "zh": "秦灭魏二十年后，史书中又出现了魏王。魏豹与刘邦决裂的经历显示，各方争夺秦朝遗产时，旧国的名号很快又回到了政治舞台。"
+      },
+      "sourceKeys": [
+        "s92"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-027",
+        "china-event-qin-010"
+      ],
+      "title": {
+        "en": "King Bao of Wei breaks with Liu Bang",
+        "zh": "魏王豹与刘邦决裂"
+      }
+    },
+    {
+      "id": "china-event-qin-010",
+      "summary": {
+        "en": "After the capture of King Xie of Zhao, Han Xin requested a new king for the region. Liu Bang approved Zhang Er. Even as rivals lost power, the institution of regional kingship proved useful to the victors.",
+        "zh": "赵王歇被俘后，韩信请求另立赵王，刘邦同意让张耳继位。原来的对手失势了，依靠地方诸王治理各地的做法却仍为胜者所用。"
+      },
+      "sourceKeys": [
+        "s92"
+      ],
+      "relatedIds": [
+        "china-event-zhanguo-025",
+        "china-landmark-294",
+        "china-landmark-295"
+      ],
+      "title": {
+        "en": "Who should govern Zhao after Jingxing?",
+        "zh": "井陉之后，谁来治理赵地"
+      }
+    },
+    {
+      "id": "china-landmark-112",
+      "summary": {
+        "en": "Zhao Tuo had administered Longchuan County for Qin. From Panyu he built a kingdom that survived for several generations. Its rulers could negotiate with Han emperors long before Han officials took direct charge.",
+        "zh": "赵佗曾任秦朝龙川县令，后来以番禺为中心建立延续数代的南越国。距汉朝官员直接接管这一地区还有很长时间，南越诸王已能与汉帝交涉。"
+      },
+      "sourceKeys": [
+        "s113"
+      ],
+      "relatedIds": [
+        "china-event-qin-003",
+        "china-event-xihan-012"
+      ],
+      "title": {
+        "en": "From Qin county official to king of Nanyue",
+        "zh": "从秦朝县令到南越王"
+      }
+    },
+    {
+      "id": "china-landmark-295",
+      "summary": {
+        "en": "Han Xin asked for authority to govern Qi as acting king. Liu Bang’s advisers persuaded him to grant the full title. The exchange reveals how much bargaining power a successful subordinate could acquire.",
+        "zh": "韩信请求暂代齐王以治理齐地。刘邦在谋臣劝说下索性正式封他为齐王。这番往来显出功臣在楚汉相争时能有多大的议价余地。"
+      },
+      "sourceKeys": [
+        "s92"
+      ],
+      "relatedIds": [
+        "china-event-qin-010",
+        "china-landmark-296"
+      ],
+      "title": {
+        "en": "Han Xin negotiates the title of king of Qi",
+        "zh": "韩信由请求假齐王到正式受封"
+      }
+    },
+    {
+      "id": "china-landmark-289",
+      "summary": {
+        "en": "A waterway that linked regions became a proposed line of division. Han would hold the west, Chu the east. Xiang Yu also released Liu Bang’s family, making the agreement a personal reunion as well as a political settlement.",
+        "zh": "原本连通各地的鸿沟，被双方约定为划界的标志，西归汉，东归楚。项羽还放回刘邦的家人，一场政治议和也促成了家人团聚。"
+      },
+      "sourceKeys": [
+        "s7",
+        "s8",
+        "s29"
+      ],
+      "relatedIds": [
+        "china-landmark-075",
+        "china-landmark-227"
+      ]
+    },
+    {
+      "id": "china-landmark-471",
+      "summary": {
+        "en": "The emperor offered Zhang Liang a choice of thirty thousand households in Qi. Zhang asked instead for Liu, where he remembered first meeting his patron. The story explains a title through a relationship as much as through land.",
+        "zh": "皇帝让张良在齐地自选三万户作为封邑。张良却只求受封于留，因为那是他与刘邦相遇的地方。留侯这个封号也就保留了君臣相识的记忆。"
+      },
+      "sourceKeys": [
+        "s55"
+      ],
+      "relatedIds": [
+        "china-landmark-298",
+        "china-landmark-287"
+      ]
+    },
+    {
+      "id": "china-event-xihan-002",
+      "summary": {
+        "en": "The settlement with the Xiongnu included a marriage and regular deliveries of silk, food and wine. Describing the two rulers as brothers gave officials on both sides a language of kinship for conducting diplomacy.",
+        "zh": "汉与匈奴的约定包括联姻和按年交付丝絮、粮食、酒等物品。双方君主约为兄弟，使两边的官员能借亲属称谓来处理外交关系。"
+      },
+      "sourceKeys": [
+        "s110"
+      ],
+      "relatedIds": [
+        "china-landmark-107",
+        "china-event-xihan-023"
+      ],
+      "title": {
+        "en": "Marriage diplomacy between Han and the Xiongnu after Baideng",
+        "zh": "白登之围后的汉匈和亲"
+      }
+    },
+    {
+      "id": "china-landmark-004",
+      "summary": {
+        "en": "Liu Bang objected to the cost of the new palace while the empire was still unsettled. Xiao He replied that magnificent buildings would lend weight to imperial authority. The exchange makes architecture part of an argument about governing.",
+        "zh": "天下初定，刘邦见新宫殿过于壮丽而动怒。萧何却认为，天子要靠宏伟宫室显示威严。君臣争论的不只是营建费用，也包括建筑在治理天下时能起什么作用。"
+      },
+      "sourceKeys": [
+        "s8"
+      ],
+      "relatedIds": [
+        "china-landmark-002",
+        "china-landmark-003"
+      ],
+      "title": {
+        "en": "Xiao He builds Weiyang Palace in Chang’an",
+        "zh": "萧何在长安营建未央宫"
+      }
+    },
+    {
+      "id": "china-landmark-107",
+      "summary": {
+        "en": "In the Shiji, seven days of isolation at Baideng give way to a very different episode. An envoy, Liu Jing, arranges a marriage agreement with the Xiongnu. Follow the shift from Pingcheng to the work of negotiators.",
+        "zh": "《史记》写白登被围七日，接着写使者刘敬出面，与匈奴订立和亲之约。把两段相连，就能从平城的危局追到汉廷委托使臣解决的难题。"
+      },
+      "sourceKeys": [
+        "s110"
+      ],
+      "relatedIds": [
+        "china-event-xihan-002",
+        "china-event-xihan-008"
+      ]
+    },
+    {
+      "id": "china-landmark-296",
+      "summary": {
+        "en": "Once a king, Han Xin was now Marquis of Huaiyin. The biography names Xiao He, who had championed him early in his career, among those who persuaded him to enter the palace on his last day.",
+        "zh": "韩信曾受封为王，到此时已降为淮阴侯。《史记》写他最后一次进宫时，劝他前去的人中有萧何，恰是早年极力举荐他的人。"
+      },
+      "sourceKeys": [
+        "s92",
+        "s53"
+      ],
+      "relatedIds": [
+        "china-landmark-181",
+        "china-landmark-295"
+      ]
+    },
+    {
+      "id": "china-landmark-142",
+      "summary": {
+        "en": "The former state of Lu had disappeared, yet the rites for Confucius continued. Sima Qian describes an emperor making an offering there and officials paying their respects before taking up their duties.",
+        "zh": "鲁国消失以后，祭祀孔子的礼仪仍在延续。司马迁既记下汉高祖过鲁献祭，也写到官员来到这里，常先拜谒孔子再处理政务。"
+      },
+      "sourceKeys": [
+        "s47"
+      ],
+      "relatedIds": [
+        "china-landmark-141",
+        "china-event-xihan-007"
+      ],
+      "title": {
+        "en": "An emperor honours Confucius in Lu",
+        "zh": "汉高祖过鲁祭孔"
+      }
+    },
+    {
+      "id": "china-landmark-297",
+      "summary": {
+        "en": "The emperor called together old friends and elders at Pei. The annals also give a part to 120 local boys who learned to sing with him. A public performance let the hometown participate in his homecoming.",
+        "zh": "高祖召集沛县父老故人饮宴。《史记》还给当地一百二十名孩子留了位置，写他们学习唱和。皇帝的还乡由此成了一场乡人共同参与的演出。"
+      },
+      "sourceKeys": [
+        "s8"
+      ],
+      "relatedIds": [
+        "china-landmark-517",
+        "china-landmark-471"
+      ]
+    },
+    {
+      "id": "china-event-xihan-003",
+      "summary": {
+        "en": "The future Emperor Wen ruled Dai when a summons arrived from Chang’an. Advisers disagreed over whether he could trust the invitation. The journey from a regional court to the capital was itself a negotiation over succession.",
+        "zh": "长安遣使来迎时，后来的汉文帝还是代王。身边人对这份邀请能否相信各持己见。从诸侯王的朝廷走向帝都，这趟旅程本身就是一场围绕继承的交涉。"
+      },
+      "sourceKeys": [
+        "s10"
+      ],
+      "relatedIds": [
+        "china-landmark-296",
+        "china-event-xihan-019"
+      ]
+    },
+    {
+      "id": "china-event-xihan-004",
+      "summary": {
+        "en": "Tiying petitioned the emperor on behalf of her father. Her argument concerned the possibility of making amends after an irreversible punishment. The annals of Emperor Wen also record changes to land tax in a separate decree.",
+        "zh": "缇萦为父上书，追问遭受无法复原的刑罚后，人还有多少改过自新的机会。《文帝纪》另有诏书谈到田租的减免。两种改革各有自己的缘起。"
+      },
+      "sourceKeys": [
+        "s10",
+        "h004"
+      ],
+      "relatedIds": [
+        "china-event-xihan-003",
+        "china-event-xihan-005"
+      ],
+      "title": {
+        "en": "Tiying’s petition and Emperor Wen’s reforms",
+        "zh": "缇萦上书与汉文帝的改革"
+      }
+    },
+    {
+      "id": "china-landmark-299",
+      "summary": {
+        "en": "At Xiliu the emperor had to send a formal message before he was admitted. His attendants felt slighted. In Sima Qian’s telling, the very delay that offended the entourage earned Zhou Yafu the emperor’s respect.",
+        "zh": "汉文帝到细柳后，须先派人正式传诏才得以进入。随从觉得受了轻慢。司马迁笔下，恰是这次让随从不悦的等待，使周亚夫赢得了文帝的敬重。"
+      },
+      "sourceKeys": [
+        "s57"
+      ],
+      "relatedIds": [
+        "china-event-xihan-003",
+        "china-event-xihan-005"
+      ]
+    },
+    {
+      "id": "china-event-xihan-005",
+      "summary": {
+        "en": "The king of Wu feared that concessions of territory would never end. After the seven kingdoms rebelled, the problem of large hereditary domains persisted. A later proposal under Emperor Wu approached it through inheritance.",
+        "zh": "吴王担心朝廷削地永无止境。七国起兵平息后，如何处置庞大的世袭封国仍是难题。到了汉武帝时，新的方案把目光转向王室子弟怎样继承土地。"
+      },
+      "sourceKeys": [
+        "s106",
+        "s112"
+      ],
+      "relatedIds": [
+        "china-event-xihan-009",
+        "china-event-qin-010"
+      ]
+    },
+    {
+      "id": "china-landmark-437",
+      "summary": {
+        "en": "Sima Qian recalls herding animals and farming near Longmen, then reciting ancient texts at ten. His recollections give ages more readily than calendar dates. Scholars have argued for both 145 and 135 BCE as his birth year.",
+        "zh": "司马迁自述少时在龙门附近耕牧，十岁便诵读古文。这些回忆写了年龄，较难直接换算成年份。学者对他的生年有前145年与前135年两种主要说法。"
+      },
+      "sourceKeys": [
+        "s130",
+        "birth"
+      ],
+      "relatedIds": [
+        "china-landmark-306",
+        "china-landmark-438"
+      ],
+      "title": {
+        "en": "Sima Qian recalls his childhood at Longmen",
+        "zh": "司马迁回忆龙门的童年"
+      }
+    },
+    {
+      "id": "china-landmark-184",
+      "summary": {
+        "en": "When Dong’ou appealed for help against Minyue, the court debated its obligations to a distant kingdom. The narrative follows the emergency with a migration. People from Dong’ou went to live between the Yangtze and Huai rivers.",
+        "zh": "东瓯向汉廷求救，朝臣为应否介入这个远方王国的危机而争论。危机过后，记载的重心转到人口迁移，东瓯人来到长江与淮河之间生活。"
+      },
+      "sourceKeys": [
+        "s114"
+      ],
+      "relatedIds": [
+        "china-event-xihan-013",
+        "china-event-xihan-012"
+      ]
+    },
+    {
+      "id": "china-event-xihan-007",
+      "summary": {
+        "en": "The court appointed specialists in the Five Classics. A further proposal offered fifty places for pupils to study with court scholars. These decisions help explain the attraction of classical learning to people seeking office. Other intellectual traditions continued.",
+        "zh": "朝廷设置五经博士，后来又有为博士设五十名弟子的建议。对希望入仕的人来说，研习经典多了一条实际出路。其他思想传统也仍在流传。"
+      },
+      "sourceKeys": [
+        "s121",
+        "h6",
+        "loewe"
+      ],
+      "relatedIds": [
+        "china-landmark-142",
+        "china-landmark-437"
+      ],
+      "title": {
+        "en": "Studying the classics becomes a route into government",
+        "zh": "研习经典成为入仕途径"
+      }
+    },
+    {
+      "id": "china-event-xihan-008",
+      "summary": {
+        "en": "The failed undertaking at Mayi damaged a relationship maintained through marriages, gifts and trade. The Shiji records a revealing complication. Even after relations deteriorated, people still wanted access to frontier markets.",
+        "zh": "马邑之谋使原靠联姻、馈赠和贸易维系的关系受损。《史记》还写到一个耐人寻味的现象，双方关系恶化之后，边境互市的需求依然存在。"
+      },
+      "sourceKeys": [
+        "h6",
+        "s110"
+      ],
+      "relatedIds": [
+        "china-event-xihan-002",
+        "china-landmark-300"
+      ],
+      "title": {
+        "en": "The Mayi crisis strains Han relations with the Xiongnu",
+        "zh": "马邑之谋与汉匈关系的转折"
+      }
+    },
+    {
+      "id": "china-event-xihan-009",
+      "summary": {
+        "en": "A proposal from Zhufu Yan let princes share land with more of their sons. Each new grant could reward a member of the family while reducing the size of the estate passed on intact to the principal heir.",
+        "zh": "主父偃建议让诸侯王把部分土地分封给更多子弟。每增加一份封赏，就有一位宗室子弟受益，而由主要继承人完整承接的领地也会相应缩小。"
+      },
+      "sourceKeys": [
+        "s112",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-event-xihan-005",
+        "china-landmark-300"
+      ],
+      "title": {
+        "en": "Dividing a kingdom through inheritance",
+        "zh": "以推恩分封改变诸侯国的继承"
+      }
+    },
+    {
+      "id": "china-landmark-300",
+      "summary": {
+        "en": "Officials disagreed about the cost of maintaining Shuofang along the Yellow River bend. Gongsun Hong questioned the burden on the interior. The debate brought taxpayers far from the frontier into the story of expansion.",
+        "zh": "汉廷官员对经营河套朔方的代价看法不一。公孙弘质疑内地百姓能否负担这项开支。由此可见，远离边塞的纳税人也被卷入了拓展疆域的过程。"
+      },
+      "sourceKeys": [
+        "s111",
+        "s112",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-event-qin-002",
+        "china-event-xihan-009"
+      ],
+      "title": {
+        "en": "The cost of administering Shuofang",
+        "zh": "经营朔方的代价"
+      }
+    },
+    {
+      "id": "china-landmark-306",
+      "summary": {
+        "en": "Sima Qian recalls looking for a cave associated with Yu at Kuaiji and travelling on the Yuan and Xiang rivers. He gives his age as twenty. Dating the trip depends on which proposed birth year one accepts.",
+        "zh": "司马迁回忆自己到会稽探访相传与禹有关的洞穴，又泛舟沅水、湘水。他说出游时年二十。换算成哪一个公元前年份，要看采用哪一种生年说。"
+      },
+      "sourceKeys": [
+        "s130",
+        "birth"
+      ],
+      "relatedIds": [
+        "china-landmark-437",
+        "china-landmark-275",
+        "china-landmark-438"
+      ]
+    },
+    {
+      "id": "china-landmark-301",
+      "summary": {
+        "en": "An imperial envoy brought Wei Qing the seal of general-in-chief before he returned to the capital. The biography follows the promotion with a discussion of rewards for his young sons. Service could shift the fortunes of an entire household.",
+        "zh": "卫青尚未回京，皇帝的使者已带来大将军印。《史记》紧接着记述朝廷要封赏他年幼的儿子。一个人的功绩也会改变一家人的地位。"
+      },
+      "sourceKeys": [
+        "s111"
+      ],
+      "relatedIds": [
+        "china-landmark-300",
+        "china-landmark-471"
+      ],
+      "title": {
+        "en": "A new seal for Wei Qing",
+        "zh": "使者送来卫青的大将军印"
+      }
+    },
+    {
+      "id": "china-event-xihan-012",
+      "summary": {
+        "en": "The Shiji counts five rulers of Nanyue from Zhao Tuo onward. The Han annals replace this succession of kings with a list of nine commanderies. Hepu and Cangwu offer two places to explore what that change meant.",
+        "zh": "《史记》从赵佗算起，列出南越五代君主。《汉书》记述王国终结后，列出的则是九个郡名。沿着合浦和苍梧两个地方，可以继续追问地方治理有何改变。"
+      },
+      "sourceKeys": [
+        "s113",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-landmark-112",
+        "china-landmark-240",
+        "china-landmark-238"
+      ]
+    },
+    {
+      "id": "china-landmark-104",
+      "summary": {
+        "en": "The annals pair the creation of Dunhuang and Zhangye with the movement of settlers. A line on a map can suggest a corridor across the desert. A functioning commandery also needed people to make their homes there.",
+        "zh": "《汉书》把设置敦煌、张掖两郡与迁民充实当地连在一起。地图上的线条可以勾出穿越荒漠的通道，要让郡县运作起来，还得有人在这里安家。"
+      },
+      "sourceKeys": [
+        "h6",
+        "h096上"
+      ],
+      "relatedIds": [
+        "china-landmark-120",
+        "china-event-xihan-016"
+      ],
+      "title": {
+        "en": "Settlers and the creation of Dunhuang Commandery",
+        "zh": "敦煌置郡与移民"
+      }
+    },
+    {
+      "id": "china-landmark-120",
+      "summary": {
+        "en": "The geography of the Western Regions in the Hanshu takes the two passes as points of departure. It distinguishes routes running on different sides of the Tarim basin. The dating of the commandery alone cannot date every gate.",
+        "zh": "《汉书·西域传》从玉门、阳关谈起，分别叙述沿塔里木盆地不同方向延伸的道路。郡的设立年代，并不能直接当作每座关城的建造年份。"
+      },
+      "sourceKeys": [
+        "h096上",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-landmark-104",
+        "china-event-xihan-021"
+      ],
+      "title": {
+        "en": "Two gateways to the Western Regions",
+        "zh": "玉门、阳关与西域道路"
+      }
+    },
+    {
+      "id": "china-landmark-212",
+      "summary": {
+        "en": "The Shiji places Qiongdu among several southwestern communities that came under new administrative arrangements. Its name survives in the description of Yuexi. Compare Dian, where Han also recognized a local king.",
+        "zh": "《史记》把邛都放在西南多个地方相继改变治理方式的过程里叙述。记述越嶲郡的由来时仍保留着邛都之名。再看滇地，汉廷还承认了当地的王。"
+      },
+      "sourceKeys": [
+        "s116",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-event-xihan-014",
+        "china-event-zhanguo-009"
+      ],
+      "title": {
+        "en": "Qiongdu and the creation of Yuexi Commandery",
+        "zh": "邛都与越巂郡的设置"
+      }
+    },
+    {
+      "id": "china-landmark-240",
+      "summary": {
+        "en": "The Hanshu lists Hepu as both a commandery and one of its counties. Tombs in the area supply a different kind of evidence. Imported luxuries help archaeologists investigate the port’s links to other shores.",
+        "zh": "《汉书·地理志》里的合浦既是郡名，也是郡下一县的名字。当地墓葬又提供了另一种证据，外来珍品让考古学家得以研究这个港口与其他海岸的联系。"
+      },
+      "sourceKeys": [
+        "h028下",
+        "hepu"
+      ],
+      "relatedIds": [
+        "china-event-xihan-012",
+        "china-event-qin-003"
+      ],
+      "title": {
+        "en": "Hepu’s Han tombs reveal maritime connections",
+        "zh": "合浦汉墓中的海外来物"
+      }
+    },
+    {
+      "id": "china-event-xihan-013",
+      "summary": {
+        "en": "Compare two changes along the southern coast. The annals include island commanderies in the settlement of former Nanyue lands. The account of Eastern Yue describes an order to move its people towards the Yangtze and Huai rivers.",
+        "zh": "南方沿海出现了两种变化。纪年把海南岛上的郡列在处理南越故地的记载中，《东越列传》则写朝廷下令把东越人口迁往江淮之间。"
+      },
+      "sourceKeys": [
+        "s114",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-landmark-184",
+        "china-event-xihan-012"
+      ],
+      "title": {
+        "en": "Island commanderies and the resettlement of Eastern Yue",
+        "zh": "海南置郡与东越迁民"
+      }
+    },
+    {
+      "id": "china-landmark-438",
+      "summary": {
+        "en": "Sima Tan remained behind while the emperor performed his great rites. His son’s account places their last conversation between the Yellow and Luo rivers. The summit on the map belongs to the emperor’s ceremony.",
+        "zh": "汉武帝举行封禅大典时，司马谈未能随行。司马迁把父子最后的交谈写在河洛之间。图上的泰山对应皇帝行礼的地点，父亲的嘱托则发生在别处。"
+      },
+      "sourceKeys": [
+        "s130"
+      ],
+      "relatedIds": [
+        "china-landmark-437",
+        "china-landmark-306",
+        "china-landmark-307"
+      ]
+    },
+    {
+      "id": "china-event-xihan-014",
+      "summary": {
+        "en": "The Han court created Yizhou Commandery and presented the king of Dian with a seal. In the Shiji the king continued to lead his people. A local ruler and an imperial administrative unit could coexist.",
+        "zh": "汉廷设置益州郡，同时授予滇王一枚王印。《史记》说滇王仍然统领自己的民众。地方君长与帝国新设的行政机构，可以在同一地区同时存在。"
+      },
+      "sourceKeys": [
+        "s116",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-landmark-212",
+        "china-event-xihan-015"
+      ],
+      "title": {
+        "en": "The king of Dian and the new Yizhou Commandery",
+        "zh": "滇王与新设的益州郡"
+      }
+    },
+    {
+      "id": "china-event-xihan-015",
+      "summary": {
+        "en": "The Han annals name Lelang, Lintun, Xuantu and Zhenfan. Sima Qian also records rewards for individuals involved in the surrender. Taken together the accounts reveal local negotiations behind the new administrative names.",
+        "zh": "《汉书》列出乐浪、临屯、玄菟、真番四郡。司马迁还记录了参与归降的人各自得到的封赏。合读两处，才能看到新郡名背后的地方交涉。"
+      },
+      "sourceKeys": [
+        "s115",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-event-xihan-014",
+        "china-event-xihan-021"
+      ],
+      "title": {
+        "en": "Four commanderies after the fall of Wiman Joseon",
+        "zh": "卫氏朝鲜覆亡后设置四郡"
+      }
+    },
+    {
+      "id": "china-landmark-149",
+      "summary": {
+        "en": "Langya lay far to the east, a direction associated with the opening of the year in the account of the seasonal cult. Imperial visits to the coast also brought rulers into contact with people promising knowledge of immortal beings.",
+        "zh": "《封禅书》解释琅琊祭祀四时主的由来时，把东方与岁时之始联系起来。帝王巡海来到这里，也会接触自称知道海上神仙踪迹的人。"
+      },
+      "sourceKeys": [
+        "s28",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-landmark-147",
+        "china-landmark-148"
+      ],
+      "title": {
+        "en": "Why worship the seasons at Langya?",
+        "zh": "为何在琅琊祭祀四时主？"
+      }
+    },
+    {
+      "id": "china-landmark-238",
+      "summary": {
+        "en": "The Hanshu lists Guangxin under Cangwu Commandery. Scholars have located its old seat near both modern Wuzhou and Fengkai. Neither a precise site nor a later provincial boundary follows from the name alone.",
+        "zh": "《汉书·地理志》把广信列在苍梧郡下。古县治的位置有今梧州、封开等不同说法。仅凭广信这个地名，难以确定精确遗址，更不能由此画出后来的省界。"
+      },
+      "sourceKeys": [
+        "h6",
+        "h028下",
+        "guang"
+      ],
+      "relatedIds": [
+        "china-event-xihan-012",
+        "china-landmark-240"
+      ],
+      "title": {
+        "en": "Where was the Han seat of Guangxin?",
+        "zh": "汉代广信县治在哪里？"
+      }
+    },
+    {
+      "id": "china-landmark-205",
+      "summary": {
+        "en": "Luoxia Hong worked on calendar calculations alongside other specialists. The court now placed the first month at the head of the year. Earlier Han annals began each year with the tenth month, a detail that matters when aligning dates.",
+        "zh": "落下闳与其他专门人才分工推算历法。改历以后，朝廷以正月为岁首。此前汉朝纪年却从十月开始，换算史事先后时这个细节格外重要。"
+      },
+      "sourceKeys": [
+        "s26",
+        "h6",
+        "qinmo"
+      ],
+      "relatedIds": [
+        "china-landmark-117",
+        "china-landmark-306"
+      ],
+      "title": {
+        "en": "Luoxia Hong and the Taichu calendar team",
+        "zh": "落下闳与太初改历"
+      }
+    },
+    {
+      "id": "china-landmark-175",
+      "summary": {
+        "en": "A granary register from 2 BCE records allowances of grain and salt. Read the slips beside the earlier story of frontier construction. They show the continuing effort of supplying people decades after the first work began.",
+        "zh": "一册前2年的仓粮簿记录了发给官兵的粮食与盐。把这些简牍与早先兴建边塞的记载合读，可以看出最初工程过去数十年后，供给当地人员仍是日常工作。"
+      },
+      "sourceKeys": [
+        "slips"
+      ],
+      "relatedIds": [
+        "china-landmark-300",
+        "china-landmark-104"
+      ],
+      "title": {
+        "en": "What the wooden records of Juyan preserve",
+        "zh": "居延简牍留下的日常账目"
+      }
+    },
+    {
+      "id": "china-event-xihan-016",
+      "summary": {
+        "en": "Dayuan had refused an offer of gold for prized horses. The Han annals place Li Guangli’s return with horses in the fourth year of Taichu, 101 BCE. A separate geographical account puts Dayuan beyond the Pamirs along the northern itinerary.",
+        "zh": "大宛曾拒绝汉使以重金换取良马。《汉书·武帝纪》把李广利获马而归记在太初四年，即前101年。《西域传》另述交通，记载由北道翻越葱岭可到大宛。"
+      },
+      "sourceKeys": [
+        "s123",
+        "h096上",
+        "h6"
+      ],
+      "relatedIds": [
+        "china-landmark-104",
+        "china-event-xihan-021"
+      ],
+      "title": {
+        "en": "Li Guangli’s expeditions to Dayuan and the quest for horses",
+        "zh": "李广利远征大宛与汉朝求马"
+      }
+    },
+    {
+      "id": "china-landmark-520",
+      "summary": {
+        "en": "Su Wu’s biography puts him at the remote Northern Sea, tending rams and told he could return when they bore young. The tassels wore off his envoy’s staff. Nineteen years measures his entire detention, including time spent elsewhere.",
+        "zh": "苏武传写他在偏远的北海放牧公羊，被告知等公羊生下小羊才能回去。他所持汉节上的旄毛都磨落了。十九年指苏武被扣留的全部时间，其中也包括他在别处的经历。"
+      },
+      "sourceKeys": [
+        "h54"
+      ],
+      "relatedIds": [
+        "china-event-xihan-008",
+        "china-event-xihan-022"
+      ],
+      "title": {
+        "en": "Su Wu’s long detention and the story of the Northern Sea",
+        "zh": "苏武被扣十九年与北海牧羊的故事"
+      }
+    },
+    {
+      "id": "china-event-xihan-017",
+      "summary": {
+        "en": "The witchcraft accusations reached several generations of the imperial family. Even an infant grandson of Crown Prince Liu Ju went to prison. The official Bing Ji helped him survive, and seventeen years later the child became Emperor Xuan.",
+        "zh": "巫蛊案牵连皇室数代人。太子刘据尚在襁褓中的孙儿也被关进监狱，因官员丙吉保护而幸存。十七年后，这个孩子登上皇位，成为汉宣帝。"
+      },
+      "sourceKeys": [
+        "h063",
+        "h008"
+      ],
+      "relatedIds": [
+        "china-landmark-005",
+        "china-event-xihan-019"
+      ],
+      "title": {
+        "en": "How the witchcraft crisis reshaped the Han succession",
+        "zh": "巫蛊之祸改变皇位继承"
+      }
+    },
+    {
+      "id": "china-landmark-005",
+      "summary": {
+        "en": "The crisis began at court, but Liu Ju’s final refuge was a poor household in Hu. His host sold shoes to support him. The same biography tells how the emperor later ordered a memorial to his lost son in Hu.",
+        "zh": "风波起于宫廷，刘据最后却藏在湖县一户贫寒人家。主人靠卖鞋接济他。同一篇传记还写道，武帝后来又下令在湖县筑台，寄托对亡子的思念。"
+      },
+      "sourceKeys": [
+        "h063"
+      ],
+      "relatedIds": [
+        "china-event-xihan-017",
+        "china-landmark-006"
+      ],
+      "title": {
+        "en": "Crown Prince Liu Ju flees Chang’an and dies in Hu",
+        "zh": "太子刘据逃出长安，死于湖县"
+      }
+    },
+    {
+      "id": "china-landmark-307",
+      "summary": {
+        "en": "Sima Qian’s letter recalls the disgrace of the Li Ling affair and his hope that his work would find readers. Ten chronological tables let them compare events across states. His own account of the 130 chapters leaves the year of completion open.",
+        "zh": "司马迁在书信中谈到李陵事件带来的屈辱，也表达了传书后世的心愿。书中十表使读者得以对照各国大事的年代。他自述编排一百三十篇的经过，并未确指全书完成的年份。"
+      },
+      "sourceKeys": [
+        "s130",
+        "h062"
+      ],
+      "relatedIds": [
+        "china-landmark-437",
+        "china-landmark-306"
+      ],
+      "title": {
+        "en": "Sima Qian describes the design of the Shiji",
+        "zh": "司马迁自述《史记》的体例"
+      }
+    },
+    {
+      "id": "china-event-xihan-018",
+      "summary": {
+        "en": "A proposal to send settlers under arms to farm at Luntai drew an unusually personal reply. Emperor Wu recalled earlier losses and asked what another distant project would cost ordinary households. His refusal concerned a particular extension of frontier farming.",
+        "zh": "臣下请求派人到轮台屯田，武帝在答诏中回顾此前的损失，忧虑远方工程给百姓带来的负担。这次诏令所否决的是向轮台扩展屯田的具体提议。"
+      },
+      "sourceKeys": [
+        "h096下"
+      ],
+      "relatedIds": [
+        "china-landmark-175",
+        "china-event-xihan-020"
+      ],
+      "title": {
+        "en": "Emperor Wu declines the Luntai farming proposal",
+        "zh": "汉武帝下诏拒绝轮台屯田之议"
+      }
+    },
+    {
+      "id": "china-event-xihan-019",
+      "summary": {
+        "en": "The court counted twenty-seven days from Liu He’s receipt of the imperial seal to the petition for his removal. He survived the deposition and later received a new title from his successor, Marquis of Haihun.",
+        "zh": "从刘贺受皇帝玺绶到群臣奏请废黜，奏文计算为二十七日。失去皇位后他得以生还，后来又由继任的汉宣帝封为海昏侯。"
+      },
+      "sourceKeys": [
+        "h68",
+        "h008"
+      ],
+      "relatedIds": [
+        "china-event-xihan-017",
+        "china-landmark-006"
+      ],
+      "title": {
+        "en": "Liu He loses the imperial title after twenty-seven days",
+        "zh": "刘贺受玺二十七日后被废"
+      }
+    },
+    {
+      "id": "china-landmark-006",
+      "summary": {
+        "en": "At Weiyang Palace Huo Guang put the question of Liu He’s removal to an assembly of officials. The empress dowager’s authority mattered twice. She authorized the deposition and received the new candidate before Huo presented him with the imperial seal.",
+        "zh": "霍光召集群臣，在未央宫提出废黜刘贺。皇太后在两道程序中都占有关键地位。她批准废立之议，又受新君人选朝见，此后霍光才奉上皇帝玺绶。"
+      },
+      "sourceKeys": [
+        "h68"
+      ],
+      "relatedIds": [
+        "china-landmark-004",
+        "china-event-xihan-019"
+      ],
+      "title": {
+        "en": "The empress dowager and the succession at Weiyang Palace",
+        "zh": "未央宫废立中的皇太后"
+      }
+    },
+    {
+      "id": "china-event-xihan-020",
+      "summary": {
+        "en": "Zhao Chongguo put a monthly bill before the court, counting grain, salt and fodder. His proposal for farming in the Huang River valley invited officials to weigh the labour of transporting provisions against the prospect of growing food locally.",
+        "zh": "赵充国给朝廷列了一张按月计算的用度清单，细数谷物、盐与草料。他提出在湟水流域屯田，让朝臣权衡远途运送物资所需的徭役与就地耕种的收益。"
+      },
+      "sourceKeys": [
+        "h69"
+      ],
+      "relatedIds": [
+        "china-landmark-175",
+        "china-event-xihan-018"
+      ],
+      "title": {
+        "en": "Zhao Chongguo argues for farming in the Huang River valley",
+        "zh": "赵充国奏议湟水流域屯田"
+      }
+    },
+    {
+      "id": "china-event-xihan-021",
+      "summary": {
+        "en": "The Han had previously appointed an envoy to oversee the southern route. Zheng Ji’s remit expanded to both routes. The history locates his office at Wulei near the agricultural officials of Quli and explains the choice by its central position and fertile land.",
+        "zh": "汉朝原先派使者管护南道，至郑吉才兼护南北两道。《汉书》说，都护治所乌垒靠近渠犁田官，土地肥沃，位置又在西域中部，因而适合作为治所。"
+      },
+      "sourceKeys": [
+        "h096上"
+      ],
+      "relatedIds": [
+        "china-landmark-120",
+        "china-event-xihan-016",
+        "china-event-xihan-024"
+      ],
+      "title": {
+        "en": "Zheng Ji oversees two routes from Wulei",
+        "zh": "郑吉治乌垒，兼护南北两道"
+      }
+    },
+    {
+      "id": "china-event-xihan-022",
+      "summary": {
+        "en": "Emperor Xuan ordered that Huhanye be received as a guest ranking above the Han princes. The portraits commemorating the occasion followed a different etiquette. Of eleven men, Huo Guang alone was identified by family name and titles without his personal name.",
+        "zh": "宣帝命以宾客之礼接待呼韩邪单于，位在诸侯王之上。纪念此事的麒麟阁画像又有另一套礼数。十一人中，只有霍光仅题官爵与姓氏，省去本名。"
+      },
+      "sourceKeys": [
+        "h008",
+        "h54"
+      ],
+      "relatedIds": [
+        "china-landmark-520",
+        "china-event-xihan-019",
+        "china-event-xihan-023"
+      ]
+    },
+    {
+      "id": "china-event-xihan-023",
+      "summary": {
+        "en": "Huhanye’s marriage to Wang Zhaojun was followed by an offer to assume responsibility for a stretch of the frontier. Court advisers debated his request to withdraw Han personnel. Emperor Yuan praised the intention and kept the existing posts.",
+        "zh": "与王昭君成婚后，呼韩邪单于提出愿世代负责一段边境的安宁，请汉朝撤去沿边守吏士卒。朝臣为此展开辩论。元帝赞许其心意，同时保留了原有设置。"
+      },
+      "sourceKeys": [
+        "h094下"
+      ],
+      "relatedIds": [
+        "china-event-xihan-002",
+        "china-event-xihan-022"
+      ]
+    },
+    {
+      "id": "china-event-xihan-024",
+      "summary": {
+        "en": "Duan Huizong had lost his office when rulers in the Western Regions petitioned for his return. His later assignments in Wusun involved disputes over succession to the title of kunmi. Several journeys lie behind this single point on the map.",
+        "zh": "段会宗一度免官，西域诸国上书希望他回来，后来果然再任都护。他此后出使乌孙，又卷入昆弥之位的继承纷争。图上这一个点汇集了多次往返的经历。"
+      },
+      "sourceKeys": [
+        "h70"
+      ],
+      "relatedIds": [
+        "china-event-xihan-021",
+        "china-event-xihan-023"
+      ],
+      "title": {
+        "en": "Duan Huizong returns to the Western Regions",
+        "zh": "段会宗再赴西域"
+      }
+    },
+    {
+      "id": "china-event-xihan-025",
+      "summary": {
+        "en": "Emperor Cheng raised the stipends of the Grand Marshal and Grand Minister of Works to match the chancellor’s. The newly appointed Grand Marshal Wang Mang owed his nomination to the outgoing holder of the office, his relative Wang Gen.",
+        "zh": "成帝把大司马、大司空的俸禄提高到与丞相相同。新任大司马王莽得到上一任大司马的举荐，而这位即将退职的王根正是他的叔父。"
+      },
+      "sourceKeys": [
+        "h10",
+        "h099上"
+      ],
+      "relatedIds": [
+        "china-landmark-132",
+        "china-event-xihan-026"
+      ]
+    },
+    {
+      "id": "china-landmark-132",
+      "summary": {
+        "en": "Wang Mang’s case for a Western Sea commandery appealed to symmetry. The realm already had Eastern, Southern and Northern Sea commanderies. The same account records that Qiang communities resisted what they saw as the seizure of their land.",
+        "zh": "王莽请置西海郡时提出，天下已有东海、南海、北海三郡，独缺西海。《汉书》同篇还记载，当地羌人认为土地被夺，起而反抗。"
+      },
+      "sourceKeys": [
+        "h099上"
+      ],
+      "relatedIds": [
+        "china-event-xihan-020",
+        "china-event-xihan-025"
+      ],
+      "title": {
+        "en": "The name and contested lands of Xihai Commandery",
+        "zh": "西海郡的命名与土地之争"
+      }
+    },
+    {
+      "id": "china-event-xihan-026",
+      "summary": {
+        "en": "Wang Mang had already exercised imperial powers as regent. He made the twelfth month of the old calendar the first month of his new era. The atlas places the transition under 8 CE, while the accession converts to January of 9 CE.",
+        "zh": "王莽在摄政时已经代行皇权。他把旧历的十二月改作新年号的正月。图中将这场权力交接系于公元8年，王莽正式即位换算为公历则在公元9年1月。"
+      },
+      "sourceKeys": [
+        "mong",
+        "h099上",
+        "h099中"
+      ],
+      "relatedIds": [
+        "china-event-xihan-025",
+        "china-landmark-007",
+        "china-landmark-308"
+      ],
+      "title": {
+        "en": "From the Han regency to the Xin dynasty",
+        "zh": "从代汉摄政到新朝建立"
+      }
+    },
+    {
+      "id": "china-landmark-007",
+      "summary": {
+        "en": "The transfer of power left traces even in the names used at court. At the start of Xin in 9 CE, the same spoken name Chang’an acquired a different first character. Weiyang Palace also received a new name, Shoucheng.",
+        "zh": "新朝建立之际，连宫廷内外的地名也随之更改。公元9年新朝初立，长安改作常安，读音相同，首字却变了。未央宫则改称寿成室。"
+      },
+      "sourceKeys": [
+        "h099中",
+        "mong"
+      ],
+      "relatedIds": [
+        "china-landmark-004",
+        "china-event-xihan-026",
+        "china-landmark-308"
+      ],
+      "title": {
+        "en": "How Wang Mang renamed the Han capital",
+        "zh": "王莽改长安为常安"
+      }
+    },
+    {
+      "id": "china-landmark-308",
+      "summary": {
+        "en": "An edict called land “royal fields” and enslaved people “private dependants” and prohibited sales of both. A later order allowed land sales again and suspended prosecutions for private sales of people. The sequence reveals how quickly the restrictions came under pressure.",
+        "zh": "诏令把土地改称“王田”，奴婢改称“私属”，两者均禁止买卖。后来又准许出售王田，对私下买卖人口者也暂不追究。前后两道命令显示出新法推行时很快遇到的压力。"
+      },
+      "sourceKeys": [
+        "h099中"
+      ],
+      "relatedIds": [
+        "china-event-xihan-026",
+        "china-landmark-007"
+      ],
+      "title": {
+        "en": "Wang Mang restricts sales of land and people",
+        "zh": "王莽限制土地与人口买卖"
+      }
+    },
+    {
+      "id": "china-event-xihan-027",
+      "summary": {
+        "en": "The breach in Wei Commandery sent water east across several districts. The Han history attributes the decision to leave it open to Wang Mang’s relief that ancestral graves at Yuancheng were safe. That explanation reflects the historian’s judgment of his motives.",
+        "zh": "魏郡河决，洪水向东波及数郡。《汉书》解释说，水向东去后，元城的王氏祖坟免于水患，王莽遂不堵塞决口。这一因果解释包含史家对王莽动机的判断。"
+      },
+      "sourceKeys": [
+        "h099中",
+        "z37"
+      ],
+      "relatedIds": [
+        "china-landmark-132",
+        "china-landmark-150"
+      ],
+      "title": {
+        "en": "A Yellow River breach in Wei Commandery",
+        "zh": "黄河在魏郡决口"
+      }
+    },
+    {
+      "id": "china-landmark-150",
+      "summary": {
+        "en": "Fan Chong’s first following at Ju numbered only a little over a hundred in the chronicle. The famous red eyebrows appear later in its account. The name by which the movement is remembered thus belongs to a later stage of its growth.",
+        "zh": "据《资治通鉴》记载，樊崇在莒县起事时只有百余人追随。史书到后来才说到众人把眉毛涂红。后世熟悉的“赤眉”之名，来自这支队伍壮大后的经历。"
+      },
+      "sourceKeys": [
+        "z38"
+      ],
+      "relatedIds": [
+        "china-event-xihan-028",
+        "china-event-xihan-029"
+      ],
+      "title": {
+        "en": "Fan Chong gathers his first followers at Ju",
+        "zh": "樊崇在莒县聚众起事"
+      }
+    },
+    {
+      "id": "china-event-xihan-028",
+      "summary": {
+        "en": "After news of Kunyang spread, local leaders adopted the Han era name and waited for appointments. A rival Han court under Liu Xuan already existed. The fall of Wang Mang in Chang’an came later that year, in a separate episode.",
+        "zh": "昆阳消息传开后，各地首领纷纷采用汉朝年号，等候任命。此时刘玄的更始政权已经成立。王莽于同年稍后在长安败亡，是另一个地点发生的事。"
+      },
+      "sourceKeys": [
+        "z39"
+      ],
+      "relatedIds": [
+        "china-landmark-150",
+        "china-landmark-309",
+        "china-event-xihan-029"
+      ],
+      "title": {
+        "en": "Kunyang and the spread of allegiance to the Han",
+        "zh": "昆阳之战后各地响应更始政权"
+      }
+    },
+    {
+      "id": "china-landmark-309",
+      "summary": {
+        "en": "The later dynastic history gives an immense figure of 420,000 for one part of the Xin forces. Treat it as a reported number. The chronicle adds a political detail. Liu Xiu avoided boasting of Kunyang at Liu Xuan’s court after his own brother’s death.",
+        "zh": "《后汉书》把新军中的甲士记为四十二万人，这一数字是史书所载的规模。《资治通鉴》还记下一处政治细节。兄长遇害后，刘秀在刘玄面前始终没有夸耀昆阳之功。"
+      },
+      "sourceKeys": [
+        "z39",
+        "b1上"
+      ],
+      "relatedIds": [
+        "china-event-xihan-028",
+        "china-landmark-310"
+      ],
+      "title": {
+        "en": "Liu Xiu’s standing after Kunyang",
+        "zh": "昆阳之战后刘秀的处境"
+      }
+    },
+    {
+      "id": "china-event-xihan-029",
+      "summary": {
+        "en": "As Liu Xuan settled his court in Chang’an, Handan became the centre of another claim to Han descent. Wang Lang presented himself as a son of Emperor Cheng. Liu Xiu’s capture of the city ended that rival claim in the north.",
+        "zh": "刘玄移驻长安之际，王郎也在邯郸自立，自称汉成帝之子。两个政权都声称继承汉室。刘秀攻下邯郸，结束了王郎在北方另立朝廷的局面。"
+      },
+      "sourceKeys": [
+        "z39",
+        "b1上"
+      ],
+      "relatedIds": [
+        "china-event-xihan-028",
+        "china-landmark-310"
+      ],
+      "title": {
+        "en": "Two claims to Han rule in Chang’an and Handan",
+        "zh": "长安与邯郸的汉室之争"
+      }
+    },
+    {
+      "id": "china-landmark-310",
+      "summary": {
+        "en": "After taking Handan, Liu Xiu had correspondence with Wang Lang burned unread to reassure people who feared punishment. Later he accepted the allegiance of the Tongma groups. Their numbers earned him the nickname “Copper Horse Emperor” before his formal accession.",
+        "zh": "攻下邯郸后，刘秀将官民与王郎往来的文书当众焚毁，不加查阅，让担心被追究的人安心。后来他接纳了大批铜马部众，尚未正式称帝便有了“铜马帝”的别称。"
+      },
+      "sourceKeys": [
+        "b1上"
+      ],
+      "relatedIds": [
+        "china-landmark-309",
+        "china-event-xihan-029"
+      ],
+      "title": {
+        "en": "Liu Xiu wins over former rivals in Hebei",
+        "zh": "刘秀在河北招纳旧敌"
+      }
+    }
+  ]
+}

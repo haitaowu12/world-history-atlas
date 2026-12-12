@@ -26,7 +26,7 @@ The table is an entry point to source-specific attribution, transformations and 
 
 | Contribution | Credit and retained notice |
 | --- | --- |
-| Historical Basemaps | André Ourednik and contributors — [project](https://github.com/aourednik/historical-basemaps), [GPL text](dist/data/territories.LICENSE), [transformation notice](dist/data/territories-modern-history.LICENSE.md) |
+| Historical Basemaps | André Ourednik and contributors — [project](https://github.com/aourednik/historical-basemaps), [GPL text](dist/data/territories.LICENSE), [transformation notice](dist/data/territories-modern-history.LICENSE.md), [dated regional supplements](dist/data/territories-supplements.LICENSE.md) |
 | CShapes 2.0 | Guy Schvitz, Seraina Rüegger, Luc Girardin, Lars-Erik Cederman, Nils Weidmann and Kristian Skrede Gleditsch; ETH Zürich — [citation, CC BY-NC-SA 4.0 and modifications](dist/data/cshapes-v7.LICENSE.md) |
 | Roman Empire reference, 200 CE | Ancient World Mapping Center, Barrington Atlas and OpenStreetMap contributors — [source and ODbL notice](dist/data/territories-awmc.LICENSE) |
 | Historical United States states and territories | Newberry Library and contributors — [source, transformations and retained terms](dist/data/americas-history.LICENSE.md) |
@@ -55,6 +55,16 @@ The current [V17 media catalogue](dist/data/history-media-v17.json) contains **2
 The 0.22.0 image collection adds **16 locally held images**, including **ten portraits or depictions of historical people** and **six object or manuscript images**. Thank you to the named photographers, artists, collections and digitization contributors credited in the [image notice](dist/assets/history-media/NOTICE.md), including The Metropolitan Museum of Art, the National Palace Museum in Taipei, and Wikimedia Commons contributors and their source institutions.
 
 The [media manifest](dist/data/history-media.json) records each creator, collection, source, date, representation limit and applicable rights statement. It distinguishes a photograph or surviving object from a later depiction; a portrait is not automatically an eyewitness likeness. Image-specific public-domain, CC0 and CC BY-SA terms remain separate from the atlas's original-text license. The [media research notes](docs/HISTORICAL_MEDIA_2026_11_09.md) document this selection.
+
+## History in motion · 图说历史
+
+The [development collection](docs/HISTORY_IN_MOTION.md) links the studies, recordings of measurements, museum catalogues and historical texts used for 27 stories and nine original diagrams. The [image review](docs/FIELD_IMAGES.md) covers 43 additional images. Each [catalogue entry](dist/data/field-images.json) names the creator, institution, source, alterations and reuse terms. The drawings, synthesized pitch comparisons and illustrative knot values serve as teaching examples. Rights in the historical images remain with their respective owners or follow the stated public-domain status.
+
+## The connected world · 相连的世界
+
+The [reader guide](docs/CONNECTED_WORLD.md) links to the research behind the [porcelain](docs/CONNECTED_PACIFIC.md), [silver](docs/CONNECTED_SILVER.md) and [cotton](docs/CONNECTED_COTTON.md) histories. The [chronicle review](docs/CONNECTED_DEPTH.md) preserves original Jiangshan text and attribution alongside new summaries. Each of the [seven places in Ming China](docs/CONNECTED_MING.md) has a source note.
+
+The Metropolitan Museum of Art supplies the [catalogue facts and object credits](dist/connected-objects.mjs). Public-domain photograph links open at the museum. Original teaching drawings are separate from photographs and collection scans. The route diagrams use Natural Earth land at 1:110 million and a uniform fill over the 1:50 million reference layer for local close-ups. No administrative edges from that reference layer are used to infer historical borders.
 
 ## Development and reuse
 

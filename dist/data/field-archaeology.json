@@ -1,0 +1,604 @@
+[
+  {
+    "id": "altamira-magdalenian-painters",
+    "title": {
+      "en": "How a bend in the rock became a bison at Altamira",
+      "zh": "阿尔塔米拉的岩石起伏，怎样变成了野牛？"
+    },
+    "shortTitle": {
+      "en": "Altamira’s bison",
+      "zh": "洞顶的野牛"
+    },
+    "start": -13000,
+    "end": -13000,
+    "region": "europe",
+    "theme": "culture",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 43.377,
+      "lon": -4.122,
+      "label": "Cave of Altamira, Cantabria, northern Spain",
+      "labelI18n": {
+        "en": "Cave of Altamira, Cantabria, northern Spain",
+        "zh": "西班牙北部坎塔布里亚阿尔塔米拉洞穴"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Follow the back of a resting bison across the ceiling at Altamira. The line bends with the stone. A painter used a bulge in the limestone to give the animal weight, worked black charcoal and red ochre into the design, and cut details into the rock.\n\nLook for another bison nearby. Its charcoal head survives, but a later artist covered the body with a new animal. Where one figure crosses another, the ceiling preserves a sequence of decisions. We can tell which came first even when we cannot tell how many years passed between them.",
+      "zh": "沿着阿尔塔米拉洞顶一头卧牛的背脊看去，线条随着岩面起伏。画师借着石灰岩的凸起，画出了野牛沉甸甸的身躯，再用黑色木炭、红色赭石和刻线描出细节。\n\n附近还有一头用木炭画的野牛。头部依然可见，身躯却被后来画上去的另一头牛遮住了。两幅画交叠的地方留下了作画的先后次序。至于两次落笔之间隔了多少年，单凭这些线条还看不出来。"
+    },
+    "dateNote": {
+      "en": "At the Atlas opening in 13,000 BCE, some bison were already on the ceiling. The date marks a viewing point. The cave contains art from many periods.",
+      "zh": "地图始于公元前13000年。到那时，洞顶已有野牛图像。这里选取的是观察时点。洞内各处的作品跨越多个时期。"
+    },
+    "relatedIds": [
+      "jomon-northern-japan",
+      "gobekli-tepe",
+      "jiahu-crane-flutes"
+    ],
+    "sources": [
+      {
+        "title": "Altamira Museum · The Neocave, figures 1–4",
+        "publisher": "Ministerio de Cultura, Spain",
+        "url": "https://www.cultura.gob.es/mnaltamira/dam/jcr%3A178b1057-f52d-42db-852f-5ccf77855875/folleto-en-neocueva-altamira.pdf#page=1",
+        "evidenceNote": "The guide shows how relief, incision and pigments shape the resting bison. It also describes a later painting covering the body of an earlier bison.",
+        "evidenceNoteZh": "导览图说明天然岩面、刻线与颜料怎样共同塑造卧牛形象，也指出较早的一头野牛被后来的画作遮住了身体。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Times of Execution, Transit and Use of the Palaeolithic Rock Art of the Cave of Altamira",
+        "publisher": "Cambridge Archaeological Journal",
+        "url": "https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/times-of-execution-transit-and-use-of-the-palaeolithic-rock-art-of-the-cave-of-altamira-cantabria-spain-a-case-study/CC9F1594A5D7300407AE14236086007C",
+        "evidenceNote": "The discussion of Bison XLIV gives a range of 16,990–15,350 calibrated years before 1950 when the humic fraction is excluded. Even the younger end precedes 13,000 BCE.",
+        "evidenceNoteZh": "文中讨论第44号野牛时指出，排除腐殖质组分后，距1950年的校正年代为16990至15350年。即使取较晚的一端，也早于公元前13000年。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 12,
+      "edition": "v18",
+      "workstreams": [
+        "EU1"
+      ],
+      "sourceReview": "Read the museum’s illustrated guide alongside the calibrated ranges for a specific black bison in the Cambridge study.",
+      "reviewLimit": {
+        "en": "Bison XLIV supplies the dating example. Its range cannot date every figure or every layer of pigment.",
+        "zh": "测年例子取自第44号野牛。所得年代范围仅适用于特定样本，不能推广到所有图像或颜料层。"
+      }
+    }
+  },
+  {
+    "id": "monte-verde-peat-camp",
+    "title": {
+      "en": "How old is the camp at Monte Verde II?",
+      "zh": "蒙特维德二期营地究竟有多早？"
+    },
+    "shortTitle": {
+      "en": "Monte Verde’s disputed date",
+      "zh": "蒙特维德年代之争"
+    },
+    "start": 2026,
+    "end": 2026,
+    "region": "latin-america",
+    "theme": "knowledge",
+    "kind": "event",
+    "importance": 4,
+    "location": {
+      "lat": -41.505,
+      "lon": -73.204,
+      "label": "Monte Verde (Chinchihuapi Creek), Los Lagos, southern Chile",
+      "labelI18n": {
+        "en": "Monte Verde (Chinchihuapi Creek), Los Lagos, southern Chile",
+        "zh": "智利南部湖大区钦奇瓦皮溪畔蒙特维德遗址"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "On the bank of a creek in southern Chile, excavators reported hearths, worked wood and traces of a long shelter. If people lived here about 14,500 years ago, they had already travelled far into South America by then.\n\nIn 2026 one team argued that volcanic ash about 11,000 years old lay beneath the finds. That would make the camp much younger. Other researchers disputed how the sediment layers line up. They pointed to pollen from a colder landscape and traces of fires around 14,500 years ago.\n\nThe creek is part of the puzzle. As it cuts and rebuilds its banks, layers standing side by side today can have different histories.",
+      "zh": "智利南部一条小溪的岸边，考古队发现了火塘、加工过的木材和一座长形棚屋的遗迹。如果人们在约14500年前已经住在这里，他们当时就已深入南美洲。\n\n2026年，一个研究团队认为，遗物下方有一层约11000年前的火山灰，因此营地的年代应当晚得多。另一些学者对两处地层能否这样对应提出异议。他们举出的证据包括寒冷环境下的花粉和约14500年前的火烧痕迹。\n\n小溪本身也是谜题的一部分。流水冲蚀河岸，又把泥沙堆积起来。今天相邻的两处地层，形成过程可能相差很远。"
+    },
+    "dateNote": {
+      "en": "2026 dates the published debate. The proposed ages for the camp are about 14,500 years ago or as recent as the Middle Holocene, about 8,200–4,200 years ago.",
+      "zh": "2026年是这场学术争论公开发表的年份。一种解释把营地定在约14500年前，另一种则将它推迟到中全新世，即距今约8200至4200年。"
+    },
+    "relatedIds": [
+      "watson-brake-earthworks",
+      "caral",
+      "mehrgarh-bolan-granaries"
+    ],
+    "sources": [
+      {
+        "title": "Dillehay et al. · New Archaeological Evidence for an Early Human Presence at Monte Verde, Chile",
+        "publisher": "PLOS ONE",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0141923",
+        "evidenceNote": "The section on Monte Verde II describes the creek terrace, shelter, hearths and organic finds. Reports on other layers and nearby sites are kept separate.",
+        "evidenceNoteZh": "蒙特维德二期部分记述了溪流阶地、棚屋、火塘和有机质遗物。其他地层及邻近地点的发现另作讨论。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Surovell et al. · A mid-Holocene age for Monte Verde challenges the timeline of human colonization of South America",
+        "publisher": "Science · U.S. Geological Survey",
+        "url": "https://www.usgs.gov/publications/a-mid-holocene-age-monte-verde-challenges-timeline-human-colonization-south-america",
+        "evidenceNote": "The March 2026 abstract uses volcanic ash and dates from river deposits to propose a Middle Holocene age. That age depends on the interpretation of the layers.",
+        "evidenceNoteZh": "2026年3月的论文摘要依据火山灰和河流沉积物的测年提出中全新世年代。结论取决于对地层关系的判断。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-abstract"
+      },
+      {
+        "title": "UACh refuta estudio sobre Monte Verde y reafirma antigüedad de 14.500 años",
+        "publisher": "Universidad Austral de Chile · Facultad de Ciencias",
+        "url": "https://ciencias.uach.cl/2026/05/18/uach-refuta-estudio-sobre-monte-verde-y-reafirma-antiguedad-de-14-500-anos-del-emblematico-sitio-arqueologico/",
+        "evidenceNote": "The May 2026 account by the responding institution describes distinct creek terraces, pollen and charcoal evidence in support of the older estimate.",
+        "evidenceNoteZh": "反驳方所在院校于2026年5月发表的说明列举了不同溪流阶地、花粉和木炭证据，支持较早的年代估计。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 12,
+      "edition": "v18",
+      "workstreams": [
+        "LA2"
+      ],
+      "sourceReview": "Compared the excavators’ published description with the 2026 Science abstract held by USGS and the Spanish-language research response at Universidad Austral de Chile.",
+      "reviewLimit": {
+        "en": "The debate concerns the association between finds and sediments at Monte Verde II. The site alone cannot date the first arrival of people in the Americas.",
+        "zh": "争议在于蒙特维德二期的遗物与沉积层如何对应。仅凭这一处遗址，还无法确定人类最早何时抵达美洲。"
+      }
+    }
+  },
+  {
+    "id": "jericho-tell-es-sultan-tower",
+    "title": {
+      "en": "A staircase inside the stone tower at Jericho",
+      "zh": "耶利哥石塔里藏着一座楼梯"
+    },
+    "shortTitle": {
+      "en": "Jericho’s stone tower",
+      "zh": "耶利哥石塔"
+    },
+    "start": -9000,
+    "end": -8000,
+    "region": "west-central-asia",
+    "theme": "cities",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 31.871,
+      "lon": 35.444,
+      "label": "Tell es-Sultan (ancient Jericho), Jordan Valley, Palestine",
+      "labelI18n": {
+        "en": "Tell es-Sultan (ancient Jericho), Jordan Valley, Palestine",
+        "zh": "约旦河谷泰尔苏丹遗址（古耶利哥）"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Beside a spring that flowed all year in the Jordan Valley, people settled at Tell es-Sultan, ancient Jericho. At the western edge of the settlement, they stacked rough stones into a tapering tower. It rises 8.25 metres, about twice the height of the wall beside it.\n\nIn a drawing of the tower in cross section, a straight staircase appears inside the stonework. The builders left room for people to climb. What did they expect to see or do at the top? Archaeologists have proposed flood protection, public ritual and a display of the community’s power. The steps survive more clearly than their purpose.",
+      "zh": "约旦河谷有一眼四季不断的泉水。人们在附近的泰尔苏丹，也就是古耶利哥，定居下来。在聚落西侧，他们用粗石垒起一座上窄下宽的石塔。塔高8.25米，约是旁边围墙的两倍。\n\n从石塔的剖面图上，可以看到一条笔直的楼梯从塔内通向上方。建塔的人特意留出了供人攀登的空间。登顶后，人们要看什么、做什么？考古学家提出过防洪、举行仪式、展示社群力量等解释。石阶留了下来，用途却仍有争议。"
+    },
+    "dateNote": {
+      "en": "The ninth millennium BCE anchors the early settlement and tower. Several phases of building and occupation survive at the site. The range does not measure construction time.",
+      "zh": "这里选取公元前第九千纪前后的早期聚落和石塔。遗址保留了多个阶段的建筑和生活痕迹，所示时段并非工期。"
+    },
+    "relatedIds": [
+      "gobekli-tepe",
+      "catalhoyuk",
+      "watson-brake-earthworks"
+    ],
+    "sources": [
+      {
+        "title": "Ancient Jericho/Tell es-Sultan",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/1687",
+        "evidenceNote": "The inscription places a permanent settlement beside a perennial spring in the ninth to eighth millennia BCE and describes its ditch, wall and tower.",
+        "evidenceNoteZh": "遗产说明介绍了公元前第九至第八千纪常年泉水旁的定居聚落，以及壕沟、围墙和石塔。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Casting a shadow on Neolithic Jericho",
+        "publisher": "Antiquity Project Gallery · Cambridge University Press",
+        "url": "https://www.cambridge.org/core/journals/antiquity-project-gallery/article/casting-a-shadow-on-neolithic-jericho/CFB2B503980F9799B47B1154AA58932D",
+        "evidenceNote": "The section and photographs show the internal staircase. The authors report a height of 8.25 m, compare the wall and review competing explanations before presenting their own hypothesis.",
+        "evidenceNoteZh": "剖面图和照片展示了塔内楼梯。作者记录了8.25米的塔高，比较了围墙高度，并在提出自身假说之前介绍了其他解释。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 12,
+      "edition": "v18",
+      "workstreams": [
+        "WA1"
+      ],
+      "sourceReview": "Checked the UNESCO site description and the published tower section, measurements and competing interpretations.",
+      "reviewLimit": {
+        "en": "The preserved structure reveals its form. No proposed function is treated as established.",
+        "zh": "现存遗迹能说明建筑的形制。关于石塔用途的几种解释仍有待验证。"
+      }
+    }
+  },
+  {
+    "id": "nabta-playa-green-sahara",
+    "title": {
+      "en": "Where did people store a harvest at Nabta Playa?",
+      "zh": "纳布塔湖盆的人们把收成存在哪里？"
+    },
+    "shortTitle": {
+      "en": "Nabta Playa’s stores",
+      "zh": "纳布塔的储藏坑"
+    },
+    "start": -6950,
+    "end": -6150,
+    "region": "africa",
+    "theme": "knowledge",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 22.51,
+      "lon": 30.72,
+      "label": "Nabta Playa basin, Nubian Desert, southern Egypt",
+      "labelI18n": {
+        "en": "Nabta Playa basin, Nubian Desert, southern Egypt",
+        "zh": "埃及南部努比亚沙漠纳布塔普拉亚盆地"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "A line of huts once followed the edge of a hollow in Egypt’s Western Desert. Summer rains brought water into the basin. At one camp on a low dune, excavators found traces of at least fifteen huts, used at different times. Beside them were pits shaped like bells, narrow at the mouth and wider below. Three wells reached down for water. One was 2.5 metres deep.\n\nEven the smallest finds tell a story. Researchers identified sorghum grains and other grass seeds. The grains still look like wild plants. People could gather and store a harvest long before the grain itself showed signs of domestication.",
+      "zh": "埃及西部沙漠里，夏雨曾把水带进纳布塔湖盆。一排茅屋沿着洼地边缘展开。考古人员在低矮沙丘上的一处营地发现了至少十五座棚屋的痕迹，它们分属不同的居住阶段。屋旁的储藏坑像倒扣的钟，口小腹大。人们还挖了三口井，其中一口深达2.5米。\n\n很小的遗物也能讲故事。研究人员辨认出高粱籽粒和其他禾草的种子。这些籽粒仍保留着野生植物的形态。早在谷粒出现明显的驯化特征之前，人们就能集中采收，留待日后食用。"
+    },
+    "dateNote": {
+      "en": "About 6950–6150 BCE is the regional El Nabta and Al Jerar interval. The hut site represents part of it. The famous stone circle belongs to a later period.",
+      "zh": "约公元前6950至6150年是这一带的纳布塔与杰拉尔阶段。这处棚屋遗址只占其中一段。著名的石圈建于更晚的时期。"
+    },
+    "relatedIds": [
+      "jiahu-crane-flutes",
+      "kuk",
+      "kerma-kingdom"
+    ],
+    "sources": [
+      {
+        "title": "The Early Holocene flora of the southern part of the Western Desert of Egypt",
+        "publisher": "Sprawozdania Archeologiczne · Polish Academy of Sciences",
+        "url": "https://rcin.org.pl/Content/243283/280245.pdf",
+        "evidenceNote": "The regional chronology gives 6950–6150 calibrated BCE. The plant inventory distinguishes site E-75-6 and includes wild sorghum and other grasses.",
+        "evidenceNoteZh": "区域分期给出经校正的公元前6950至6150年。植物清单单列E-75-6遗址的野生高粱与其他禾草。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Wendorf and Schild · Nabta Playa and Its Role in Northeastern African Prehistory",
+        "publisher": "Journal of Anthropological Archaeology",
+        "url": "https://www.kar.zcu.cz/studium/materialy/egy/texty-pro-studenty-2012/NabtaPlaya.pdf",
+        "evidenceNote": "The plan and account of E-75-6 describe repeated use of huts, bell-shaped pits, wells and intensive harvesting. The authors discuss the stone circle at a separate locality.",
+        "evidenceNoteZh": "E-75-6的平面图与文字记录说明了棚屋的反复使用、钟形储藏坑、水井和集中采收。作者另在一处遗址讨论石圈。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 12,
+      "edition": "v18",
+      "workstreams": [
+        "AF3"
+      ],
+      "sourceReview": "Read the 2024 plant synthesis and the excavators’ account of site E-75-6. Used the newer regional phase dates.",
+      "reviewLimit": {
+        "en": "Gathering and storage leave evidence even when the extent of cultivation remains uncertain. The number of huts cannot be converted into a population count.",
+        "zh": "采收和储藏都有迹可循，人工栽种的程度仍难确定。棚屋数量也无法直接换算成当时的人口。"
+      }
+    }
+  },
+  {
+    "id": "jiahu-crane-flutes",
+    "title": {
+      "en": "Fourteen tiny holes tell how a Jiahu flute was mended",
+      "zh": "十四个小孔，讲述贾湖人怎样修补骨笛"
+    },
+    "shortTitle": {
+      "en": "A mended bone flute",
+      "zh": "补过的骨笛"
+    },
+    "start": -7000,
+    "end": -5700,
+    "region": "east-asia",
+    "theme": "culture",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 33.61,
+      "lon": 113.67,
+      "label": "Jiahu site, Wuyang County, Henan, central China",
+      "labelI18n": {
+        "en": "Jiahu site, Wuyang County, Henan, central China",
+        "zh": "中国河南舞阳县贾湖遗址"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Two flutes lay together in a grave at Jiahu in Henan. The polished one, M282:20, was almost intact. Its companion, M282:21, had broken into three pieces. Along its cracks someone drilled fourteen tiny holes. Marks left by string show how the pieces were bound back together.\n\nPeople at Jiahu shaped flutes from the wing bones of red-crowned cranes. The instruments have holes for fingers, too. Count the openings in a line down the bone, then look for the much smaller ones near the breaks. One set helped a musician change notes. The other helped someone save an instrument.",
+      "zh": "河南贾湖的一座墓里出土了两支骨笛。编号为M282:20的一支打磨光滑，保存得近乎完整。另一支编号为M282:21，曾经断成三截。有人沿着裂口钻了十四个小孔，断面旁至今还能看到用绳线捆扎的痕迹。\n\n贾湖人用丹顶鹤翅膀上的尺骨制笛。骨笛上还有给手指按的孔。先数数沿着笛身排成一行的音孔，再找找裂口旁边小得多的孔眼。一组孔能让吹笛人改变音高，另一组孔让一支断笛得以保留。"
+    },
+    "dateNote": {
+      "en": "The site spans roughly 7000–5700 BCE in the 1999 study. The two flutes from grave M282 belong to the middle phase, about 6600–6200 BCE in the later analysis.",
+      "zh": "1999年的研究把遗址年代定在约公元前7000至5700年。后续研究将M282墓的两支骨笛归入中期，约公元前6600至6200年。"
+    },
+    "relatedIds": [
+      "nabta-playa-green-sahara",
+      "liangzhu",
+      "jomon-northern-japan"
+    ],
+    "sources": [
+      {
+        "title": "Zhang et al. · Oldest playable musical instruments found at Jiahu early Neolithic site in China",
+        "publisher": "Nature",
+        "url": "https://www.nature.com/articles/43865",
+        "evidenceNote": "The original report describes six complete flutes made from crane wing bones, examples with five to eight holes and tests on a well-preserved flute. It gives the wider settlement dates.",
+        "evidenceNoteZh": "原始报告记载了六支完整的鹤翅骨笛、五至八孔的例子和一支保存较好骨笛的音响测试，并给出遗址的整体年代。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "The early development of music · Analysis of the Jiahu bone flutes",
+        "publisher": "Antiquity · Cambridge University Press",
+        "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B3F09EEC1AFB5D16C96C0DF8301BC877/S0003598X00113432a.pdf/the-early-development-of-music-analysis-of-the-jiahu-bone-flutes.pdf",
+        "evidenceNote": "The Phase 2 section and figure 1 distinguish the polished M282:20 from M282:21, broken in three with fourteen repair holes and visible traces of binding.",
+        "evidenceNoteZh": "第二期一节及图1区分了打磨光滑的M282:20与断成三截的M282:21。后者有十四个修补孔，捆扎痕迹仍可辨认。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 12,
+      "edition": "v18",
+      "workstreams": [
+        "CH1"
+      ],
+      "sourceReview": "Checked the original 1999 Nature text and the later Antiquity comparison of the two instruments in grave M282.",
+      "reviewLimit": {
+        "en": "The marks preserve evidence of binding. They cannot tell us who repaired the flute, which tune was played or whether it sounded the same after repair.",
+        "zh": "绳痕是捆扎的证据。修笛人是谁、当年吹过什么曲子、修好后音色是否如初，仍无从得知。"
+      }
+    }
+  },
+  {
+    "id": "mehrgarh-bolan-granaries",
+    "title": {
+      "en": "How tooth enamel changed the dates at Mehrgarh",
+      "zh": "牙釉质怎样改变了梅赫尔格尔的年代？"
+    },
+    "shortTitle": {
+      "en": "Dating Mehrgarh",
+      "zh": "梅赫尔格尔测年"
+    },
+    "start": -5200,
+    "end": -4700,
+    "region": "south-asia",
+    "theme": "knowledge",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 29.387,
+      "lon": 67.623,
+      "label": "Mehrgarh, Kachi Plain near the Bolan Pass, Balochistan, Pakistan",
+      "labelI18n": {
+        "en": "Mehrgarh, Kachi Plain near the Bolan Pass, Balochistan, Pakistan",
+        "zh": "巴基斯坦俾路支省博兰山口旁卡奇平原梅赫尔格尔遗址"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Near the mouth of the Bolan Pass in today’s Pakistan, rows of little rooms survive at Mehrgarh. People had shaped bricks from mud and divided buildings into compartments. Some may have stored grain. Nearby cemeteries offered another way to ask when people lived here.\n\nIn 2025 a team reported radiocarbon measurements on tooth enamel from 23 burials. Earlier accounts had placed the first farmers here thousands of years earlier. The new model dates the first burials to about 5200–4900 BCE. On this reading, several centuries of burials once appeared to stretch across millennia.",
+      "zh": "在今天巴基斯坦的博兰山口附近，梅赫尔格尔遗址还留着一排排小隔间。人们用泥土制砖，把建筑分成许多小格，其中一些可能用来储粮。附近的墓地为确定人们何时在这里生活提供了另一条线索。\n\n2025年，一个研究团队公布了对23座墓葬中人牙釉质的放射性碳测年结果。以往的一些研究把当地早期农人的出现推到更久远的年代。新模型估计，墓地约在公元前5200至4900年间开始使用。按这种解释，过去被认为跨越几千年的墓葬，可能只延续了几百年。"
+    },
+    "dateNote": {
+      "en": "The map rounds the 2025 estimate for the pre-pottery cemetery to about 5200–4700 BCE. Its use may have lasted two to five centuries. The dates of individual buildings remain a separate question.",
+      "zh": "地图按2025年模型取整，显示无陶时期墓地约公元前5200至4700年的范围。墓地可能使用了两至五个世纪。每座建筑的年代仍须另行考证。"
+    },
+    "relatedIds": [
+      "dholavira",
+      "mohenjo-daro",
+      "varna-copper-gold-workshops"
+    ],
+    "sources": [
+      {
+        "title": "Mutin et al. · New radiocarbon dates of human tooth enamel reveal a late appearance of farming life in the Indus Valley",
+        "publisher": "Scientific Reports · PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000376/",
+        "evidenceNote": "The model for 23 burials estimates a start in 5223–4914 BCE, an end in 4769–4679 BCE and a span of 186–531 years. The reported ranges express uncertainty.",
+        "evidenceNoteZh": "根据23座墓葬，模型估计墓地始用于公元前5223至4914年间，止于公元前4769至4679年间，持续186至531年。各范围体现了估算的不确定性。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Archaeological Site of Mehrgarh · Tentative List submission",
+        "publisher": "Government of Pakistan · UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/tentativelists/1876/",
+        "evidenceNote": "The submission locates the mounds by the Bolan Pass and describes the divided mudbrick buildings. Storage is one possible use. Its older chronology predates the enamel study.",
+        "evidenceNoteZh": "预备名单申报材料记载了博兰山口附近的遗丘与分隔式泥砖建筑，并把储藏列为可能用途。其年代方案早于牙釉质研究。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 12,
+      "edition": "v18",
+      "workstreams": [
+        "SA1"
+      ],
+      "sourceReview": "Compared the site description submitted by Pakistan with the primary 2025 radiocarbon study. The map uses the revised cemetery model.",
+      "reviewLimit": {
+        "en": "The 23 burials provide a model for cemetery use. The proposal to revise the start of farming more generally requires further regional evidence.",
+        "zh": "这23座墓葬用于推算墓地的使用年代。若要据此调整整个地区农业起源的时间，还需更多地区性证据。"
+      }
+    }
+  },
+  {
+    "id": "varna-copper-gold-workshops",
+    "title": {
+      "en": "Gold for a grave with no human bones at Varna",
+      "zh": "瓦尔纳一座没有人骨的墓里，为什么有黄金？"
+    },
+    "shortTitle": {
+      "en": "Varna’s Grave 36",
+      "zh": "瓦尔纳36号墓"
+    },
+    "start": -4550,
+    "end": -4325,
+    "region": "europe",
+    "theme": "culture",
+    "kind": "culture",
+    "importance": 4,
+    "location": {
+      "lat": 43.214,
+      "lon": 27.875,
+      "label": "Varna Chalcolithic Necropolis, Black Sea coast, Bulgaria",
+      "labelI18n": {
+        "en": "Varna Chalcolithic Necropolis, Black Sea coast, Bulgaria",
+        "zh": "保加利亚黑海沿岸瓦尔纳铜石并用时代墓地"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "In Grave 36 at Varna on Bulgaria’s Black Sea coast, archaeologists found two little gold bulls, rings, strings of beads and a miniature crown. They found no human bones. How do you read a burial when there is no body to show where the ornaments were worn?\n\nLook across the cemetery. Many graves held very little. Just four held about three quarters of the gold. The contrast shows how differently people made provision for the dead. It leaves open whose standing the gifts expressed and why a community might bury such wealth in an empty grave.",
+      "zh": "在保加利亚黑海沿岸的瓦尔纳，考古人员从36号墓里清理出两头小金牛、指环、成串的珠子和一顶微型金冠，却没有发现人骨。少了骨架作参照，怎样判断饰品原本佩戴在什么部位？\n\n再把目光放到整片墓地。许多墓里只有寥寥几件物品，约四分之三的黄金却集中在四座墓中。人们为死者准备的物品相差如此之大，这些礼物体现的是谁的地位？又是什么原因让人们把这么多财富放进一座没有人骨的墓里？"
+    },
+    "dateNote": {
+      "en": "About 4550–4325 BCE is a published estimate for the use of the Varna I cemetery as a whole. Each burial has its own dating uncertainty.",
+      "zh": "约公元前4550至4325年是研究者对瓦尔纳一号墓地整体使用时段的估计。每一座墓的年代还各有不确定性。"
+    },
+    "relatedIds": [
+      "mehrgarh-bolan-granaries",
+      "jiahu-crane-flutes",
+      "uruk-writing"
+    ],
+    "sources": [
+      {
+        "title": "Mystery of the Varna Gold",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/travel/varna-bulgaria-gold-graves-social-hierarchy-prehistoric-archaelogy-smithsonian-journeys-travel-quarterly-180958733/",
+        "evidenceNote": "The report describes the concentration of gold in four graves. Its caption for Grave 36 lists the gold miniatures and records the absence of human bones.",
+        "evidenceNoteZh": "报道介绍了黄金集中在四座墓中的现象。36号墓的图注列出微型金器，并记载未发现人骨。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Contemporary Copper Age Burials from the Varna Mortuary Zone, Bulgaria",
+        "publisher": "The Antiquaries Journal · Cambridge University Press",
+        "url": "https://www.cambridge.org/core/journals/antiquaries-journal/article/abs/contemporary-copper-age-burials-from-the-varna-mortuary-zone-bulgaria/2B5FE5A79E251BB394692EF12624946D",
+        "evidenceNote": "The abstract summarises the Varna I chronology as about 4550–4325 BCE and distinguishes separate, more recently excavated burials to the east.",
+        "evidenceNoteZh": "摘要将瓦尔纳一号墓地的年代概括为约公元前4550至4325年，并把东侧后来发现的墓葬单独讨论。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-abstract"
+      },
+      {
+        "title": "AMS Dating of the Late Copper Age Varna Cemetery, Bulgaria",
+        "publisher": "Radiocarbon · Cambridge University Press",
+        "url": "https://www.cambridge.org/core/journals/radiocarbon/article/abs/ams-dating-of-the-late-copper-age-varna-cemetery-bulgaria/706A7F638D010BB6C943FBDFC1062749",
+        "evidenceNote": "The abstract reports 71 dates from 53 graves. Its preferred model gives a range for each endpoint and accounts for the influence of marine foods on some dates.",
+        "evidenceNoteZh": "摘要报告了53座墓葬的71个测年结果。作者选用的模型给出起止时间各自的估计范围，并考虑海洋食物对部分测年的影响。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-abstract"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 12,
+      "edition": "v18",
+      "workstreams": [
+        "EU1"
+      ],
+      "sourceReview": "Checked the two published chronological models and the Smithsonian account with Varna Regional Museum photographs and captions.",
+      "reviewLimit": {
+        "en": "The distribution of grave goods can suggest differences in status. It cannot identify a particular ruler or establish how living households shared wealth.",
+        "zh": "随葬品的分布提示人们可能存在地位差异。仅凭这些物品，无法认定某位统治者，也不能推算生者各家拥有的财富。"
+      }
+    }
+  },
+  {
+    "id": "watson-brake-earthworks",
+    "title": {
+      "en": "Eleven mounds at Watson Brake, built at different speeds",
+      "zh": "沃森布雷克的十一座土墩，各有各的进度"
+    },
+    "shortTitle": {
+      "en": "Watson Brake’s mounds",
+      "zh": "沃森布雷克土墩"
+    },
+    "start": -3500,
+    "end": -3000,
+    "region": "north-america",
+    "theme": "cities",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 32.364,
+      "lon": -92.155,
+      "label": "Watson Brake, Ouachita River terrace, northern Louisiana, USA",
+      "labelI18n": {
+        "en": "Watson Brake, Ouachita River terrace, northern Louisiana, USA",
+        "zh": "美国路易斯安那州北部沃希托河阶地沃森布雷克遗址"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "In northern Louisiana, curved ridges connect eleven earthen mounds around an open space. From above it looks like a single design. A slice through the ground tells a slower story. In places, soil formed on a surface before builders came back to cover it with more earth.\n\nThe tallest mound, A, may have risen in seven stages. Mound E, about half as high, went up in one continuous effort. Nuts, fish and deer remains from an early rubbish deposit give a clue to how people supported this work. A community could feed its builders by gathering, fishing and hunting.",
+      "zh": "美国路易斯安那州北部，弧形土垄把十一座土墩连在一起，围出一片空地。从空中看，仿佛整个工程一气呵成。剖开土层却会发现，有些表面已经发育出土壤，营建者才回来继续堆土。\n\n最高的A墩可能分七个阶段筑成。约有它一半高的E墩却是一次连续完成的。在较早的废弃物堆积中，考古人员找到了坚果、鱼和鹿的遗存。靠采集、捕鱼和狩猎，社群也能养活修筑土墩的人。"
+    },
+    "dateNote": {
+      "en": "The map follows the early work around 3500 BCE and larger building campaigns from about 3350 BCE. Construction continued after 3000 BCE. The end shown here marks a reading cutoff.",
+      "zh": "地图聚焦约公元前3500年开始的早期工程和约公元前3350年起的大规模营建。公元前3000年以后仍有施工，本条只讲到这一时点。"
+    },
+    "relatedIds": [
+      "poverty-point",
+      "jericho-tell-es-sultan-tower",
+      "caral"
+    ],
+    "sources": [
+      {
+        "title": "Saunders et al. · Watson Brake, a Middle Archaic Mound Complex in Northeast Louisiana",
+        "publisher": "American Antiquity · Cambridge University Press",
+        "url": "https://www.cambridge.org/core/journals/american-antiquity/article/abs/watson-brake-a-middle-archaic-mound-complex-in-northeast-louisiana/4A722B1B6A8330E4F26BB9EE3E7FCD74",
+        "evidenceNote": "The excavation abstract distinguishes small early works from larger construction, reports soils between stages and identifies nuts, fish and deer in an early deposit.",
+        "evidenceNoteZh": "发掘报告摘要区分早期小规模工程和后来的大规模施工，记载多次营建之间形成的土壤，以及早期堆积中的坚果、鱼和鹿。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-abstract"
+      },
+      {
+        "title": "Watson Brake Archaeological Site",
+        "publisher": "64 Parishes · Louisiana Endowment for the Humanities",
+        "url": "https://64parishes.org/entry/watson-brake-archaeological-site",
+        "evidenceNote": "The site account describes the eleven connected mounds, the possible seven stages of 25-foot Mound A and the single building episode of 13-foot Mound E. It extends construction past 2800 BCE.",
+        "evidenceNoteZh": "遗址介绍记载了十一座相连的土墩。高25英尺的A墩可能分七期筑成，高13英尺的E墩一次筑成。文中将施工延续到公元前2800年以后。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 12,
+      "edition": "v18",
+      "workstreams": [
+        "NA1"
+      ],
+      "sourceReview": "Compared the stratigraphic account by Saunders and colleagues with the mound-by-mound description from the Louisiana Endowment for the Humanities.",
+      "reviewLimit": {
+        "en": "The sequence documents pauses and renewed work. Neither the exact purpose of the enclosure nor who organised its construction is known.",
+        "zh": "地层记录了施工的停顿与恢复。围合空间的确切用途以及负责组织工程的人，至今没有定论。"
+      }
+    }
+  }
+]

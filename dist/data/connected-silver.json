@@ -1,0 +1,775 @@
+[
+  {
+    "id": "silver-mountain",
+    "title": {
+      "en": "Who sold the ore at the foot of Cerro Rico?",
+      "zh": "富山脚下，谁在卖银矿石？"
+    },
+    "shortTitle": {
+      "en": "The ore market",
+      "zh": "银矿石集市"
+    },
+    "start": 1550,
+    "end": 1600,
+    "region": "latin-america",
+    "theme": "cities",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": -19.62,
+      "lon": -65.75,
+      "label": "Cerro Rico above Potosí, Bolivia, overlooking the market town",
+      "labelI18n": {
+        "en": "Cerro Rico above Potosí, Bolivia, overlooking the market town",
+        "zh": "玻利维亚波托西城上方的富山，俯瞰山脚集市"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Follow a basket of ore down the slope. At Potosí’s Plaza del Metal, Indigenous traders had sections for different grades of ore. One of the busiest times to visit was between Thursday and Saturday. Women were among the leading sellers. A person who knew how to judge a piece of rock could earn a living long before that rock became a coin.\n\nOther records catch a different part of town life. Notarial documents show Indigenous women selling coca leaves, accumulating property and investing their earnings. The two trades open different windows on who could make a living from the mountain.",
+      "zh": "沿着山坡，跟一筐矿石下山。波托西的金属集市里，原住民商贩按矿石品级分区交易，星期四至星期六尤其热闹。许多主要卖家是女性。矿石离铸成银币还有很长一段路，懂得辨认石头成色的人，已经能靠这门本领谋生。\n\n公证文书留下了市镇生活的另一面。有些原住民女性零售古柯叶，置办财产，再把赚来的钱投进生意。从这两种买卖，可以看出山脚下的人如何分享矿业带来的商机。"
+    },
+    "dateNote": {
+      "en": "A rounded window on sixteenth-century commerce at Potosí. Mining practices changed within it, and market trading continued after 1600.",
+      "zh": "取16世纪中后期观察矿城贸易。其间采矿方式发生变化，1600年后集市仍在运作。"
+    },
+    "relatedIds": [
+      "silver-draft",
+      "silver-mint",
+      "potosi-silver-labor"
+    ],
+    "sources": [
+      {
+        "title": "Women in the Silver Mines of Potosí · pp. 297–299",
+        "publisher": "Rossana Barragán Romano · International Review of Social History",
+        "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DDD6EAB29255C2C34F189A6A83129200/S0020859019000555a.pdf/women_in_the_silver_mines_of_potosi_rethinking_the_history_of_informality_and_precarity_sixteenth_to_eighteenth_centuries.pdf#page=9",
+        "evidenceNote": "The study identifies women among the major sellers, describes busy trading days and explains how sections of the market corresponded to kinds of ore.",
+        "evidenceNoteZh": "研究指出女性是重要的卖家，记述了集市最繁忙的日子，以及各种矿石的交易分区。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "El comercio de la coca y las mujeres indias en Potosi del s. XVI",
+        "publisher": "Paulina Numhauser Bar-Magen · Revista de História",
+        "url": "https://revistas.usp.br/revhistoria/en/article/view/18841",
+        "evidenceNote": "The abstract reports property accumulation and investment among women who retailed coca, drawing on sixteenth-century notarial documents.",
+        "evidenceNoteZh": "论文摘要依据16世纪公证文书，说明零售古柯叶的女性积累财产、进行投资的情况。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-abstract"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA3"
+      ],
+      "sourceReview": "Compared a study of ore traders with a separate study of women in the coca trade.",
+      "reviewLimit": {
+        "en": "The two studies concern different groups. Linking the markets does not identify an individual who worked in both.",
+        "zh": "两项研究涉及不同群体。把两处市场放在一起看，仍无法确定谁同时经营这两种买卖。"
+      }
+    }
+  },
+  {
+    "id": "silver-draft",
+    "title": {
+      "en": "Who else travelled when the mines called for a worker?",
+      "zh": "矿场征调一人，谁跟着上路？"
+    },
+    "shortTitle": {
+      "en": "The Chucuito roll",
+      "zh": "丘奎托的征役名册"
+    },
+    "start": 1600,
+    "end": 1600,
+    "region": "latin-america",
+    "theme": "states",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": -15.89,
+      "lon": -69.89,
+      "label": "Chucuito, Peru, representing the province beside Lake Titicaca",
+      "labelI18n": {
+        "en": "Chucuito, Peru, representing the province beside Lake Titicaca",
+        "zh": "秘鲁丘奎托，代表的的喀喀湖畔的旧省区"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "The colonial mita forced men from designated Andean communities to travel to Potosí for a turn of labour at wages below the market rate. Look at what officials wanted recorded beside each name. The roll was to count women, children and the llamas that would carry the party’s belongings.\n\nIn 1600 Pedro Cutipa and four assistants counted the people assembled from Chucuito. Two assistants were to bring back papers confirming that the full quota had arrived. An official checking those papers could count workers. What would tell you who tended the fields while families were away?",
+      "zh": "殖民当局用米塔制从指定的安第斯村社征调男子，轮流前往波托西劳动，工资低于市价。看看名册上每个人名旁边还要填些什么。随行的妇女、孩子，甚至驮运行李的美洲驼，都要清点。\n\n1600年，佩德罗·库蒂帕和四名助手清点了从丘奎托各地集合而来的人。按规定，两名助手还要把证明足额到达的文书带回去。官员看一眼文书就能核对人数。可是一家人走后，田地交给了谁？要从哪里找答案？"
+    },
+    "dateNote": {
+      "en": "1600 dates the Chucuito muster. The colonial annual draft to Potosí had taken shape in the 1570s.",
+      "zh": "1600年是丘奎托这次集结点名的年份。每年向波托西征调劳工的殖民制度在1570年代已经成形。"
+    },
+    "relatedIds": [
+      "silver-mountain",
+      "silver-water",
+      "inka-quipu-recordkeeping",
+      "person-guaman-poma"
+    ],
+    "sources": [
+      {
+        "title": "Los capitanes de mita y el conteo de indios en las minas del Cerro Rico de Potosí durante el siglo XVI",
+        "publisher": "Carmen Salazar-Soler · Pontificia Universidad Católica del Perú",
+        "url": "https://repositorio.pucp.edu.pe/bitstreams/c66eb290-9241-4726-8b1a-66fddc9b38b3/download#page=7",
+        "evidenceNote": "The discussion of the 1600 Chucuito roll names Pedro Cutipa and describes the required household and llama counts and the assignments for his four assistants.",
+        "evidenceNoteZh": "作者讨论1600年的丘奎托名册，提到库蒂帕的姓名、家属与美洲驼的清点要求，以及四位助手的分工。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Free and Unfree Labour in the Colonial Andes in the Sixteenth and Seventeenth Centuries",
+        "publisher": "Raquel Gil Montero · International Review of Social History",
+        "url": "https://www.cambridge.org/core/journals/international-review-of-social-history/article/free-and-unfree-labour-in-the-colonial-andes-in-the-sixteenth-and-seventeenth-centuries/B00B9D39F97F968E9F6655462D8FB723",
+        "evidenceNote": "The labour history explains annual compulsory migration, the involvement of families and below-market pay in the programme organised under Viceroy Toledo.",
+        "evidenceNoteZh": "劳动史研究说明托莱多总督任内确立的年度强制迁移制度、家属参与和工资低于市价的情况。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA3"
+      ],
+      "sourceReview": "Separated the 1600 roster from the broader history of compulsory migration.",
+      "reviewLimit": {
+        "en": "The town represents the province. The assembly took place farther south. Requirements on paper cannot establish that every household travelled together.",
+        "zh": "城镇标记代表当时的省区，集结地点在更南面。名册规定无法证明每户人家都结伴前往。"
+      }
+    }
+  },
+  {
+    "id": "silver-water",
+    "title": {
+      "en": "How many mills could use the same water?",
+      "zh": "同一股水，能带动几座磨坊？"
+    },
+    "shortTitle": {
+      "en": "The Ribera mills",
+      "zh": "里韦拉水道与磨坊"
+    },
+    "start": 1573,
+    "end": 1621,
+    "region": "latin-america",
+    "theme": "knowledge",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": -19.6,
+      "lon": -65.75,
+      "label": "The Ribera mill corridor in Potosí, Bolivia",
+      "labelI18n": {
+        "en": "The Ribera mill corridor in Potosí, Bolivia",
+        "zh": "玻利维亚波托西的里韦拉磨坊带"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Summer rain collected in reservoirs high in the Kari-Kari mountains. Channels and tunnels fed a watercourse through Potosí called the Ribera. Take a drop of water out along an aqueduct. It turns a wheel that powers an ore crusher, then returns to the channel lower down. Another mill can use it there.\n\nHow long could that chain keep moving? A report from 1585 credited the dams with supplying mills for six or seven months in wet years. Before the dams, the stream had supplied enough water for only three or four months. Builders kept expanding the system.",
+      "zh": "夏雨汇入卡里卡里山脉高处的水库。明渠与隧道把水引进穿过波托西的里韦拉水道。跟一滴水走一趟。水沿支渠流出，推动带动碎矿机的水轮，又回到位置更低的主渠。下一座磨坊还能接着用。\n\n这条磨坊带一年能运转多久？1585年的一份记述估计，多雨年份筑坝蓄下的水能供应六七个月。此前溪水仅够用三四个月。此后，人们还在陆续增建水利设施。"
+    },
+    "dateNote": {
+      "en": "1573 is a reported start for dam construction. A count from 1621 documents later expansion. These dates bracket several building campaigns.",
+      "zh": "据记载1573年开始筑坝，1621年的统计记录了后续扩建成果。这段时间涵盖多轮工程。"
+    },
+    "relatedIds": [
+      "silver-draft",
+      "silver-huancavelica",
+      "potosi-silver-labor",
+      "bali-subak-water-institutions"
+    ],
+    "sources": [
+      {
+        "title": "Minería y moneda en la época colonial temprana · pp. 140–141",
+        "publisher": "Carmen Salazar-Soler · Banco Central de Reserva del Perú",
+        "url": "https://www.bcrp.gob.pe/docs/Publicaciones/libros/historia/economia/2-economia-colonial-temprano.pdf#page=139",
+        "evidenceNote": "Describes the return of mill water to the channel, cites Capoche on the months of water supply and gives the 1573 and 1621 reference points.",
+        "evidenceNoteZh": "记述磨坊用水如何流回主渠，引述卡波切对供水月数的估计，并提供1573年与1621年的年代依据。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Water for the Monarchy of the World · chapter 4",
+        "publisher": "Julio Aguilar · Potosí in the Global Silver Age, Brill",
+        "url": "https://brill.com/display/book/9789004528680/9789004528680_webready_content_text.pdf#page=197",
+        "evidenceNote": "The opening section traces seasonal water from the mountain reservoirs to the Ribera and describes the labour needed for construction and maintenance.",
+        "evidenceNoteZh": "章首追踪季节性水源从山区水库流向里韦拉水道的过程，并说明修建与维护所需的劳力。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA3"
+      ],
+      "sourceReview": "Cross-checked the hydraulic layout. The sources count dams and reservoirs differently.",
+      "reviewLimit": {
+        "en": "The comparison concerns water availability in an early account. It cannot tell us how many wheels turned on a given day.",
+        "zh": "早期记述比较的是供水时间，无法据此计算某一天有多少架水轮在转动。"
+      }
+    }
+  },
+  {
+    "id": "silver-huancavelica",
+    "title": {
+      "en": "Why did officials keep banning night work?",
+      "zh": "为什么一道又一道禁令也没能取消夜班？"
+    },
+    "shortTitle": {
+      "en": "Night shifts at Huancavelica",
+      "zh": "万卡韦利卡的夜班"
+    },
+    "start": 1590,
+    "end": 1610,
+    "region": "latin-america",
+    "theme": "states",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": -12.79,
+      "lon": -74.98,
+      "label": "Huancavelica, Peru, near the Santa Bárbara mercury mine",
+      "labelI18n": {
+        "en": "Huancavelica, Peru, near the Santa Bárbara mercury mine",
+        "zh": "秘鲁万卡韦利卡，圣巴巴拉汞矿附近"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "A decree barred mine owners from putting conscripted Andean workers on night shifts at Huancavelica. Officials returned to the question again and again. The mercury supplied to silver centres such as Potosí came at a cost here. Accounts of illness among workers are consistent with exposure to mercury.\n\nHistorian Mark Pierre Dries found a complication in the dispute. Some Andean workers chose night shifts within a system that compelled them to work. Mine owners used those choices to challenge the restrictions. How much freedom over a shift could a person have when they had so little say over going to the mine?",
+      "zh": "殖民当局下令，万卡韦利卡的矿主不得让被征调的安第斯劳工值夜班。此后官员却一再讨论同一件事。波托西等银矿区所用的汞，代价也由这里的人承担。史料中一些矿工的病症与汞暴露的影响相符。\n\n历史学者马克·皮埃尔·德里斯发现，争论中还有一层曲折。有些安第斯劳工虽被迫服役，却在轮班时选择了夜班。矿主拿这些选择为理由，反对禁令。一个人几乎无法决定去不去矿山，又能在多大程度上决定何时上工？"
+    },
+    "dateNote": {
+      "en": "The focus runs from the viceroy’s arrival in 1590 to a renewed attempt to end night work in 1610. Later bans show that the dispute continued.",
+      "zh": "从1590年新总督到任读到1610年当局再次试图取消夜班。后来还有禁令，说明争议仍在。"
+    },
+    "relatedIds": [
+      "silver-water",
+      "silver-draft",
+      "potosi-silver-labor"
+    ],
+    "sources": [
+      {
+        "title": "Invisible Miners in a Mountain of Mercury",
+        "publisher": "Mark Pierre Dries · International Labor and Working-Class History",
+        "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/76BF57B88148C8745FE878544EE9A9C1/S0147547925000031a.pdf/invisible-miners-in-a-mountain-of-mercury-negotiation-health-and-night-work-in-late-16th-century-huancavelica-peru.pdf#page=1",
+        "evidenceNote": "Traces failed attempts to prohibit night work and how owners and workers negotiated shifts under coercion. Evidence for individual motives is limited.",
+        "evidenceNoteZh": "追踪夜班禁令为何屡屡失效，以及矿主和劳工如何在强制制度下协商排班。个人动机的证据有限。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Mercury Production and Use in Colonial Andean Silver Production",
+        "publisher": "Nicholas A. Robins and Nicole A. Hagan · Environmental Health Perspectives",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3346781/",
+        "evidenceNote": "The authors connect the Santa Bárbara supply to Andean silver production and compare historical illness descriptions with known effects of mercury exposure.",
+        "evidenceNoteZh": "作者说明圣巴巴拉汞矿与安第斯白银生产的关系，并把史料中的疾病记载与已知的汞暴露影响进行比较。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA3"
+      ],
+      "sourceReview": "Compared labour history with a study of exposure and the colonial archive.",
+      "reviewLimit": {
+        "en": "The archive preserves disputes over shifts. It cannot establish every worker’s preference or diagnose an individual illness.",
+        "zh": "档案记录了排班争端，无法确定每名工人的意愿，也无法为个人的疾病作诊断。"
+      }
+    }
+  },
+  {
+    "id": "silver-mint",
+    "title": {
+      "en": "What did a peso weigh?",
+      "zh": "一个比索有多重？"
+    },
+    "shortTitle": {
+      "en": "Coins and accounts",
+      "zh": "银币与账簿"
+    },
+    "start": 1574,
+    "end": 1650,
+    "region": "latin-america",
+    "theme": "exchange",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": -19.59,
+      "lon": -65.75,
+      "label": "Potosí, Bolivia, the mint city",
+      "labelI18n": {
+        "en": "Potosí, Bolivia, the mint city",
+        "zh": "玻利维亚波托西，铸币厂所在城市"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "One silver coin in a Madrid exhibition weighs 26.89 grams and measures 35.4 millimetres across. Its label gives the mint as Potosí and its denomination as eight reales. Now imagine finding the word “peso” in an account from the same era. Could you multiply the number on the page by the weight of that coin?\n\nIn sixteenth-century Peruvian accounts a peso could mean an eight-real coin. Other kinds of peso were ways of valuing metal by weight and quality. An accountant could enter a value for a bar without a single coin changing hands. Start with the unit before you reach for the scales.",
+      "zh": "马德里一场展览中有枚银币，重26.89克，直径35.4毫米。展签写着铸造地波托西，面额八雷亚尔。假如在同一时期的账簿里读到“比索”，能不能把纸上的数目乘以这枚银币的重量？\n\n在16世纪秘鲁的账簿里，比索可以指一枚八雷亚尔银币。另一些名为比索的记账单位，用来按重量和成色给贵金属估价。账房给一根银条记下价值时，双方可能连一枚银币都没有交接。拿秤之前，先看账上用的是什么单位。"
+    },
+    "dateNote": {
+      "en": "The exhibition dates this specimen broadly to about 1574–1650. Coin production at Potosí was under way by 1574. The accounting comparison concerns the sixteenth century.",
+      "zh": "展览把这枚银币的年代宽泛定在约1574至1650年。到1574年，波托西已经铸造钱币。账簿的例子取自16世纪。"
+    },
+    "relatedIds": [
+      "silver-mountain",
+      "silver-mexico",
+      "silver-panama",
+      "sardis-early-coinage"
+    ],
+    "sources": [
+      {
+        "title": "Poderoso caballero es don Dinero · case 1, object 2",
+        "publisher": "Universidad Complutense de Madrid",
+        "url": "https://www.ucm.es/poderosocaballeroesdondinero/file/expositor-1-en-vitrina?ver=#page=1",
+        "evidenceNote": "The second label gives the Potosí attribution, approximate date range, denomination, diameter and measured weight. The following shipwreck specimen has a less certain mint attribution.",
+        "evidenceNoteZh": "第二件展品的标签列出波托西铸地、年代范围、面额、直径和实测重量。下一枚沉船出水银币的铸地归属另有疑问。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Repatriación de capitales del Virreinato del Perú en el siglo XVI · p. 121",
+        "publisher": "Banco de España · Estudios de Historia Económica",
+        "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja20.pdf#page=123",
+        "evidenceNote": "The study distinguishes the circulating eight-real coin from units of account used to value precious metal in the records examined.",
+        "evidenceNoteZh": "研究区分了所查史料中流通的八雷亚尔银币与给贵金属估价时使用的记账单位。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Minería y moneda en la época colonial temprana · the Potosí mint",
+        "publisher": "Carmen Salazar-Soler · Banco Central de Reserva del Perú",
+        "url": "https://www.bcrp.gob.pe/docs/Publicaciones/libros/historia/economia/2-economia-colonial-temprano.pdf#page=211",
+        "evidenceNote": "The section on Potosí discusses mint output in 1574 and the exchange between assayed metal and coined money.",
+        "evidenceNoteZh": "波托西铸币部分讨论1574年的铸造活动，以及经过检验的贵金属与铸币之间的兑换。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA3"
+      ],
+      "sourceReview": "Checked the catalogue measurements separately from the evidence for minting and accounting.",
+      "reviewLimit": {
+        "en": "The measurements belong to one surviving coin. Its label does not give an exact year, a mine of origin or an overseas destination.",
+        "zh": "尺寸和重量仅对应这一枚存世银币。展签没有给出确切年份、矿石产地或海外目的地。"
+      }
+    }
+  },
+  {
+    "id": "silver-mexico",
+    "title": {
+      "en": "What came back up the Silver Road?",
+      "zh": "白银之路上，回程运的是什么？"
+    },
+    "shortTitle": {
+      "en": "Supplying Zacatecas",
+      "zh": "给萨卡特卡斯运粮"
+    },
+    "start": 1550,
+    "end": 1650,
+    "region": "latin-america",
+    "theme": "exchange",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 22.77,
+      "lon": -102.57,
+      "label": "Zacatecas, Mexico, at the mining end of the early road",
+      "labelI18n": {
+        "en": "Zacatecas, Mexico, at the mining end of the early road",
+        "zh": "墨西哥萨卡特卡斯，早期白银之路的矿区一端"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Silver from Zacatecas moved south towards Mexico City on a growing network of roads. Look in the opposite direction. Carts and pack trains brought supplies into the mining district. Grain producers in the Bajío and Michoacán helped feed it. The journey from Mexico City could take up to six weeks.\n\nThat delay mattered if the rains failed or frost damaged a harvest. Food prices could rise even while silver left town. Zacatecas produced silver in New Spain, far from the Andean mines. A ship carrying American silver could draw on more than one mining region.",
+      "zh": "萨卡特卡斯出产的白银沿着日渐延伸的道路网，向南运往墨西哥城。再看看反方向。货车和驮队给矿区送来补给，巴希奥和米却肯的产粮区也为它供应粮食。从墨西哥城过来，路上可能要走六周。\n\n一旦缺雨或霜冻损害收成，漫长的运输时间就成了难题。白银还在运出城，城里人的口粮却可能涨价。萨卡特卡斯属于新西班牙，远离安第斯矿区。装载美洲白银的船只，货源可能来自不同的矿区。"
+    },
+    "dateNote": {
+      "en": "The road began developing around 1550. The next century of traffic is a reading window within a much longer commercial history.",
+      "zh": "这条道路约从1550年开始发展。选取此后一个世纪观察运输往来，这条商路的历史延续得更久。"
+    },
+    "relatedIds": [
+      "silver-mint",
+      "silver-manila",
+      "manila-galleon-exchange",
+      "chinampa-lake-agriculture"
+    ],
+    "sources": [
+      {
+        "title": "History and Significance of El Camino Real de Tierra Adentro",
+        "publisher": "U.S. National Park Service",
+        "url": "https://www.nps.gov/articles/000/history-and-significance-of-el-camino-real-de-tierra-adentro.htm",
+        "evidenceNote": "The opening history places Zacatecas in New Spain and describes the early silver road to Mexico City and its extension into Indigenous lands.",
+        "evidenceNoteZh": "文章开篇交代萨卡特卡斯在新西班牙的位置，并说明通往墨西哥城的早期运银道路及其向原住民土地的延伸。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Abastecimiento de productos básicos a Zacatecas durante los siglos XVI y XVII",
+        "publisher": "Ana Guillermina Gómez Murillo · Estudios de Historia Novohispana",
+        "url": "https://www.scielo.org.mx/pdf/ehn/n63/0185-2523-ehn-63-3.pdf#page=5",
+        "evidenceNote": "Identifies grain suppliers, carts and pack trains, the journey of up to six weeks from Mexico City and how transport delays could worsen price instability.",
+        "evidenceNoteZh": "列出产粮区、货车与驮队，记述从墨西哥城出发可长达六周的行程，以及运输迟缓如何加剧物价波动。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA3"
+      ],
+      "sourceReview": "Compared the history of the silver road with a study of provisioning based on colonial commercial records.",
+      "reviewLimit": {
+        "en": "The travel time is an upper example for a land journey. It gives no fixed schedule and cannot identify silver in a particular overseas cargo.",
+        "zh": "六周是陆路旅程可能达到的时长，不能当作固定班期，也无法据此认定某一船银货的来源。"
+      }
+    }
+  },
+  {
+    "id": "silver-china",
+    "title": {
+      "en": "Why did an oil levy turn into a demand for silver?",
+      "zh": "征收桐油，为什么改成了收银？"
+    },
+    "shortTitle": {
+      "en": "Jiangxi’s oil levy",
+      "zh": "江西的桐油税"
+    },
+    "start": 1570,
+    "end": 1600,
+    "region": "east-asia",
+    "theme": "states",
+    "kind": "place",
+    "importance": 4,
+    "location": {
+      "lat": 28.68,
+      "lon": 115.86,
+      "label": "Nanchang, representing Jiangxi province in Ming China",
+      "labelI18n": {
+        "en": "Nanchang, representing Jiangxi province in Ming China",
+        "zh": "南昌，代表明代江西全省"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Court workshops used tung oil. Jiangxi once collected a little over 2,000 jin of it, much of it destined for the warehouse that supplied those workshops. After local tax reforms, oil-producing districts together owed an extra 60 taels of silver. The court could buy oil with that money.\n\nThe same workshops still needed oil. Now the districts needed silver too. Changes like this helped make silver useful for paying taxes across late Ming China. Trade supplied silver from Japan and the Americas. Could you identify the mine behind the sixty taels from the tax bill alone?",
+      "zh": "宫廷作坊要用桐油。江西原先征收两千多斤桐油，大部分运到供应宫廷作坊的仓库。地方实行赋役改革后，产油地区共同分摊六十两的附加银税。朝廷再用这笔银子采购桐油。\n\n作坊仍然要用油，产油地区又多了筹措白银的需要。类似的变化让白银在晚明纳税时越来越有用。贸易带来了日本和美洲的白银。单凭这张税单，能认出六十两银子来自哪座矿山吗？"
+    },
+    "dateNote": {
+      "en": "The map follows Jiangxi’s reform calculations in 1570, the province-wide policy of 1572 and the later sixteenth century. Adoption varied across the empire.",
+      "zh": "地图从1570年江西核算赋役、1572年全省推行新法，读到16世纪末。各地推行的时间并不一致。"
+    },
+    "relatedIds": [
+      "silver-iwami",
+      "silver-manila",
+      "china-landmark-420",
+      "china-person-zhangjuzheng"
+    ],
+    "sources": [
+      {
+        "title": "Fir and Empire · chapter 3, pp. 67–69",
+        "publisher": "Ian Matthew Miller · University of Washington Press",
+        "url": "https://uw.manifoldapp.org/system/resource/8/a/0/8a0c0047-dfea-4b7b-a6af-95c5b6849e03/attachment/4b7200c07c3afa041180ec35ecd7f08e.pdf#page=92",
+        "evidenceNote": "The account of local Single Whip reforms gives the Jiangxi chronology and compares the provincial tung-oil quota with a collective sixty-tael surcharge.",
+        "evidenceNoteZh": "作者梳理一条鞭法在江西推行的过程，比较全省原征桐油定额与产区共同负担的六十两附加银。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Global circulation of silver between Ming–Qing China and the Americas",
+        "publisher": "Archaeometry · University of Oxford repository",
+        "url": "https://ora.ox.ac.uk/objects/uuid%3Aaec6d2ba-d664-4ef0-9ca1-f0918a55033d/files/rmg74qm819#page=3",
+        "evidenceNote": "The historical section discusses fiscal demand and silver imports from Japan and the Americas. It does not trace the particular tax payment in Jiangxi.",
+        "evidenceNoteZh": "历史部分讨论财政需求以及从日本和美洲输入的白银，未曾追溯江西这笔税银的来源。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "CH2"
+      ],
+      "sourceReview": "Used the provincial chronology for the local story. The studies give different national promulgation years.",
+      "reviewLimit": {
+        "en": "Sixty taels was the collective assessment in this example. It supplies neither a per-household tax nor a market price for oil.",
+        "zh": "六十两是这一案例中的合计税额，不能拿来计算每户的税负或桐油的市价。"
+      }
+    }
+  },
+  {
+    "id": "silver-panama",
+    "title": {
+      "en": "When the silver had to leave the ship",
+      "zh": "白银为什么得中途下船？"
+    },
+    "shortTitle": {
+      "en": "Across Panama",
+      "zh": "横越巴拿马地峡"
+    },
+    "start": 1597,
+    "end": 1650,
+    "region": "latin-america",
+    "theme": "exchange",
+    "kind": "place",
+    "importance": 3,
+    "location": {
+      "lat": 9,
+      "lon": -79.49,
+      "label": "Panamá Viejo, the Pacific side of the isthmus",
+      "labelI18n": {
+        "en": "Panamá Viejo, the Pacific side of the isthmus",
+        "zh": "巴拿马老城，地峡的太平洋一侧"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Take the Atlantic branch of the silver trade. A consignment from Potosí could reach Panama on the Pacific coast and still be on the wrong side of the isthmus for a ship sailing to Spain. Mule trains carried precious metal along the Camino Real. At Portobelo on the Caribbean shore, it could be loaded aboard another ship.\n\nThe fairs brought European goods in the opposite direction. In the rainy season, the road could become almost impassable. A narrow stretch of land on a world map could be one of the hardest parts of a long sea journey.",
+      "zh": "换到白银贸易的大西洋支线。一批波托西的白银抵达太平洋岸的巴拿马后，离开往西班牙的船还隔着一道地峡。骡队沿着皇家大道运送贵金属。到了加勒比海岸的波托韦洛，银货才能在那里装上另一艘船。\n\n交易会上的欧洲商品又朝相反方向走。到了雨季，这条路有时几乎无法通行。世界地图上窄窄的一段陆地，可能是漫长海上旅途中最难走的一程。"
+    },
+    "dateNote": {
+      "en": "The fair moved from Nombre de Dios to Portobelo in 1597. The window follows the route into the mid-seventeenth century. The fairs continued later.",
+      "zh": "1597年，交易会从农布雷德迪奥斯转至波托韦洛。地图选取此后至17世纪中叶的一段时间，交易会在这之后仍然举行。"
+    },
+    "relatedIds": [
+      "silver-mint",
+      "silver-mexico",
+      "cartagena-port-fortifications",
+      "potosi-silver-labor"
+    ],
+    "sources": [
+      {
+        "title": "Monedas, medios de cambio y espacios de circulación · the isthmian trade",
+        "publisher": "Manuel B. Chacón · Museos del Banco Central de Costa Rica",
+        "url": "https://museosdelbancocentral.org/wp-content/uploads/2022/03/Monedas-Medios-de-Cambio-y-Espacios-de-Circulacion-en-America-Latina-y-Espana-1500-1900.pdf#page=596",
+        "evidenceNote": "The trade overview describes Potosí silver passing through Panama and Portobelo on its way to Spain. The port chronology is checked separately.",
+        "evidenceNoteZh": "贸易概述记述波托西白银经巴拿马和波托韦洛运往西班牙的路径。港口沿革另行核对。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Guía de estudio · El Camino Real y el Camino de Cruces",
+        "publisher": "Autoridad de Turismo de Panamá",
+        "url": "https://www.atp.gob.pa/wp-content/uploads/2024/05/GUIADEESTUDIOpag.pdf#page=54",
+        "evidenceNote": "The route history distinguishes the royal precious-metal traffic on the road from goods on the river corridor and describes the change of port in 1597.",
+        "evidenceNoteZh": "路线史区分了皇家大道上的王室贵金属运输和河道上的货运，并记述1597年的港口变迁。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Época colonial española · las ferias",
+        "publisher": "Embajada de Panamá",
+        "url": "https://www.embajadadepanama.org/pages/historia/epoca-colonial-espanola.php",
+        "evidenceNote": "Dates the change of fair venue and describes European goods, precious metals from Peru and the state of the royal road during rains.",
+        "evidenceNoteZh": "记载交易会迁移时间、欧洲商品、来自秘鲁的贵金属以及雨季皇家大道的路况。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "LA3"
+      ],
+      "sourceReview": "Checked the route against the chronology of the two Caribbean ports and the distinction between road and river traffic.",
+      "reviewLimit": {
+        "en": "Potosí and Portobelo belonged to a wider transport system. The sequence gives one possible branch and no itinerary for an individual coin.",
+        "zh": "波托西与波托韦洛都是更大运输体系的一部分。这里只列出一条可能的支线，无法追踪某一枚银币的行程。"
+      }
+    }
+  },
+  {
+    "id": "silver-manila",
+    "title": {
+      "en": "Why were there bakers in Manila’s silk market?",
+      "zh": "马尼拉的丝市里为什么有面包师？"
+    },
+    "shortTitle": {
+      "en": "Manila’s Parián",
+      "zh": "马尼拉的巴里安"
+    },
+    "start": 1581,
+    "end": 1603,
+    "region": "southeast-asia",
+    "theme": "cities",
+    "kind": "place",
+    "importance": 3,
+    "location": {
+      "lat": 14.6,
+      "lon": 120.98,
+      "label": "Manila, Philippines, representing the shifting sites of the Parián",
+      "labelI18n": {
+        "en": "Manila, Philippines, representing the shifting sites of the Parián",
+        "zh": "菲律宾马尼拉，代表曾多次迁址的巴里安商区"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Bakers, cobblers, carpenters and silversmiths all appear in a description of Manila’s silk market. A galleon could bring silver from Acapulco, and merchants from Fujian could exchange silk for silver. Keeping such a port alive between arrivals also took people who made bread, fitted shoes and repaired buildings.\n\nSpanish authorities restricted where Chinese residents could trade and live. The Parián district changed location, and fires destroyed shops more than once. In 1603 an uprising and massacre exposed how vulnerable the people who sustained this trade could be.",
+      "zh": "一份记述马尼拉丝市的材料里，出现了面包师、鞋匠、木匠和银匠。大帆船可以从阿卡普尔科运来白银，福建商人可以用丝货换银。可是在两次到船之间，要让这座港口照常运转，还需要烤面包、做鞋和修房子的人。\n\n西班牙殖民当局限制华人的经商与居住地点。巴里安商区几经搬迁，店铺也屡遭火灾。1603年发生的起事与屠杀，让人看到撑起这门贸易的居民，生活又是何等脆弱。"
+    },
+    "dateNote": {
+      "en": "1581 dates the first designated Parián in the urban history used here. The window closes with the violence of 1603. Trade and Chinese settlement in the area have a longer history.",
+      "zh": "据这里采用的城市史，第一处指定的巴里安商区建于1581年。选取1603年的暴力事件为本篇终点。当地的贸易与华人居住史更为久远。"
+    },
+    "relatedIds": [
+      "silver-mexico",
+      "silver-china",
+      "manila-galleon-exchange",
+      "quanzhou"
+    ],
+    "sources": [
+      {
+        "title": "Disastrous Fires in Chinatown · pp. 4–5",
+        "publisher": "Madrid · Philippine Social Sciences Review",
+        "url": "https://journals.upd.edu.ph/index.php/pssr/article/download/4046/7733/#page=4",
+        "evidenceNote": "Reproduces a description of the market trades, gives 1581 for the first designated district and tracks relocation and fires.",
+        "evidenceNoteZh": "引用市场行业的记述，将第一处指定商区定年为1581年，并追踪迁址与火灾。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Manila’s Trade with East and Southeast Asia · pp. 102–104",
+        "publisher": "Ubaldo Iaccarino · KU Leuven repository",
+        "url": "https://lirias.kuleuven.be/server/api/core/bitstreams/d0f5ca86-10a3-434d-8303-2ebbdfa22f36/content#page=26",
+        "evidenceNote": "Describes trade on Luzon before Spanish rule, the Parián and the southern Fujian ports from which many merchants sailed.",
+        "evidenceNoteZh": "说明西班牙统治前吕宋的贸易、巴里安商区以及许多商人启航的闽南港口。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Chinese Merchants, Silver Galleons, and Ethnic Violence in Spanish Manila, 1603–1686",
+        "publisher": "Guillermo Ruiz-Stovel · México y la Cuenca del Pacífico",
+        "url": "https://www.mexicoylacuencadelpacifico.cucsh.udg.mx/index.php/mc/article/view/330",
+        "evidenceNote": "The journal summary connects Acapulco silver, silk trade and Fujian with segregation and the violence of 1603. It covers several outbreaks, so combined casualty totals cannot be applied to one.",
+        "evidenceNoteZh": "期刊摘要把阿卡普尔科白银、丝货贸易和福建，与隔离政策及1603年暴力事件联系起来。文中涉及多次事件，合计伤亡不能算到其中一次头上。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-abstract"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "SE2"
+      ],
+      "sourceReview": "Read the commercial history alongside an urban history and the journal summary on ethnic violence.",
+      "reviewLimit": {
+        "en": "The list of occupations illustrates the urban economy. It is neither a count of residents nor a complete roster for one year.",
+        "zh": "行业清单让人看到市区的经济生活，无法据此计算居民人数，也不足以列出某一年全部从业人员。"
+      }
+    }
+  },
+  {
+    "id": "silver-iwami",
+    "title": {
+      "en": "A silver road that reached the Sea of Japan",
+      "zh": "一条通向日本海的白银之路"
+    },
+    "shortTitle": {
+      "en": "Iwami Ginzan",
+      "zh": "石见银山"
+    },
+    "start": 1530,
+    "end": 1640,
+    "region": "east-asia",
+    "theme": "exchange",
+    "kind": "place",
+    "importance": 3,
+    "location": {
+      "lat": 35.1,
+      "lon": 132.44,
+      "label": "Iwami Ginzan, Shimane, Japan, inland from the old ports",
+      "labelI18n": {
+        "en": "Iwami Ginzan, Shimane, Japan, inland from the old ports",
+        "zh": "日本岛根县石见银山，位于旧港口内陆一侧"
+      }
+    },
+    "locationPrecision": "representative",
+    "summary": {
+      "en": "Look at the rocks beside the cove at Tomogaura. People carved moorings into the shore where boats took on ore from Iwami Ginzan. A road about 7.5 kilometres long linked the cove to the mountain. In the early trade, some ore went by way of Hakata to the Korean peninsula for refining.\n\nOther ports later took over much of this traffic. The road helps explain why a map of China’s silver supply needs an Asian branch. Japan was exporting silver to China before the Manila galleon trade began. A tax demand in China leaves the origin of the metal open.",
+      "zh": "看看鞆浦湾岸边的岩石。人们在岩石上凿出了系船的石桩，船只在这里装载石见银山的矿石。一条约7.5公里长的道路把海湾与山间矿区连接起来。早期有些矿石还要经博多运到朝鲜半岛冶炼。\n\n后来其他港口分担了这里的大量运输。沿这条山路回望，就能明白中国白银来源图上为何还应有亚洲支线。早在马尼拉大帆船贸易开始之前，日本就向中国输出白银。中国的一笔应缴银税，不能直接告诉我们银子的产地。"
+    },
+    "dateNote": {
+      "en": "A rounded window from early port development to the height of mining, including changes of port. Accounts differ on exactly when Tomogaura lost its leading role.",
+      "zh": "从早期港口发展到采矿兴盛，取一个约略时段，其中经历了港口更替。关于鞆浦何时失去主要港口地位，不同记述并不一致。"
+    },
+    "relatedIds": [
+      "silver-china",
+      "nagasaki-1635-edict",
+      "ryukyu-maritime-court"
+    ],
+    "sources": [
+      {
+        "title": "Tomogaura Port",
+        "publisher": "Japan Tourism Agency",
+        "url": "https://www.mlit.go.jp/tagengo-db/en/R1-00573.html",
+        "evidenceNote": "Describes the 7.5 km road, moorings cut from rock and early shipment via Hakata to the Korean peninsula. The guide links the shift of ports to 1562.",
+        "evidenceNoteZh": "介绍7.5公里山路、岩石上凿出的系船设施，以及早期经博多转运到朝鲜半岛的路线。导览把港口转移与1562年联系起来。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "opened-page"
+      },
+      {
+        "title": "Iwami Ginzan Silver Mine and its Cultural Landscape · ICOMOS evaluation, 2007",
+        "publisher": "ICOMOS · UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/document/152155#page=1",
+        "evidenceNote": "The road and port sections describe the cove, mooring features and the succession of ports. This evaluation places the change in the leading port later in the sixteenth century.",
+        "evidenceNoteZh": "道路和港口部分记述了海湾、系船遗迹和港口更替。这份评估把主要港口的变化放在16世纪更晚的时期。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      },
+      {
+        "title": "Global circulation of silver between Ming–Qing China and the Americas",
+        "publisher": "Archaeometry · University of Oxford repository",
+        "url": "https://ora.ox.ac.uk/objects/uuid%3Aaec6d2ba-d664-4ef0-9ca1-f0918a55033d/files/rmg74qm819#page=3",
+        "evidenceNote": "The historical discussion dates imports of Japanese silver into China to the 1540s, before the Manila connection. It does not attribute any given payment to Iwami.",
+        "evidenceNoteZh": "历史部分指出1540年代日本白银已经流入中国，早于马尼拉航线。研究没有把特定款项归到石见银山。",
+        "checkedAt": "2026-12-12",
+        "retrieval": "inspected-text"
+      }
+    ],
+    "regionalAssociation": "omit-broad-point",
+    "expansion": {
+      "release": 14,
+      "edition": "v20",
+      "workstreams": [
+        "EA2"
+      ],
+      "sourceReview": "Compared the Japanese port guide with the ICOMOS description and the history of Japanese silver exports.",
+      "reviewLimit": {
+        "en": "The route to Korea concerns early ore traffic. Later exports to China are a wider comparison. No continuous voyage joining these places is asserted.",
+        "zh": "朝鲜半岛路线涉及早期矿石运输。对华输出属于更广的比较，不能把几地连成一趟连续航程。"
+      }
+    }
+  }
+]

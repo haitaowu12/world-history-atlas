@@ -1,19 +1,24 @@
+import {CSHAPES_RANGE} from './cshapes-history.mjs';
 import {validYear} from './core.mjs';
 import {exactSnapshot,previousSnapshot} from './atlas-model.mjs';
 
 // Selection metadata is generated from the existing, reviewed source windows.
 // This module decides which files to fetch; atlas-model still decides which
 // features can be shown. It never extends a boundary's temporal validity.
-export function requiredHistoricalLayers(index,snapshots,year,{includeGhost=false}={}){
+export function requiredHistoricalLayers(index,snapshots,year,{includeGhost=false,display=false}={}){
   if(!validYear(year))return [];
   const previous=includeGhost?previousSnapshot(snapshots,exactSnapshot(snapshots,year)):null;
+  // Annual geometry is resident. Never wait on unrelated historical plates
+  // while a CShapes date is selected. The full source query stays available
+  // to offline audits and previous-snapshot requests.
+  const annual=display&&year>=CSHAPES_RANGE.start&&year<=CSHAPES_RANGE.end;
   return index.layers.filter(layer=>
-    layer.intervals.some(([start,end])=>year>=start&&year<=end)||
+    (annual?layer.annualSupplements??layer.intervals:layer.intervals).some(([start,end])=>year>=start&&year<=end)||
     (previous&&layer.snapshotYears.includes(previous.year))
   );
 }
 
-export function createHistoricalLayerLoader(index,snapshots,loadCollection){
+export function createHistoricalLayerLoader(index,snapshots,loadCollection,{display=false,onLayer}={}){
   if(index?.schemaVersion!==1||!Array.isArray(index.layers)||typeof loadCollection!=='function')
     throw new TypeError('Unsupported historical layer index or loader.');
   const seen=new Set();
@@ -24,7 +29,7 @@ export function createHistoricalLayerLoader(index,snapshots,loadCollection){
   }
   const loaded=new Map(),pending=new Map(),failures=new Map();
   let request=0;
-  const required=(year,options)=>requiredHistoricalLayers(index,snapshots,year,options);
+  const required=(year,options)=>requiredHistoricalLayers(index,snapshots,year,{...options,display});
   const featuresFor=layers=>layers.flatMap(layer=>loaded.get(layer.file)?.features||[]);
   const readLayer=layer=>{
     if(loaded.has(layer.file))return Promise.resolve(loaded.get(layer.file));
@@ -36,6 +41,7 @@ export function createHistoricalLayerLoader(index,snapshots,loadCollection){
         collection.features.some((feature,i)=>feature?.properties?.id!==layer.featureIds[i]))
         throw new Error('Historical layer contents do not match the index: '+layer.file);
       loaded.set(layer.file,collection);
+      onLayer?.(layer.file);
       failures.delete(layer.file);
       return collection;
     }).catch(error=>{
@@ -67,7 +73,10 @@ export function createHistoricalLayerLoader(index,snapshots,loadCollection){
       // A read-only API inspection can warm the cache without superseding the
       // reader's active map request.
       const ticket=options?.passive===true?null:++request,layers=required(year,options);
-      await Promise.all(layers.map(readLayer));
+      // A fast failure must not hide other eligible files on first paint.
+      const results=await Promise.allSettled(layers.map(readLayer));
+      const failure=results.find(result=>result.status==='rejected');
+      if(failure)throw failure.reason;
       return {year,files:layers.map(layer=>layer.file),features:featuresFor(layers),current:ticket!==null&&ticket===request};
     },
     // A view change can supersede a request without discarding useful files.
