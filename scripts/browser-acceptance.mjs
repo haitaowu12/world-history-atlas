@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {pathToFileURL,fileURLToPath} from 'node:url';
+import {loadReaderMedia} from './lib/atlas-records.mjs';
 import {CONTENT_MANIFEST} from '../dist/content-expansion.mjs';
 import {checkPerspective} from './browser-perspective.mjs';
 
@@ -20,7 +21,7 @@ let browser;
 const evidence={startedAt:new Date().toISOString(),checks:[],browser:null};
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,'dist/data',file),'utf8'));
 const manifest=read(CONTENT_MANIFEST);
-const media=read(manifest.mediaFile||'history-media.json');
+const media=loadReaderMedia();
 const priorCourses=new Set(read(read(manifest.baseline.manifest).coursesFile).map(course=>course.id));
 const readings=read(manifest.coursesFile).filter(course=>!priorCourses.has(course.id));
 const mark=(name,details={})=>{evidence.checks.push({name,status:'passed',...details});console.log('PASS '+name);};
@@ -98,10 +99,17 @@ try{
   mark('War and regular controls remain compact with an entry open across desktop and narrow layouts');
 
   // Decode every distributed file; a successful HTTP response is insufficient.
-  const imageResults=await page.evaluate(async items=>Promise.all(items.map(item=>new Promise(resolve=>{
-    const image=new Image();image.onload=()=>resolve({id:item.id,width:image.naturalWidth,height:image.naturalHeight});
-    image.onerror=()=>resolve({id:item.id,error:true});image.src='./'+item.file;
-  }))),media.items);
+  // Bound simultaneous decodes so the full catalogue also runs on small machines.
+  const imageResults=await page.evaluate(async items=>{
+    const results=[];
+    for(let i=0;i<items.length;i+=12){
+      results.push(...await Promise.all(items.slice(i,i+12).map(item=>new Promise(resolve=>{
+        const image=new Image();image.onload=()=>resolve({id:item.id,width:image.naturalWidth,height:image.naturalHeight});
+        image.onerror=()=>resolve({id:item.id,error:true});image.src='./'+item.file;
+      }))));
+    }
+    return results;
+  },media.items);
   for(const item of media.items){const result=imageResults.find(row=>row.id===item.id);assert.deepEqual([result.width,result.height],[item.width,item.height],item.id+' decodes at declared dimensions');}
   mark('Every local historical image decodes at its declared dimensions',{images:imageResults.length});
 

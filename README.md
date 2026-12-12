@@ -12,6 +12,8 @@ An English–Chinese atlas for exploring what was happening in different parts o
 
 ## In development · December 2026
 
+**[History in motion](docs/HISTORY_IN_MOTION.md)** · Try the seven pitches of a Jiahu bone flute, follow water through a mountain or see the size groups in the Calvert Island footprints. Open **Readings → History in motion** for nine interactive illustrations and six guided readings. The collection adds 15 archaeology stories, 12 biographies and 43 credited images. [Watch the 25-second preview](docs/images/history-in-motion.mp4).
+
 **Who fed the city?** Explore Song markets and Cahokia on one map, then slide through the years they share. This branch adds 14 bilingual comparisons, a seven-stop reading on early settlements and a five-round chronology challenge.
 
 **Follow a territory through time.** Colours stay with the same map unit across years. Switch between dated outlines and fixed 2022 geography, or hide story pins to inspect borders. [Map changes, examples and coverage limits](docs/MAP_CONTINUITY_2026_12_12.md).

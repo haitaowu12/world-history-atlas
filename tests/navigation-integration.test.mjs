@@ -1,3 +1,4 @@
+import {fieldContext} from '../dist/field-guide.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -16,7 +17,7 @@ function appFunction(name){
  const rest=source.slice(start),next=rest.slice(1).search(/\n(?:async )?function /);
  return next<0?rest:rest.slice(0,next+1);
 }
-function load(names,values){const context=vm.createContext(values);for(const name of names)vm.runInContext(appFunction(name),context);return context;}
+function load(names,values){const context=vm.createContext({fieldContext,fieldGuide:null,...values});for(const name of names)vm.runInContext(appFunction(name),context);return context;}
 const plain=value=>JSON.parse(JSON.stringify(value));
 const deferred=()=>{let resolve,reject;const promise=new Promise((done,fail)=>{resolve=done;reject=fail;});return {promise,resolve,reject};};
 

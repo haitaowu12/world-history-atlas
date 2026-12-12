@@ -56,6 +56,10 @@ The 0.22.0 image collection adds **16 locally held images**, including **ten por
 
 The [media manifest](dist/data/history-media.json) records each creator, collection, source, date, representation limit and applicable rights statement. It distinguishes a photograph or surviving object from a later depiction; a portrait is not automatically an eyewitness likeness. Image-specific public-domain, CC0 and CC BY-SA terms remain separate from the atlas's original-text license. The [media research notes](docs/HISTORICAL_MEDIA_2026_11_09.md) document this selection.
 
+## History in motion · 图说历史
+
+The [development collection](docs/HISTORY_IN_MOTION.md) links the studies, recordings of measurements, museum catalogues and historical texts used for 27 stories and nine original diagrams. The [image review](docs/FIELD_IMAGES.md) covers 43 additional images. Each [catalogue entry](dist/data/field-images.json) names the creator, institution, source, alterations and reuse terms. The drawings, synthesized pitch comparisons and illustrative knot values serve as teaching examples. Rights in the historical images remain with their respective owners or follow the stated public-domain status.
+
 ## Development and reuse
 
 Tony Wu developed and maintains World History Atlas with help from **OpenAI Codex** for coding, research assistance, drafting and verification. The project owner is responsible for the selection and review of what is published; AI assistance does not establish historical accuracy.

@@ -19,7 +19,8 @@
     "check:map-index": "node scripts/build-historical-layer-index.mjs --check",
     "build:palette": "node scripts/build-map-palette.mjs",
     "check:cartography": "node scripts/browser-cartography.mjs",
-    "check:runtime": "node scripts/runtime-smoke.mjs"
+    "check:runtime": "node scripts/runtime-smoke.mjs",
+    "check:field": "node scripts/browser-field.mjs"
   },
   "engines": {
     "node": ">=22"

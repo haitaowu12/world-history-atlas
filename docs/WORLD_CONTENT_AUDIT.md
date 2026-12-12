@@ -2,6 +2,8 @@
 
 12 December 2026 · [V19 baseline](https://github.com/haitaowu12/world-history-atlas/tree/5654bf391fc576d70aea123888627ca3a4cf2bd9) · [Earlier development branch](https://github.com/haitaowu12/world-history-atlas/tree/cfd145acc95e8af5b74aceb37aeaeb2d173c24f1)
 
+**Follow-up.** This audit describes the V19 baseline. The [field collection](HISTORY_IN_MOTION.md) now incorporates the 20 proposed identities with revised stories, adds seven more and uses 43 of the 52 [reviewed images](FIELD_IMAGES.md). See the collection for updated counts and date limits.
+
 ## Where readers run out of stories
 
 At 1200 CE the Atlas offers 77 entries across all nine regions. Of these, 33 cover states and 44 cover other themes. All five opening suggestions in the baseline cover states. Start with a question about two places, then offer a mix of themes and types.

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadAtlasRecords,loadReaderRecords} from '../scripts/lib/atlas-records.mjs';
+import {fieldFiles} from '../dist/field-edition.mjs';
+import {loadAtlasRecords,loadReaderRecords,readAtlasData} from '../scripts/lib/atlas-records.mjs';
 import {applyReaderCorrections} from '../dist/jiangshan-corrections.mjs';
 import {relatedRecords,validateRecords} from '../dist/core.mjs';
 import {localizedSourceNote} from '../dist/source-notes.mjs';
@@ -12,7 +13,8 @@ const canal='china-event-sui-006', temple='china-landmark-375', cities='china-la
 
 test('the three post-release corrections retain source identities, dates and map points',()=>{
   assert.deepEqual(validateRecords(live),[]);
-  assert.deepEqual(live.map(r=>r.id),frozen.map(r=>r.id));
+  const added=new Set(fieldFiles.flatMap(readAtlasData).map(r=>r.id));
+  assert.deepEqual(live.map(r=>r.id).filter(id=>!added.has(id)),frozen.map(r=>r.id));
   for(const row of frozen){
     const updated=byId.get(row.id);
     if(![canal,temple,cities].includes(row.id)){assert.deepEqual(updated,row,row.id);continue;}
