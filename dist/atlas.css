@@ -250,3 +250,103 @@
 .origins-link strong { font:600 22px/1.2 var(--serif); }
 .origins-link span { display:flex;align-items:center;gap:8px;font-size:14px; }
 .origins-link:hover { background:var(--navy); }
+
+/* The date moves the stories in both views. Only History changes borders. */
+.map-header .map-heading { display:none; }
+.map-stage .map-header { gap:10px;align-items:center; }
+.boundary-view {
+  display:flex;align-items:stretch;pointer-events:auto;gap:2px;background:#eaf0f5;
+  border:1px solid #d7e0e7;border-radius:10px;padding:3px;flex-shrink:0;
+}
+.boundary-view button {
+  color:#425a70;border:0;border-radius:7px;padding:0 15px;min-height:34px;
+  font-size:13px;line-height:1.15;font-weight:600;background:none;white-space:nowrap;
+}
+.boundary-view button:hover { color:var(--ink);background:#f7fafc; }
+.boundary-view [aria-pressed=true],.boundary-view [aria-pressed=true]:hover { color:white;background:#1e486b;box-shadow:0 1px 3px #18384c25; }
+#map-pins { display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:40px; }
+#map-pins[aria-pressed=true] { color:#174a71;background:#e9f2f9;border-color:#c6d8e5; }
+#map-pins[aria-pressed=false] { color:var(--muted); }
+#map-pins svg { flex:none; }
+.map-stage .map-heading-actions .map-pill { min-height:40px;font-size:13px;box-shadow:none; }
+.map-stage .territory-legend:not(.legend-expanded)>p { display:none; }
+.map-stage .territory-legend .fill-guide { background:#f2f5f8;padding:9px 10px;font-size:12px;line-height:1.45; }
+.map-stage .territory-legend.legend-expanded { width:min(255px,76vw);max-height:min(325px,65%); }
+.map-stage .territory-legend button { min-height:30px;font-size:12px; }
+.map-stage .territory-legend .legend-heading { position:relative; }
+.map-stage .territory-legend .legend-toggle { min-height:20px;padding:0 4px; }
+.map-stage .territory-legend .legend-toggle::after { content:"";position:absolute;inset:-6px -8px; }
+.map-stage .territory-legend.legend-expanded .legend-toggle { transform:none; }
+.map-stage .territory-legend .legend-swatch { border-radius:3px;width:13px;height:13px; }
+.map-stage .map-controls,.map-stage .territory-legend { border-radius:10px;border-color:#c5d4df; }
+.map-stage .territory-legend p { font-size:12px; }
+.map-stage .map-controls button { font-size:19px; }
+.map-stage[data-basemap=reference] .map-snapshot .map-evidence-readout { border-left:3px solid var(--navy); }
+.map-stage[data-basemap=reference] .map-snapshot summary span:first-child { font-weight:600;color:var(--navy); }
+.map-stage .map-snapshot .island-note { display:block;font-size:11px;margin:2px 0; }
+#world-map .modern-border.reference-fill {
+  fill:var(--map-colour);stroke:#f2f5f3;stroke-width:.72;stroke-opacity:.96;stroke-dasharray:none;
+  pointer-events:visiblePainted;cursor:pointer;opacity:1;fill-opacity:.92;
+}
+#world-map .reference-fill:is(:hover,:focus-visible),#world-map .territory:is(:hover,:focus-visible,.highlighted) {
+  outline:none;stroke:#102f4b;stroke-width:1.65;stroke-opacity:1;
+}
+#world-map .territory:not(.influence-sphere,.historical-overlap,.diffuse-schematic,.dated-division,.historical-claim) {
+  fill-opacity:.91;stroke-opacity:.86;stroke-width:.85;stroke:#52687b;
+}
+#world-map .territory.cultural-territory:not(.influence-sphere) { stroke-dasharray:3 2;fill-opacity:.72; }
+#world-map .territory.island-context { stroke-dasharray:3 2;fill-opacity:.76; }
+#world-map .territory:is(:hover,:focus-visible,.highlighted):not(.diffuse-schematic,.influence-sphere,.historical-overlap){stroke:#102f4b;stroke-width:1.65;fill-opacity:1;}
+#world-map .territory-label { fill:#16334a;stroke:#fffdf3;stroke-opacity:.92;stroke-width:3.2px;font-weight:600; }
+#world-map .marker-halo { opacity:.10; }
+.map-stage .map-controls button:hover { background:#eaf3fa; }
+@media (prefers-reduced-motion:no-preference) {
+ .boundary-view button,#map-pins { transition:background .16s,color .16s; }
+}
+@media(min-width:901px) and (max-width:1220px),(max-width:750px) {
+ .map-stage #regions-map-button,#map-pins span { display:none; }
+ .boundary-view button { padding-inline:10px;font-size:12px; }
+ .map-stage .map-header { gap:5px;padding-inline:12px; }
+ .map-stage .year-form input { width:76px;font-size:26px; }
+}
+@media(max-width:550px) {
+ .map-stage .map-header { padding-inline:9px;gap:5px; }
+ .map-stage .year-form { gap:3px;flex-shrink:0; }
+ .map-stage .map-header .year-form input { width:65px;font-size:21px;padding-inline:0; }
+ .map-stage .year-form select { width:50px;font-size:11px;padding-inline:1px; }
+ .map-stage .year-form button { min-width:32px;width:32px;padding:0; }
+ .map-stage .map-heading-actions { gap:4px; }
+ .map-stage .map-heading-actions .map-pill { font-size:12px;padding:0 6px; }
+ .boundary-view { padding:2px;gap:1px;border-radius:8px; }
+ .boundary-view button { white-space:nowrap;padding-inline:4px;font-size:11px;min-height:35px; }
+ #map-pins { min-width:34px; }
+ .map-stage .territory-legend.legend-expanded { max-height:var(--phone-map-height); }
+}
+@media(max-width:375px) {
+ .map-stage .map-header { padding-inline:6px;gap:3px; }
+ .map-stage .map-header .year-form input { width:58px;font-size:19px; }
+ .map-stage .map-header .year-form { gap:2px; }
+ .map-stage .map-header .year-form button { min-width:26px;width:26px; }
+ .map-stage .map-heading-actions .map-pill { font-size:11px;padding-inline:4px; }
+ .boundary-view button { padding-inline:3px; }
+ #map-pins { display:none; }
+}
+@media(max-width:550px) {
+ .timeline .timeline-ticks button { display:none;white-space:nowrap;font-size:10px; }
+ .timeline .timeline-ticks button:is(:first-child,:nth-child(5),:last-child) { display:block;visibility:visible; }
+ .map-stage .map-snapshot .map-evidence-readout summary { font-size:11px; }
+}
+@media(max-width:375px) {
+ .timeline .timeline-ticks button:nth-child(5) { display:none; }
+ .masthead .brand small { display:none; }
+ .masthead .brand { gap:5px; }
+ .masthead .header-actions { gap:2px; }
+ .masthead .header-actions .icon-button,.masthead .share-button { min-width:34px; }
+ .masthead .share-button span { position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden; }
+}
+@media(max-width:345px) {
+ .masthead { padding-inline:8px;gap:2px 4px; }
+ .masthead nav { gap:3px; }
+ .masthead nav .nav-button { font-size:10.5px;padding-inline:0; }
+ .masthead .brand strong { font-size:15px; }
+}

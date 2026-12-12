@@ -26,7 +26,7 @@ The table is an entry point to source-specific attribution, transformations and 
 
 | Contribution | Credit and retained notice |
 | --- | --- |
-| Historical Basemaps | André Ourednik and contributors — [project](https://github.com/aourednik/historical-basemaps), [GPL text](dist/data/territories.LICENSE), [transformation notice](dist/data/territories-modern-history.LICENSE.md) |
+| Historical Basemaps | André Ourednik and contributors — [project](https://github.com/aourednik/historical-basemaps), [GPL text](dist/data/territories.LICENSE), [transformation notice](dist/data/territories-modern-history.LICENSE.md), [dated regional supplements](dist/data/territories-supplements.LICENSE.md) |
 | CShapes 2.0 | Guy Schvitz, Seraina Rüegger, Luc Girardin, Lars-Erik Cederman, Nils Weidmann and Kristian Skrede Gleditsch; ETH Zürich — [citation, CC BY-NC-SA 4.0 and modifications](dist/data/cshapes-v7.LICENSE.md) |
 | Roman Empire reference, 200 CE | Ancient World Mapping Center, Barrington Atlas and OpenStreetMap contributors — [source and ODbL notice](dist/data/territories-awmc.LICENSE) |
 | Historical United States states and territories | Newberry Library and contributors — [source, transformations and retained terms](dist/data/americas-history.LICENSE.md) |

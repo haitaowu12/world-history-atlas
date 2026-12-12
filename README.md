@@ -14,6 +14,8 @@ An English–Chinese atlas for exploring what was happening in different parts o
 
 **Who fed the city?** Explore Song markets and Cahokia on one map, then slide through the years they share. This branch adds 14 bilingual comparisons, a seven-stop reading on early settlements and a five-round chronology challenge.
 
+**Follow a territory through time.** Colours stay with the same map unit across years. Switch between dated outlines and fixed 2022 geography, or hide story pins to inspect borders. [Map changes, examples and coverage limits](docs/MAP_CONTINUITY_2026_12_12.md).
+
 [Preview and walkthrough](docs/ATLAS_REVIEW_2026_12_12.md) · [Evidence for each comparison](docs/WORLD_PAIRS.md) · [Collection audit](docs/WORLD_CONTENT_AUDIT.md) · [Jiangshan review](docs/JIANGSHAN_REVIEW_2026_12_12.md)
 
 ## Explore

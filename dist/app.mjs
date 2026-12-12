@@ -1,3 +1,5 @@
+import {withIslandContext} from './island-context.mjs';
+import {createLabelMeasure,mapNames,updateMapControls,outlineGeometry,createPathWriter,referenceAreas,fillClass} from './cartography.mjs';
 import {locationCaption} from './pair-locations.mjs';
 import {applyReaderCorrections} from './jiangshan-corrections.mjs';
 import {createEraChallenge} from './era-challenge.mjs';
@@ -31,10 +33,10 @@ import {createRegionalExplorer} from './regional-explorer.mjs?v=29';
 import {CONTENT_MANIFEST,partitionExpansion,expansionCoverage,applyEvidenceReviews,applySummaryEdits,applyChronologyEdits} from './content-expansion.mjs?v=37';
 import {waterFeatures,corridorFeatures,hydroVisible} from './inherited-geography.mjs';
 import {normalizeMapCollection} from './map-geometry.mjs';
-import {createHistoricalLayerLoader} from './historical-layer-loader.mjs';
+import {createHistoricalLayerLoader} from './historical-layer-loader.mjs?v=2';
 import {featureLabelAnchor} from './map-labels.mjs?v=1';
 import {wartimeContextsAt,wartimeCountryReferences,wartimePlaces,wartimeForCountry,applyWartimeFollowup} from './wartime-context.mjs?v=3';
-import {mapDisplayPalette} from './map-palette.mjs?v=31';
+import {mapDisplayPalette} from './map-palette.mjs?v=33';
 import {selectCshapesAt,cshapesReadout,CSHAPES_RANGE} from './cshapes-history.mjs?v=37';
 import {composeCountryPeriodContext} from './regional-country-context.mjs?v=31';
 import {nearbyTurningPoints} from './nearby-context.mjs';
@@ -68,6 +70,8 @@ const themes={cities:['Cities & daily life','城市与生活'],states:['States &
 const colors={cities:'#ad6846',states:'#65828e',exchange:'#588a77',knowledge:'#ae9554',culture:'#9e7188'},glyphs={polity:'♜',event:'◆',place:'⌂',culture:'◈',idea:'✧',person:'♙'};
 let regionalExplorer,discovery,historyReferences,directorySelection=null,chinaManifest={},chinaData={},chinaSettlements=[],chinaEvents=[],recordIndex=new Map(),listLimit=80,listKey='';
 let americasLoader,americasIndex,americasPending=new Set(),americasFailures=new Map();
+const writeOutline=createPathWriter(),labelWidth=createLabelMeasure(document);
+let referencePlate=[],referencePalette,paintedFeatures=[],partialFrame;
 let historicalLoader,historicalLayerIndex={layers:[],snapshots:[],sourceURLs:[]};
 const historicalPending=new Map(),historicalFailures=new Map();
 let cshapesData,chinaContextIndex,chinaContextLoader,chinaPhaseCache=new Map(),chinaAdminCache=new Map(),chinaAdminPending=new Set(),settlementLayer,administrativeLayer,chinaPlaceLabelBoxes=[];
@@ -170,6 +174,10 @@ Object.assign(translations.en,{readingNav:'Readings',aboutTitle:'Put each story 
 Object.assign(translations.zh,{readingNav:'主题阅读',aboutTitle:'把故事放回当时的世界。'});
 Object.assign(translations.en,{fullTimeline:'Full timeline ↗',compactTitle:'States and dynasties, side by side',browseStories:'Browse stories',regionalJump:'Regional timeline ↓',closeStories:'Close story browser'});
 Object.assign(translations.zh,{fullTimeline:'完整时间线 ↗',compactTitle:'国家与王朝，并行的历史',browseStories:'浏览条目',regionalJump:'区域时间线 ↓',closeStories:'关闭条目列表'});
+const compactSearch=matchMedia('(max-width:550px)');
+function updateSearchHint(){
+ $('#search').placeholder=compactSearch.matches?(state.lang==='zh'?'搜索':'Search'):t('search');
+}
 function applyLanguage(){
  $('#notebook-nav').innerHTML=uiIcon('notebook');
  $('#notebook-nav').setAttribute('aria-label',state.lang==='zh'?'打开笔记本':'Open notebook');
@@ -185,7 +193,7 @@ function applyLanguage(){
  document.documentElement.lang=state.lang==='zh'?'zh-CN':'en';document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
  $('#share').innerHTML=uiIcon('share')+'<span>'+(state.lang==='zh'?'分享':'Share')+'</span>';
  $('#regions-map-button').setAttribute('aria-label',state.lang==='en'?'Browse states, provinces and regional units':'浏览州、省与各地行政单元');
- $('#language').textContent=state.lang==='en'?'中文':'EN';$('#language').setAttribute('aria-label',state.lang==='en'?'Switch to Chinese':'Switch to English');$('#search').placeholder=t('search');
+ $('#language').textContent=state.lang==='en'?'中文':'EN';$('#language').setAttribute('aria-label',state.lang==='en'?'Switch to Chinese':'Switch to English');updateSearchHint();
  $('#region').innerHTML=`<option value="all">${t('allRegions')}</option>`+REGIONS.map(id=>`<option value="${id}">${esc(regionName(id))}</option>`).join('');
  $('#theme').innerHTML=`<option value="all">${t('allThemes')}</option>`+THEMES.map(id=>`<option value="${id}">${esc(themeName(id))}</option>`).join('');
  $('#era option[value=ce]').textContent=state.lang==='en'?'CE':'公元';$('#era option[value=bce]').textContent=state.lang==='en'?'BCE':'前';
@@ -222,7 +230,9 @@ function render({mapUpdate=false}={}){
  for(const mode of ['year','all']){$('#mode-'+mode).classList.toggle('selected',state.mode===mode);$('#mode-'+mode).setAttribute('aria-pressed',String(state.mode===mode));}
  $('#kind-tabs').innerHTML=['all','polity','event','place','person'].map(k=>`<button data-action="kind" data-id="${k}" class="${kind===k?'selected':''}" aria-pressed="${kind===k}">${k==='all'?t('all'):localized(KINDS[k])}</button>`).join('');
  $('#results-heading').textContent=`${visible.length} ${visible.length===1?t('story'):t('records')}${state.savedOnly?' · '+t('saved'):''}`;
- renderStoryList();
+ // The closed results dialog can hold 80 illustrated cards. Rebuilding it
+ // at every slider step creates detached images and DOM while panning time.
+ if($('#stories-dialog').open)renderStoryList();
  renderSearchFeedback();
  $('#sidebar-footer').innerHTML=`<span>${records.length} ${t('records')} · 9 ${t('regions')}</span><button data-action="about">${state.lang==='zh'?'资料与方法 ↗':'Sources & method ↗'}</button>`;
  $('#timeline-slider').value=sliderFromYear(state.year);$('#timeline-slider').style.setProperty('--time-progress',`${sliderFromYear(state.year)/80}%`);$('#timeline-slider').setAttribute('aria-valuetext',formatYear(state.year,state.lang));$('#year-input').value=Math.abs(state.year);$('#year-input').max=state.year<0?String(-MIN_YEAR):String(MAX_YEAR);$('#era').value=state.year<0?'bce':'ce';
@@ -286,7 +296,7 @@ function showMapDates(){
  openDialog(`<p class="eyebrow">${t('mapDates')}</p><h2>${t('mapDatesTitle')}</h2><p>${t('mapDatesIntro')}</p><button class="contemporary-date-card" data-action="map-year" data-year="${contemporaryData.reviewedYear}"><span><strong>${contemporaryData.reviewedYear} · ${t('contemporary')}</strong><small>${contemporary.features.length} ${t('countryCount')} · ${t('sourceVintage')}: ${esc(contemporaryData.geometryVintage)}</small></span><b>↗</b></button><h3>${state.lang==='zh'?'1886—2019：每年均可浏览':'1886–2019: explore any year'}</h3><p>${state.lang==='zh'?'CShapes按12月31日选择有日期的国家及属地单元，非战争实际控制线。':'CShapes selects dated states and dependencies at 31 December, not wartime control.'}</p><div class="button-row">${[1886,1914,1939,1965,1989,1991,2019].map(y=>`<button class="secondary-button" data-action="map-year" data-year="${y}">${y} ↗</button>`).join('')}</div><h3>${state.lang==='zh'?'中国边界覆盖':'China boundary coverage'}</h3><p>${esc(localized(chinaContextIndex.method))}</p><div class="map-date-grid">${chinaContextIndex.periods.filter(p=>p.files.length).map(p=>`<button class="map-date-card" data-action="map-region-year" data-region="east-asia" data-year="${midpoint(p)}"><strong>${esc(localized(p.name))}</strong><span>${formatPeriod(p,state.lang)}</span><small>${p.phases.length} ${state.lang==='zh'?'个来源阶段':'source stages'} ↗</small></button>`).join('')}</div><h3>${state.lang==='zh'?'精选世界来源节点':'Selected world source checkpoints'}</h3><div class="map-date-grid">${cards}</div><p>${t('territoryMethod')}</p>`);
 }
 async function showMapEvidence(){
- if(layers.view==='reference'){const metadata=await loadJSON('./data/regional-reference.json');openDialog(`<p class="eyebrow">${state.lang==='zh'?'现代地理参照 · 2022年':'MODERN GEOGRAPHY · 2022 REFERENCE'}</p><h2>${state.lang==='zh'?'州、省与各地行政单元':'States, provinces & regions'}</h2><p>${esc(localized(metadata.scope))}</p><p>${state.lang==='zh'?'时间轴仅筛选历史条目，不改变此参照边界。':'The timeline filters stories; these reference boundaries stay at their 2022 source date.'}</p><button class="primary-button" data-action="regions-browse">${state.lang==='zh'?'浏览州与省区':'Browse states & provinces'} ↗</button><ol class="detail-sources">${metadata.sources.map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ol>`);return;}
+ if(layers.view==='reference'){const metadata=await loadJSON('./data/regional-reference.json');openDialog(`<p class="eyebrow">${state.lang==='zh'?'现代地理参照 · 2022年':'MODERN GEOGRAPHY · 2022 REFERENCE'}</p><h2>${state.lang==='zh'?'州、省与各地行政单元':'States, provinces & regions'}</h2><p>${esc(localized(metadata.scope))}</p><p>${state.lang==='zh'?'时间轴仅筛选历史条目，不改变此参照边界。':'The timeline filters stories; these reference boundaries stay at their 2022 source date.'}</p><button class="primary-button" data-action="regions-browse">${state.lang==='zh'?'浏览州与省区':'Browse states & provinces'} ↗</button><ol class="detail-sources">${[...contemporaryData.sources,...metadata.sources].map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ol>`);return;}
  const features=currentMapFeatures(),palette=mapDisplayPalette(features,{scheme:'mineral'}),coverage=currentCoverage();
  openDialog(`<p class="eyebrow">${t('contextEvidence')} · ${formatYear(state.year,state.lang)}</p><h2>${t('mapEvidenceTitle')}</h2>${americasLoader?.covered(state.year).size?`<p>${esc(localized(americasIndex.scope))}</p><ol class="detail-sources">${[...americasLoader.covered(state.year)].map(code=>`<li>${sourceLink(americasIndex.sources[code])}</li>`).join('')}</ol>`:''}<p>${coverage.mode==='country-period'?esc(localized(cshapesData.features[0].properties.note)):coverage.mode==='contemporary'?t('contemporaryNote'):t('contextNote')}</p>${state.year>=-403&&state.year<1886?`<p>${state.lang==='zh'?'中国历史边界覆盖有限。较早的江山时序政治和行政区多边形因来源权利不明确而移除；保留的替代轮廓均标明来源日期与局限。':'China’s historical boundary coverage is limited. Earlier Jiangshan political and administrative polygons were removed because their redistribution rights could not be established; replacement outlines carry their source dates and limits.'}</p><button class="secondary-button" data-action="reference-sources">${state.lang==='zh'?'来源与核查':'Source provenance & review'} ↗</button>`:''}<div class="button-row"><button class="secondary-button" data-action="map-dates">${t('allMapDates')} ↗</button></div><div class="map-evidence-list">${features.map(f=>{const p=f.properties;return `<button class="map-evidence-card" data-action="map-territory" data-id="${esc(p.id)}"><i class="legend-swatch ${p.visualTreatment==='influence-sphere'?'influence-swatch':''}" style="background:${palette.get(p.id)}"></i><span><strong>${esc(localized(featureNameAt(f)))}</strong><small>${esc(featureOutlineCaption(f))}${p.kind==='culture'?' · '+t('culturalRegion'):''}</small>${p.sourceDataset==='cshapes-2.0'?`<small>${state.lang==='zh'?'来源几何时段':'Source geometry period'}: ${p.validFrom} – ${p.validTo}</small>`:p.contextValidity&&!p.schematic?`<small>${t('reviewedContext')}: ${formatPeriod(p.contextValidity,state.lang)}</small>`:''}</span><b>↗</b></button>`;}).join('')}</div><p>${t('neutralLand')}</p>`);
 }
@@ -403,7 +413,7 @@ function openStoryBrowser(){
  stopPlayback();const input=$('#search'),start=input.selectionStart,end=input.selectionEnd;
  const controls=$('#explorer-controls'),slot=$('#browser-controls-slot');
  if(controls.parentElement!==slot)slot.append(controls);
- if(!$('#stories-dialog').open)$('#stories-dialog').showModal();
+ if(!$('#stories-dialog').open){renderStoryList();$('#stories-dialog').showModal();}
  input.focus({preventScroll:true});if(start!==null&&end!==null)input.setSelectionRange(start,end);
 }
 function closeStoryBrowser(selection=false){storyBrowserSelection=selection;if($('#stories-dialog').open)$('#stories-dialog').close();}
@@ -412,7 +422,7 @@ function renderMoments(){
  el.innerHTML=`<details class="moment-disclosure" ${wasOpen?'open':''}><summary>${t('nearby')} · ${items.length}</summary><div class="moment-cards">${items.map(r=>`<button class="moment-card" data-action="event-year" data-id="${r.id}"><strong>${r.start<0?Math.abs(r.start)+' '+(state.lang==='zh'?'前':'BCE'):r.start}</strong><span>${esc(localized(r.title))}</span></button>`).join('')}</div></details>`;el.hidden=!items.length;
 }
 function initializeMap(){
- map=d3.select('#world-map');const defs=map.append('defs'),hatch=defs.append('pattern').attr('id','disputed-hatch').attr('patternUnits','userSpaceOnUse').attr('width',5).attr('height',5).attr('patternTransform','rotate(35)');hatch.append('line').attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',5).attr('stroke','#705d54').attr('stroke-width',1.2);for(const [authority,color] of [['germany','#8c3549'],['axis','#98733d'],['western-allies','#286e81'],['soviet','#70468b'],['japan','#a45826']]){const p=defs.append('pattern').attr('id','occupation-'+authority).attr('patternUnits','userSpaceOnUse').attr('width',7).attr('height',7).attr('patternTransform','rotate(40)');p.append('rect').attr('width',7).attr('height',7).attr('fill',color).attr('fill-opacity',.40);p.append('line').attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',7).attr('stroke',color).attr('stroke-opacity',.95).attr('stroke-width',2);}root=map.append('g');root.append('path').attr('class','ocean-sphere');root.append('path').attr('class','graticule');root.append('g').attr('class','land-layer');root.append('g').attr('class','ghost-layer');territoryLayer=root.append('g');occupationAreaLayer=root.append('g').attr('class','occupation-area-layer');administrativeLayer=root.append('g').attr('class','administrative-layer');root.append('g').attr('class','river-layer');root.append('g').attr('class','inherited-water-layer');root.append('g').attr('class','inherited-water-label-layer');root.append('g').attr('class','inherited-corridor-layer');root.append('g').attr('class','modern-layer');root.append('g').attr('class','disputed-area-layer');root.append('g').attr('class','disputed-layer');labelsLayer=root.append('g').attr('aria-hidden','true');territoryLabelLayer=root.append('g').attr('aria-hidden','true');routeLayer=root.append('g');settlementLayer=root.append('g').attr('class','settlement-layer');markerLayer=root.append('g');occupationPointLayer=root.append('g').attr('class','occupation-point-layer');quizLayer=root.append('g');
+ map=d3.select('#world-map');const defs=map.append('defs'),hatch=defs.append('pattern').attr('id','disputed-hatch').attr('patternUnits','userSpaceOnUse').attr('width',5).attr('height',5).attr('patternTransform','rotate(35)');hatch.append('line').attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',5).attr('stroke','#705d54').attr('stroke-width',1.2);for(const [authority,color] of [['germany','#8c3549'],['axis','#98733d'],['western-allies','#286e81'],['soviet','#70468b'],['japan','#a45826']]){const p=defs.append('pattern').attr('id','occupation-'+authority).attr('patternUnits','userSpaceOnUse').attr('width',7).attr('height',7).attr('patternTransform','rotate(40)');p.append('rect').attr('width',7).attr('height',7).attr('fill',color).attr('fill-opacity',.40);p.append('line').attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',7).attr('stroke',color).attr('stroke-opacity',.95).attr('stroke-width',2);}root=map.append('g');root.append('path').attr('class','ocean-sphere');root.append('path').attr('class','graticule');root.append('g').attr('class','land-layer');root.append('g').attr('class','modern-layer');root.append('g').attr('class','ghost-layer');territoryLayer=root.append('g');occupationAreaLayer=root.append('g').attr('class','occupation-area-layer');administrativeLayer=root.append('g').attr('class','administrative-layer');root.append('g').attr('class','river-layer');root.append('g').attr('class','inherited-water-layer');root.append('g').attr('class','inherited-water-label-layer');root.append('g').attr('class','inherited-corridor-layer');root.append('g').attr('class','disputed-area-layer');root.append('g').attr('class','disputed-layer');labelsLayer=root.append('g').attr('aria-hidden','true');territoryLabelLayer=root.append('g').attr('aria-hidden','true');routeLayer=root.append('g');settlementLayer=root.append('g').attr('class','settlement-layer');markerLayer=root.append('g');occupationPointLayer=root.append('g').attr('class','occupation-point-layer');quizLayer=root.append('g');
  map.append('g').attr('class','pair-pins');
  const water=defs.append('radialGradient').attr('id','ocean-ink').attr('r','65%');
  water.append('stop').attr('stop-color','#e0eef2');
@@ -426,7 +436,7 @@ function initializeMap(){
 function resizeMap(){
  const rect=$('#map-wrap').getBoundingClientRect();if(!rect.width||!rect.height)return;const oldWidth=width,oldHeight=height;width=rect.width;height=rect.height;map.attr('viewBox',`0 0 ${width} ${height}`);projection.fitExtent([[16,22],[width-16,height-22]],{type:'Sphere'});projectionRevision++;
  root.select('.ocean-sphere').attr('d',path({type:'Sphere'}));root.select('.graticule').attr('d',path(d3.geoGraticule10()));root.select('.land-layer').selectAll('path').data(land.features).join('path').attr('class','land').attr('d',path).attr('aria-hidden','true');
- root.select('.river-layer').selectAll('path').data(rivers.features||[]).join('path').attr('class','river').attr('d',path);root.select('.modern-layer').selectAll('path').data(countries.features||[]).join('path').attr('class','modern-border').attr('d',path);
+ root.select('.river-layer').selectAll('path').data(rivers.features||[]).join('path').attr('class','river').attr('d',path);
  zoom.extent([[0,0],[width,height]]).translateExtent([[-width,-height],[width*2,height*2]]);const changed=oldWidth!==width||oldHeight!==height;if(changed){map.interrupt();map.call(zoom.transform,d3.zoomIdentity);}renderTerritories();renderMarkers();regionalExplorer?.render();renderRoutes();renderChinaMapDetail();if(changed&&(state.entry||route||territorySelection||placeSelection))focusCurrentSelection();
 }
 function renderGeographicLabels(){
@@ -438,8 +448,18 @@ function renderGeographicLabels(){
   return markerLabelBoxes.some(b=>x+half>b.x&&x-half<b.x+b.w&&y+5>b.y&&y-13<b.y+b.h)?'hidden':null;
  });
 }
-function countryPeriodFeaturesAt(year){return composeCountryPeriodContext(selectCshapesAt(cshapesData,year),territories.features,year);}
+function countryPeriodFeaturesAt(year){return withIslandContext(composeCountryPeriodContext(selectCshapesAt(cshapesData,year),territories.features,year),contemporary.features,year);}
 function historicalRequestKey(year,includeGhost=false){return `${year}:${includeGhost?'ghost':'base'}`;}
+// A shared request may finish while the reader visits another year. Schedule
+// a paint for the active date only, and reselect all features for that date.
+function refreshAvailableLayer(file) {
+ if(!root||partialFrame||layers.view!=='history'||!historicalLoader.required(state.year).some(l=>l.file===file))return;
+ partialFrame=requestAnimationFrame(()=>{
+  partialFrame=null;
+  if(!root?.node()?.isConnected||layers.view!=='history'||historicalLoader.ready(state.year))return;
+  adoptHistoricalGeometry();renderTerritories();renderMarkers();
+ });
+}
 function adoptHistoricalGeometry(){territories.features=historicalLoader.loadedFeatures();coverageCache.clear();modernFeatureCache.clear();}
 function currentHistoricalRequest(year,includeGhost){return layers.view==='history'&&layers.territories&&state.year===year&&layers.ghost===includeGhost;}
 function restoreHistoricalCountryFromURL(){
@@ -472,7 +492,7 @@ function renderHistoricalLoadStatus(){
  const notice=$('#map-load-status'),retry=$('#retry-map'),status=historicalLoader.status(state.year,{includeGhost:layers.ghost});
  notice.hidden=layers.view!=='history'||!layers.territories||status.ready;
  if(notice.hidden){retry.hidden=true;return;}
- notice.querySelector('span').textContent=historicalLoadMessage(state.year,{includeGhost:layers.ghost});
+ notice.querySelector('span').textContent=(!status.ready&&historicalLoader.peek(state.year).length?mapNames(state.lang).partial+' ':'')+historicalLoadMessage(state.year,{includeGhost:layers.ghost});
  retry.textContent=state.lang==='zh'?'重试地图':'Retry map';retry.hidden=!status.failed.length;retry.disabled=historicalPending.has(historicalRequestKey(state.year,layers.ghost));
 }
 function runtimeCoverageAt(year){
@@ -487,13 +507,14 @@ function currentCoverage(){
 }
 function currentSnapshot(){return exactSnapshot(snapshotData.snapshots,state.year);}
 function snapshotFeatures(snapshot){return snapshot?historicalContextFeatures((territories.features||[]).filter(f=>f.properties.year===snapshot.year),snapshot.year):[];}
-function featureNameAt(feature,year=state.year){return nameAtYear(feature,year);}
+function featureNameAt(feature,year=state.year){return nameAtYear(feature,feature.properties.referenceOnly?contemporaryData.geometryVintage:year);}
 function contemporaryFeaturesAt(year){
  if(!modernFeatureCache.has(year))modernFeatureCache.set(year,selectContemporaryFeatures(contemporary.features,territories.features,year,contemporaryData));
  return modernFeatureCache.get(year);
 }
 function mapFeaturesAt(year){
- if(!historicalLoader.ready(year))return [];
+ // Only reviewed features eligible at this year can be rendered, even when
+ // a different layer is pending. The API still reports an incomplete map.
  let global;
  if(year>=CSHAPES_RANGE.start&&year<=CSHAPES_RANGE.end)global=countryPeriodFeaturesAt(year);
  else{
@@ -506,41 +527,67 @@ function mapFeaturesAt(year){
 function currentMapFeatures(){return mapFeaturesAt(state.year);}
 function featureOutlineCaption(f){return outlineCaption(f,state.lang,formatYear);}
 function mapFeatureLabel(f){return `${localized(featureNameAt(f))} · ${featureOutlineCaption(f)}${f.properties.kind==='culture'?' · '+t('culturalRegion'):''}`;}
-function cachedPath(feature){const old=projectedPaths.get(feature);if(old?.revision===projectionRevision)return old.path;const value=path(feature.properties?.visualTreatment==='influence-sphere'?{type:'MultiLineString',coordinates:feature.properties.openBoundary}:feature);projectedPaths.set(feature,{revision:projectionRevision,path:value});return value;}
+function cachedPath(feature){const key=outlineGeometry(feature),old=projectedPaths.get(key);if(old?.revision===projectionRevision)return old.path;const value=path(feature.properties?.visualTreatment==='influence-sphere'?{type:'MultiLineString',coordinates:feature.properties.openBoundary}:feature);projectedPaths.set(key,{revision:projectionRevision,path:value});return value;}
 function featureMetrics(feature){let metrics=geometryMetrics.get(feature);if(!metrics){metrics={area:d3.geoArea(feature),anchor:featureLabelAnchor(feature,d3)};geometryMetrics.set(feature,metrics);}return metrics;}
+function referenceDialog(feature) {
+ const labels=mapNames(state.lang),p=feature.properties;
+ const nearby=records.filter(r=>d3.geoContains(feature,[r.location.lon,r.location.lat]));
+ const choices=readingChoices(rankRecords(nearby,state.year),[],8);
+ openDialog(`<p class="eyebrow">${labels.fixed}</p><h2>${esc(localized(featureNameAt(feature)))}</h2>
+ <p>${p.islandContext?labels.islands+'. '+t('contextNote'):labels.frozen}</p>
+ <p class="location-caption">${t('areaHistoryNote')}</p>
+ ${choices.length?`<h3>${labels.places} · ${nearby.length}</h3>${choices.map(r=>`<button class="elsewhere-card" data-action="open-dialog-story" data-id="${esc(r.id)}"><span><strong>${esc(localized(r.title))}</strong><small>${esc(formatPeriod(r,state.lang))}</small></span> ↗</button>`).join('')}`:''}
+ <h3>${t('readSources')}</h3><ol class="detail-sources">${(p.sources?.length?p.sources:contemporaryData.sources).map(s=>`<li>${sourceLink(s)}</li>`).join('')}</ol>`);
+}
+function drawFills(layer,features,palette,partial=false){
+ const fills=layer.selectAll('path').data(features,f=>f.properties.role==='division'?f.properties.id:f.properties.code||f.properties.polityId||f.properties.id)
+ .join(enter=>enter.append('path').attr('role','button')
+  .on('click',(event,f)=>{if(challenge)return;event.stopPropagation();selectTerritory(f);})
+  .on('keydown',(event,f)=>{if(!challenge&&(event.key==='Enter'||event.key===' ')){event.preventDefault();selectTerritory(f);}})
+  .on('focus',(event,f)=>{hoveredTerritoryId=f.properties.id;renderTerritoryLabels();})
+  .on('blur',()=>{hoveredTerritoryId='';renderTerritoryLabels();})
+  .on('mouseenter',(event,f)=>{if(!challenge){hoveredTerritoryId=f.properties.id;showTooltip(event,mapFeatureLabel(f));renderTerritoryLabels();}})
+  .on('mousemove',(event,f)=>{if(!challenge)showTooltip(event,mapFeatureLabel(f));})
+  .on('mouseleave',()=>{hoveredTerritoryId='';hideTooltip();renderTerritoryLabels();}));
+ fills.attr('class',f=>fillClass(f,state.year)).attr('data-id',f=>f.properties.id)
+  .attr('data-schematic',f=>f.properties.schematic?'true':null)
+  .attr('data-year',f=>featureSourceYear(f)??null).attr('data-selected-year',state.year)
+  .style('--map-colour',f=>f.properties.referenceOnly?palette.get(f.properties.id):null)
+  .attr('data-partial',partial?'true':null)
+  .attr('data-map-kind',f=>f.properties.referenceOnly?'reference':f.properties.islandContext?'island-reference':f.properties.schematic?'schematic':f.properties.contemporary?'contemporary':f.properties.kind==='culture'?'culture':featureSourceYear(f)===state.year?'historical':'context')
+  .each(function(f){writeOutline(this,f,projectionRevision,cachedPath);})
+  .attr('fill',f=>f.properties.claim?'url(#disputed-hatch)':palette.get(f.properties.id))
+  .attr('tabindex',challenge?-1:0).attr('aria-label',mapFeatureLabel);
+}
 function renderTerritories(){
  if(!territoryLayer)return;
  renderHistoricalLoadStatus();
  const coverage=currentCoverage(),snapshot=coverage.snapshot,isCurrent=coverage.mode==='contemporary';
  $('.map-stage').classList.toggle('show-dated-divisions',layers.regions&&layers.view==='history');
  const features=layers.territories?currentMapFeatures():[],palette=mapDisplayPalette(features,{scheme:'mineral'}),prev=coverage.mode==='historical'?previousSnapshot(snapshotData.snapshots,snapshot):null;
- territoryLayer.selectAll('path').data(features,f=>f.properties.role==='division'?f.properties.id:f.properties.code||f.properties.polityId||f.properties.id).join('path')
-  .attr('class',f=>'territory'+(f.properties.contemporary?' contemporary-territory':'')+(featureSourceYear(f)!==state.year?' context-territory':'')+(f.properties.kind==='culture'?' cultural-territory':'')+(f.properties.role==='division'?' dated-division':'')+(f.properties.claim?' historical-claim':'')+(f.properties.visualTreatment==='diffuse-schematic'?' diffuse-schematic':'')+(f.properties.visualTreatment==='historical-overlap'?' historical-overlap':'')+(f.properties.visualTreatment==='influence-sphere'?' influence-sphere':'')+(f.properties.polityId==='ayutthaya'&&f.properties.statusPhase?' earlier-outline-reference':''))
-  .attr('data-id',f=>f.properties.id).attr('data-schematic',f=>f.properties.schematic?'true':null).attr('data-year',f=>featureSourceYear(f)??null).attr('data-selected-year',state.year)
-  .attr('data-map-kind',f=>f.properties.schematic?'schematic':f.properties.contemporary?'contemporary':f.properties.kind==='culture'?'culture':featureSourceYear(f)===state.year?'historical':'context')
-  .attr('d',cachedPath).attr('fill',f=>f.properties.claim?'url(#disputed-hatch)':palette.get(f.properties.id)).attr('role','button')
-  .attr('tabindex',challenge?-1:0).attr('aria-label',mapFeatureLabel)
-  .on('click',(event,f)=>{if(challenge)return;event.stopPropagation();selectTerritory(f);})
-  .on('keydown',(event,f)=>{if(!challenge&&(event.key==='Enter'||event.key===' ')){event.preventDefault();selectTerritory(f);}})
-  .on('focus',(event,f)=>{hoveredTerritoryId=f.properties.id;renderTerritoryLabels();}).on('blur',()=>{hoveredTerritoryId='';renderTerritoryLabels();})
-  .on('mouseenter',(event,f)=>{if(!challenge){hoveredTerritoryId=f.properties.id;showTooltip(event,mapFeatureLabel(f));renderTerritoryLabels();}})
-  .on('mousemove',(event,f)=>{if(!challenge)showTooltip(event,mapFeatureLabel(f));}).on('mouseleave',()=>{hoveredTerritoryId='';hideTooltip();renderTerritoryLabels();});
+ const reference=layers.view==='reference'&&!challenge;
+ const partial=layers.territories&&!historicalLoader.ready(state.year);
+ paintedFeatures=reference?referencePlate:features;
+ updateMapControls($('.map-stage'),layers,state.lang);
+ drawFills(territoryLayer,features,palette,partial);
+ const modern=root.select('.modern-layer').attr('display',reference?null:'none');
+ if(reference)drawFills(modern,referencePlate,referencePalette);
  renderOccupationAreas(features);renderOccupationPlaces();
  root.select('.ghost-layer').selectAll('path').data(layers.territories&&layers.ghost&&prev&&historicalLoader.ready(state.year,{includeGhost:true})?snapshotFeatures(prev):[]).join('path')
   .attr('class','ghost-territory').attr('data-year',f=>f.properties.year).attr('d',cachedPath);
- const showDisputes=isCurrent&&layers.territories,eligibleDispute=f=>state.year===contemporaryData.reviewedYear||reviewedIntervalContains(f.properties?.contextValidity,state.year);
+ const showDisputes=reference||(isCurrent&&layers.territories),eligibleDispute=f=>reference||state.year===contemporaryData.reviewedYear||reviewedIntervalContains(f.properties?.contextValidity,state.year);
  root.select('.disputed-area-layer').selectAll('path').data(showDisputes?disputedAreas.features.filter(eligibleDispute):[]).join('path').attr('class','disputed-area').attr('d',cachedPath);
  root.select('.disputed-layer').selectAll('path').data(showDisputes?disputedLines.features.filter(eligibleDispute):[]).join('path')
   .attr('class','disputed-boundary').attr('d',cachedPath);
  renderInheritedGeography();
  root.select('.river-layer').attr('display',layers.rivers?null:'none');
- root.select('.modern-layer').attr('display',layers.modern&&!isCurrent?null:'none');
+
  let status='';
- if(layers.view==='reference'){status=`<strong>${state.lang==='zh'?'2022年现代地理参照':'Modern geography reference · 2022'}</strong><small>${state.lang==='zh'?'时间轴筛选历史条目，参照边界保持来源年代。':'The timeline filters stories; reference borders retain their source date.'}</small><button class="map-status-link" data-action="regions-browse">${state.lang==='zh'?'浏览州与省区':'Browse states & provinces'} ↗</button>`;}
+ if(layers.view==='reference'){status=`<strong>${state.lang==='zh'?'2022年现代地理参照':'Modern geography reference · 2022'}</strong><small>${mapNames(state.lang).frozen}</small><button class="map-status-link" data-action="map-evidence">${t('readSources')} ↗</button><button class="map-status-link" data-action="regions-browse">${state.lang==='zh'?'浏览州与省区':'Browse states & provinces'} ↗</button>`;}
  else if(!layers.territories){status=`<strong>${t('physical')}</strong><button class="map-status-link" data-action="layer-on" data-id="territories">${t('showShading')} ↗</button>`;}
  else if(!historicalLoader.ready(state.year)){status=`<strong>${esc(historicalLoadMessage(state.year))}</strong>`;}
  else if(coverage.mode==='country-period'){
-  const supplements=features.filter(f=>f.properties.countryPeriodSupplement===true).length;
+  const supplements=features.filter(f=>f.properties.countryPeriodSupplement===true&&!f.properties.islandContext).length;
   status=`<strong>◎ ${cshapesReadout(state.year,state.lang)}</strong><small>${features.filter(f=>f.properties.role!=='division'&&!f.properties.countryPeriodSupplement).length} ${state.lang==='zh'?'个全球来源单元；美加行政区另列 · 非战线图':'global source units; US/Canada administrative units listed separately · not military control'}${supplements?(state.lang==='zh'?` · 另有${supplements}个有日期的区域参照`:` · plus ${supplements} dated regional references`):''}</small><button class="map-status-link" data-action="map-evidence">${t('contextEvidence')} ↗</button>`;
  }
  else if(isCurrent){
@@ -556,7 +603,7 @@ function renderTerritories(){
  }
  const chinaPhase=chinaPhaseAt(chinaContextIndex,state.year),chinaShapes=features.filter(f=>f.properties.schematic);
  if(chinaShapes.length&&chinaPhase)status+=`<small class="schematic-caption">${state.lang==='zh'?'中国分期参考示意':'China reference schematic'} · ${formatPeriod(chinaPhase.phase,state.lang)} · ${state.lang==='zh'?'沿用来源，边界未独立核实':'inherited, borders not independently verified'}</small>`;
- if(layers.modern&&!isCurrent)status+=`<small class="orientation-note">${t('modernOverlay')}</small>`;
+ if(layers.modern&&layers.view!=='reference'&&!isCurrent)status+=`<small class="orientation-note">${t('modernOverlay')}</small>`;
  if(layers.territories&&!layers.labels)status+=`<button class="map-status-link" data-action="layer-on" data-id="labels">${t('showNames')} ↗</button>`;
 
  const openReadout=$('#map-snapshot .map-evidence-readout')?.open||false,oldWarPanel=$('#map-snapshot details.occupation-key'),warPanelOpen=oldWarPanel?oldWarPanel.open:!matchMedia('(max-width:700px)').matches;
@@ -564,8 +611,10 @@ function renderTerritories(){
  const datedCodes=americasLoader?.covered(state.year)||new Set(),expectedCodes=americasLoader?.expected(state.year)||new Set();
  if(layers.view==='history'&&datedCodes.size)status+=`<small class="americas-date-note">${state.lang==='zh'?'美国／加拿大：有年代的行政单元，按年末选取；含竞争主张，不代表完整占领或原住民族疆域。':'US/Canada: dated administrative units sampled at year-end; includes recorded claims, not uniform occupation or Indigenous sovereignty.'}</small><small>${[...datedCodes].map(code=>`${code}: ${americasIndex.sources[code].title}`).join(' · ')}</small>`;
  const americasNotice=layers.view==='history'&&expectedCodes.size&&!americasLoader.ready(state.year)?(americasFailures.has(state.year)?`<div class="map-load-notice" role="status">${state.lang==='zh'?'有年代的美加边界暂不可用；保留全球参照。':'Dated US/Canada boundaries are unavailable; global references remain where available.'} <button class="map-status-link" data-action="retry-americas">${state.lang==='zh'?'重试':'Retry'}</button></div>`:`<div class="map-load-notice" role="status">${state.lang==='zh'?'正在加载有年代的美加边界；暂用全球参照。':'Loading dated US/Canada boundaries; global references remain meanwhile.'}</div>`):'';
- const historicalLabel=layers.view==='reference'?(state.lang==='zh'?'现代地理参照 · 2022年':'Modern geography reference · 2022'):!layers.territories?t('physical'):!historicalLoader.ready(state.year)?historicalLoadMessage(state.year):datedCodes.size?(state.lang==='zh'?'历史政区参照 · ':'Historical administrative context · ')+formatYear(state.year,state.lang):coverage.mode==='country-period'?cshapesReadout(state.year,state.lang):coverage.mode==='context'?`${t('outlineDates')}: ${sourceRange}`:isCurrent?`${t('contemporary')} · ${contemporaryData.geometryVintage}`:snapshot?`${t('snapshot')} · ${formatYear(snapshot.year,state.lang)}`:t('gapTitle');
+ const historicalLabel=layers.view==='reference'?(state.lang==='zh'?`2022 年边界参照 · ${referencePlate.length} 个地区`:`2022 boundaries · ${referencePlate.length} areas`):!layers.territories?t('physical'):!historicalLoader.ready(state.year)?historicalLoadMessage(state.year):coverage.mode==='country-period'?(state.lang==='zh'?state.year+'年末 · CShapes 边界':'31 Dec '+state.year+' · CShapes boundaries'):datedCodes.size?(state.lang==='zh'?'历史政区参照 · ':'Historical administrative context · ')+formatYear(state.year,state.lang):coverage.mode==='context'?`${t('outlineDates')}: ${sourceRange}`:isCurrent?`${t('contemporary')} · ${contemporaryData.geometryVintage}`:snapshot?`${t('snapshot')} · ${formatYear(snapshot.year,state.lang)}`:t('gapTitle');
  $('#map-snapshot').innerHTML=`<details class="map-evidence-readout" ${openReadout?'open':''}><summary><span>${esc(historicalLabel)}</span>${layers.regions&&!warFocusActive?`<span class="readout-modern">${layers.view==='history'&&datedCodes.size?(state.lang==='zh'?'美加有年代的内部区划；其他地区为2022年参照':'Dated US/Canada divisions · other regions use 2022 reference'):(state.lang==='zh'?'州与省区 · 2022年现代参照，放大显示':'States & provinces · modern 2022 reference at zoom')}</span>`:''}</summary><div class="readout-details">${status}</div></details>${americasNotice}${earlyChinaGuide&&state.year<=-222&&state.year>=-3000?earlyChinaButton():''}`;
+ const islandCount=features.filter(f=>f.properties.islandContext).length;
+ if(islandCount)$('#map-snapshot summary').insertAdjacentHTML('beforeend',`<span class="island-note">${mapNames(state.lang).islands} · ${islandCount}</span>`);
  if(layers.view==='history'&&datedCodes.size){const parents=americasParentLabels(americasLoader.peek(state.year),d3.geoArea);$('#map-snapshot').insertAdjacentHTML('beforeend',`<div class="map-parent-key" aria-label="${state.lang==='zh'?'来源行政分组色标':'Source administrative grouping colors'}">${parents.map(f=>`<span><i style="background:${palette.get(features.find(unit=>unit.properties.parent===f.properties.parent)?.properties.id)||mapDisplayPalette([f],{scheme:'mineral'}).get(f.properties.id)}"></i>${esc(localized(f.properties.name))}</span>`).join('')}</div>`);}
  if(occupationVisible()&&wartimeContextsAt(wartimeData,state.year).length){
   const refs=wartimeCountryReferences(wartimeData,state.year,features,cshapesData?.features),places=wartimePlaces(wartimeData,state.year),authorities=[...new Set(refs.map(ref=>ref.record.authority))],names={germany:['German','德国'],axis:['Divided Axis','轴心国分区'],'western-allies':['Western Allies','西方盟军'],soviet:['Soviet','苏联'],japan:['Japanese','日本']},zh=state.lang==='zh';
@@ -581,13 +630,22 @@ function renderTerritories(){
  }
  $('#map-snapshot').classList.toggle('coverage-gap',coverage.mode==='gap'&&layers.territories);
  $('#territory-legend').hidden=!features.length||!!challenge;
+ if(layers.territories&&!challenge&&historicalLoader.ready(state.year)&&features.length===0){
+  $('#map-snapshot .map-evidence-readout summary span').textContent=mapNames(state.lang).empty;
+ }
  if(coverage.mode==='country-period'){
-  const supplements=features.filter(f=>f.properties.countryPeriodSupplement===true).length;
+  const supplements=features.filter(f=>f.properties.countryPeriodSupplement===true&&!f.properties.islandContext).length;
   $('#territory-legend').innerHTML=`<div class="legend-heading"><span>${state.lang==='zh'?'有年代的地图单元':'DATED MAP UNITS'}</span><button class="legend-toggle" data-action="legend-toggle" aria-expanded="${$('#territory-legend').classList.contains('legend-expanded')}" aria-label="${state.lang==='zh'?'展开或收起图例':'Expand or collapse legend'}">${features.length} ⌄</button></div><p>${state.lang==='zh'?'全球CShapes参照；美加另用Newberry／NRCan有年代行政单元。':'Global CShapes reference with dated Newberry / NRCan administrative units in the US and Canada.'}${supplements?(state.lang==='zh'?` 另有${supplements}个区域参照，保留各自来源年份。`:` Plus ${supplements} regional references retaining their source dates.`):''}</p><button class="country-directory-link" data-action="map-evidence">${state.lang==='zh'?'浏览当年地图单元':'Browse units at this year'} ↗</button>`;
  }else if(isCurrent){
   $('#territory-legend').innerHTML=`<div class="legend-heading"><span>${t('contemporary')}</span><button class="legend-toggle" data-action="legend-toggle" aria-expanded="${$('#territory-legend').classList.contains('legend-expanded')}" aria-label="${t('countries')}">${features.length} ⌄</button></div><p>${t('contemporaryNote')}</p><button class="country-directory-link" data-action="countries">${t('countries')} ↗</button>`;
  }else{
   $('#territory-legend').innerHTML=`<div class="legend-heading"><span>${t('mapEntities')}</span><button class="legend-toggle" data-action="legend-toggle" aria-expanded="${$('#territory-legend').classList.contains('legend-expanded')}" aria-label="${state.lang==='zh'?'展开或收起疆域图例':'Expand or collapse territory legend'}">${features.length} ⌄</button></div>`+features.map(f=>`<button data-action="territory" data-id="${f.properties.id}"><i class="legend-swatch ${f.properties.kind==='culture'?'cultural-swatch':''} ${f.properties.visualTreatment==='influence-sphere'?'influence-swatch':''}" style="background:${palette.get(f.properties.id)}"></i>${esc(localized(featureNameAt(f)))}</button>`).join('')+`<p>${t('neutralLand')}</p>`;
+ }
+ if(features.length&&!challenge){
+  const key=document.createElement('p');
+  key.className='fill-guide';key.textContent=mapNames(state.lang).scope;
+  if(islandCount)key.textContent+=' '+mapNames(state.lang).islands+' · '+islandCount;
+  $('#territory-legend .legend-heading')?.after(key);
  }
  renderChinaMapDetail();
 }
@@ -617,21 +675,24 @@ function showOccupationDetail(id){
 }
 function renderTerritoryLabels(){
  if(!territoryLabelLayer)return;
- const k=transform.k||1,features=layers.territories&&layers.labels&&historicalLoader.ready(state.year)&&!challenge?[...currentMapFeatures().filter(f=>f.properties.role!=='division'&&!f.properties.hideMapLabel),...americasParentLabels(americasLoader?.peek(state.year)||[],d3.geoArea)]:[],boxes=[...markerObstacles];
+ const k=transform.k||1,features=layers.labels&&!challenge?[...paintedFeatures.filter(f=>f.properties.role!=='division'&&!f.properties.hideMapLabel),...(layers.territories?americasParentLabels(americasLoader?.peek(state.year)||[],d3.geoArea):[])]:[],boxes=[...markerObstacles];
  const routeStopsForLabels=route?routeStops(route):selected?.milestones?.length?personStops(selected):[],activeStop=route?routeIndex:personIndex;
  for(const [i,s] of routeStopsForLabels.entries()){
   const [x,y]=transform.apply(projection([s.lon,s.lat]));boxes.push({x:x-11,y:y-11,w:22,h:22,routeStopId:s.id});
   if(i===activeStop&&layers.labels){const name=localized(s.label);boxes.push({x:x+12,y:y-9,w:Math.min(26,name.length)*(state.lang==='zh'?10:5.6),h:18});}
  }
- if(selected&&layers.labels){const [sx,sy]=transform.apply(projection([selected.location.lon,selected.location.lat])),name=shortTitle(selected);boxes.push({x:sx+9,y:sy-10,w:Math.min(23,name.length)*(state.lang==='zh'?10:5.5),h:18});}
+ if(layers.markers&&selected&&layers.labels){const [sx,sy]=transform.apply(projection([selected.location.lon,selected.location.lat])),name=shortTitle(selected);boxes.push({x:sx+9,y:sy-10,w:Math.min(23,name.length)*(state.lang==='zh'?10:5.5),h:18});}
  const labels=features.map(f=>{const m=featureMetrics(f),point=m.anchor?projection(m.anchor):null,priority=f.properties.id===territorySelection?.properties.id||f.properties.id===hoveredTerritoryId;return {f,point,area:m.area,priority};})
   .filter(d=>d.point?.every(Number.isFinite)).sort((a,b)=>Number(b.priority)-Number(a.priority)||b.area-a.area);
  const accepted=[];
  for(const d of labels){
   const name=localized(featureNameAt(d.f));
-  const [sx,sy]=transform.apply(d.point),font=d.priority?13:d.area>.08?12:10.5,w=Math.min(180,name.length*(state.lang==='zh'?font:font*.52)),b={x:sx-w/2,y:sy-9,w,h:18};
+  const compact=width<550&&k<1.5;
+  const [sx,sy]=transform.apply(d.point),font=d.priority?13:compact?10:d.area>.08?12:10.5;
+  const w=labelWidth(name,font),b={x:sx-w/2,y:sy-12,w,h:17};
   if(sx<-20||sx>width+20||sy<0||sy>height)continue;
-  if(!d.priority&&((width<550&&k<1.5)||d.area*Math.pow(projection.scale()*k,2)<(features.length<30?15:75)||boxes.some(a=>b.x<a.x+a.w+4&&b.x+b.w+4>a.x&&b.y<a.y+a.h&&b.y+b.h>a.y)))continue;
+  if(!d.priority&&((compact&&(layers.markers||w>width*.24))||b.x<2||b.x+w>width-2||
+    d.area*Math.pow(projection.scale()*k,2)<(compact?460:features.length<30?15:75)||boxes.some(a=>b.x<a.x+a.w+4&&b.x+b.w+4>a.x&&b.y<a.y+a.h&&b.y+b.h>a.y)))continue;
   boxes.push(b);accepted.push({...d,name,font});
  }
  territoryLabelBoxes=boxes;
@@ -668,7 +729,7 @@ function renderPairPins(){
  return [...boxes,...points.map(p=>({x:p.x-7,y:p.y-7,w:14,h:14}))];
 }
 function renderMarkers(){
- if(!markerLayer)return;const k=transform.k||1,groups=[],source=challenge||warMapActive||!layers.markers?[]:visible.filter(r=>!featuredPair?.sides.some(s=>s.id===r.id));if(!warMapActive&&selected&&!source.some(r=>r.id===selected.id)&&!challenge)source.unshift(selected);
+ if(!markerLayer)return;const k=transform.k||1,groups=[],source=challenge||warMapActive||!layers.markers?[]:visible.filter(r=>!featuredPair?.sides.some(s=>s.id===r.id));if(layers.markers&&!warMapActive&&selected&&!source.some(r=>r.id===selected.id)&&!challenge)source.unshift(selected);
  for(const r of source){const [x,y]=projection([r.location.lon,r.location.lat]);if(!Number.isFinite(x)||!Number.isFinite(y))continue;const match=groups.find(g=>Math.hypot(g.x-x,g.y-y)*k<(width<600&&k<5?32:22)&&!g.records.some(q=>q.id===state.entry)&&r.id!==state.entry);if(match)match.records.push(r);else groups.push({x,y,records:[r]});}
  markerObstacles=groups.map(g=>{const [x,y]=transform.apply([g.x,g.y]),radius=g.records.length>1?12:7;return {x:x-radius,y:y-radius,w:radius*2,h:radius*2};});
  const pinBoxes=renderPairPins();
@@ -701,7 +762,7 @@ function renderLayerMenu(){
  $('#layer-menu').innerHTML=`<div class="map-view-heading"><h3>${label('Map view','地图视图')}</h3><button class="map-view-close" data-action="close-map-view" aria-label="${label('Close map view','关闭地图视图')}">×</button></div><div class="map-view-content"><div class="map-view-switch" role="group" aria-label="${label('Map purpose','地图用途')}"><button data-action="map-view" data-id="history" aria-pressed="${layers.view==='history'}">${label('History','历史')}</button><button data-action="map-view" data-id="reference" aria-pressed="${layers.view==='reference'}">${label('Modern geography','现代地理')}</button></div><p class="map-view-scope">${layers.view==='history'?label('Dated political outlines. Coverage varies by place and year.','有年代依据的政区轮廓；覆盖随地点与年份而异。'):label('2022 reference boundaries. The timeline filters stories, not these borders.','2022年参照边界。时间轴筛选历史条目，不改变这些边界。')}</p><div class="map-view-options">${toggle('regions',layers.view==='history'?'Internal divisions · source dates vary':'States & provinces · 2022',layers.view==='history'?'内部区划 · 来源年代各异':'州与省区 · 2022年')}${toggle('markers','History markers','历史地点标记')}${toggle('labels','Map names','地图名称')}${toggle('rivers','Major rivers','主要河流')}</div><details class="map-extra-detail" ${advancedOpen?'open':''}><summary>${label('Historical detail','历史细节')}</summary>${toggle('occupations','Wartime occupation context','战时占领背景')}${toggle('waterways','China source waterways · at zoom','中国来源水系 · 放大显示')}${toggle('corridors','Walls, canals & corridors · schematic','长城、运河与通道 · 示意')}${toggle('ghost','Previous dated snapshot','上一有据快照')}<p>${label('These inherited source windows and schematic lines are not complete surveys of historical control or travel.','这些继承的展示时段与示意线并非历史控制范围或行程的完整测绘。')}</p></details></div><div class="map-view-links">${layers.view==='history'&&americasLoader.covered(state.year).size?`<small>${label('Dated US/Canada · elsewhere 2022 divisions','美加按历史来源；其他地区区划为2022年')}</small>`:''}<button class="text-button" data-action="regions-browse">${label('Browse states & provinces','浏览州与省区')} ↗</button><button class="text-button" data-action="map-evidence">${label('Dates & sources','年代与来源')} ↗</button></div>`;
 }
 
-function selectTerritory(feature){stopPlayback();if(feature.properties.contemporary){if(currentCoverage().mode!=='contemporary')state.year=contemporaryData.reviewedYear;state.mode='year';state.query='';state.region='all';state.theme='all';state.savedOnly=false;kind='all';}clearPaths();clearSelection();territorySelection=feature;render();const c=featureMetrics(feature).anchor||d3.geoCentroid(feature);focusLocation({lon:c[0],lat:c[1]},2);$('.reading-pane').scrollTop=0;$('#detail h2')?.focus({preventScroll:true});if(matchMedia('(max-width:900px)').matches)$('.reading-pane').scrollIntoView({block:'start',behavior:'instant'});}
+function selectTerritory(feature){stopPlayback();if(feature.properties.referenceOnly||feature.properties.islandContext){referenceDialog(feature);return;}if(feature.properties.contemporary){if(currentCoverage().mode!=='contemporary')state.year=contemporaryData.reviewedYear;state.mode='year';state.query='';state.region='all';state.theme='all';state.savedOnly=false;kind='all';}clearPaths();clearSelection();territorySelection=feature;render();const c=featureMetrics(feature).anchor||d3.geoCentroid(feature);focusLocation({lon:c[0],lat:c[1]},2);$('.reading-pane').scrollTop=0;$('#detail h2')?.focus({preventScroll:true});if(matchMedia('(max-width:900px)').matches)$('.reading-pane').scrollIntoView({block:'start',behavior:'instant'});}
 function datedDivisionDetail(feature){
  const p=feature.properties,zh=state.lang==='zh',related=records.filter(r=>d3.geoContains(feature,[r.location.lon,r.location.lat])).sort((a,b)=>a.start-b.start),source=americasIndex.sources[p.countryReference];
  return `<div class="detail-region">${zh?'有年代的行政参照':'Dated administrative reference'}</div><h2 tabindex="-1">${esc(localized(p.name))}</h2><p class="detail-period">${formatYear(state.year,state.lang)} · ${zh?'年末参照':'year-end reference'}<br>${zh?'来源阶段':'Source stage'}: ${formatPeriod(p,state.lang)}</p><p class="detail-body">${esc(localized(p.note))}</p><div class="detail-note"><strong>${zh?'原资料分类':'Source classification'}</strong>${esc(p.sourceType)}<br>${zh?'原名称':'Source name'}: ${esc(p.sourceName)}<br>${zh?'原资料日期':'Source dates'}: ${esc(p.sourcePeriod.start)} – ${esc(p.sourcePeriod.end)}</div>${p.sourceStartKey&&p.sourceStartKey!==p.effectiveStartKey?`<p class="collection-note">${zh?'购地条约签署于1853年，但此处按1854年批准交换后解释移交。':'The purchase treaty was signed in 1853; the transfer interpretation starts after the 1854 ratification exchange.'}</p>`:''}<section class="detail-section"><h3>${zh?'关联历史 · 代表地点':'Related history · representative places'} · ${related.length}</h3><p class="location-caption">${zh?'按条目代表点与此来源轮廓关联，不证明条目年代的管辖或持续居住。':'Links use entry representative points within this source outline; they do not establish jurisdiction or continuous residence at each entry’s date.'}</p>${related.slice(0,30).map(r=>`<button class="elsewhere-card" data-action="select" data-id="${r.id}"><span><strong>${esc(localized(r.title))}</strong><small>${formatPeriod(r,state.lang)}</small></span>↗</button>`).join('')}</section><section class="detail-section"><h3>${t('readSources')}</h3><ol class="detail-sources"><li>${sourceLink(source)}</li></ol><p class="location-caption">${esc(source.license)}<br>${p.sourceCitation?esc(p.sourceCitation):''}</p><a href="${esc(source.licenseURL)}" target="_blank" rel="noopener noreferrer">${zh?'许可与署名':'License and attribution'} ↗</a></section>`;
@@ -910,6 +971,7 @@ async function shareView(){updateURL();const url=location.href;try{await navigat
 function filterChanged(){stopPlayback();clearPaths();pendingHistoricalCountry=null;territorySelection=null;placeSelection=null;if(state.entry&&!filterRecords(records,state,notebook.saved).some(r=>r.id===state.entry))state.entry='';if(state.entry&&kind!=='all'&&inferKind(byId(state.entry))!==kind)state.entry='';render();}
 function positionReadingControls(){const strip=$('#journey-strip');const pane=$('.reading-pane');if(compactViewportQuery.matches||isPersonPath()){if(strip.parentElement!==pane)pane.prepend(strip);}else if(strip.parentElement!==$('.map-stage'))$('.map-stage').insertBefore(strip,$('#challenge-panel'));}
 function wireEvents(){
+ compactSearch.addEventListener?.('change',updateSearchHint);
  for(const type of ['pointerover','pointerout','focusin','focusout'])$('#reading-start').addEventListener(type,event=>{
   const side=event.target.closest('.pair-side');if(side&&(!event.relatedTarget||!side.contains(event.relatedTarget)))markSide(type.endsWith('out')?null:side.dataset.side);
  });
@@ -926,7 +988,7 @@ function wireEvents(){
   event.stopPropagation();
   closeStoryBrowser();
  });
- $('#stories-dialog').addEventListener('close',()=>{$('#toolbar-controls-slot').append($('#explorer-controls'));if(storyBrowserSelection)$('#detail h2')?.focus({preventScroll:true});else $('#browse-stories').focus({preventScroll:true});storyBrowserSelection=false;});
+ $('#stories-dialog').addEventListener('close',()=>{if($('#stories-dialog').open)return;$('#stories').replaceChildren();$('#toolbar-controls-slot').append($('#explorer-controls'));if(storyBrowserSelection)$('#detail h2')?.focus({preventScroll:true});else $('#browse-stories').focus({preventScroll:true});storyBrowserSelection=false;});
  $('#compact-focus').addEventListener('change',e=>{compactFocus=e.target.value;renderCompactChronology();});
  $('#compact-region').addEventListener('change',e=>{compactRegion=e.target.value;if(!periodTracks.some(t=>t.id===compactFocus&&(compactRegion==='across'||t.region===compactRegion)))compactFocus='';renderCompactChronology();});$('#compact-window').addEventListener('change',e=>{compactSpan=Number(e.target.value);renderCompactChronology();$('#compact-window').focus({preventScroll:true});});
  searchInteraction=installSearchInteractions({input:$('#search'),submit:$('#search-submit'),onQuery:query=>{if(state.query===query)return;state.query=query;if(query)state.mode='all';filterChanged();},onBrowse:openStoryBrowser});
@@ -962,7 +1024,14 @@ function wireEvents(){
  }
  case 'compact-story':selectStory(id,{focus:false});break;
  case 'close-map-view':$('#layer-menu').hidden=true;$('#layer-menu-button').setAttribute('aria-expanded','false');$('#layer-menu-button').focus();break;
- case 'map-view':layers=selectMapView(layers,id);persistLayers();renderLayerMenu();render();break;
+ case 'map-pins':layers.markers=!layers.markers;persistLayers();renderLayerMenu();render();break;
+ case 'map-view':{
+  const inMenu=!!button.closest('#layer-menu');
+  if(layers.view!==id&&territorySelection)clearSelection();
+  hideTooltip();hoveredTerritoryId='';layers=selectMapView(layers,id);persistLayers();renderLayerMenu();render();
+  if(inMenu)$('#layer-menu [aria-pressed="true"]')?.focus({preventScroll:true});
+  break;
+ }
  case 'retry-americas':americasFailures.delete(state.year);render();break;
  case 'occupation-year':{const year=Number(button.dataset.year);setYear(year);if(warMapActive&&matchMedia('(max-width:700px)').matches){const panel=$('.occupation-key');if(panel){panel.open=false;panel.querySelector('summary')?.focus({preventScroll:true});}break;}document.querySelector(`[data-action="occupation-year"][data-year="${year}"]`)?.focus({preventScroll:true});break;}
  case 'occupation-focus':if(['europe','east-asia','southeast-asia','north-africa','pacific'].includes(id)){warFocusActive=layers.regions;render();if(id==='north-africa')focusLocation({lon:20,lat:30},3,true);else if(id==='pacific')focusLocation({lon:-159,lat:23},2.8,true);else focusRegion(id);if(matchMedia('(max-width:700px)').matches){const panel=$('.occupation-key');if(panel){panel.open=false;panel.querySelector('summary')?.focus({preventScroll:true});}}else document.querySelector(`[data-action="occupation-focus"][data-id="${id}"]`)?.focus({preventScroll:true});}break;
@@ -1170,7 +1239,7 @@ function contentCoverageHTML(){
  const rows=expansionCoverage(expansionRecords,expansionManifest.workstreams||[]);
  return `<h3>${state.lang==='zh'?'历史水系与通道':'Historical waterways and corridors'}</h3><p>${esc(localized(chinaWaterways.note))}</p><p><a href="${esc(chinaWaterways.source.url)}" target="_blank" rel="noopener noreferrer">${t('viewSource')}</a></p><h3>${t('expansionCoverage')}</h3><p>${t('expansionCoverageNote')}</p><div class="content-coverage">${rows.map(r=>`<button class="elsewhere-card" data-action="open-course" data-id="course-expansion-${r.id.toLowerCase()}"><span><strong>${esc(localized(r.title))}</strong><small>${r.records} ${t('records')} · ${r.biographies} ${t('people')}</small></span>↗</button>`).join('')}</div>`;
 }
-async function loadJSON(file){const url=new URL(file,location.href);url.searchParams.set('atlas',url.pathname.includes('/source-notes-zh-')?'0.18.2-source-zh':url.pathname.endsWith('/map-snapshots.json')||url.pathname.endsWith('/china-context-index-v7.json')?'0.18.2-china-references':url.pathname.includes('/wartime-occupation-')?'0.15.0-wartime-1':'0.23.0-biographies-stories');const response=await fetch(url);if(!response.ok)throw new Error(`A local atlas file could not load: ${file}`);return response.json();}
+async function loadJSON(file){const url=new URL(file,location.href);url.searchParams.set('atlas',url.pathname.endsWith('/historical-layer-index.json')?'2026-12-map':url.pathname.includes('/source-notes-zh-')?'0.18.2-source-zh':url.pathname.endsWith('/map-snapshots.json')||url.pathname.endsWith('/china-context-index-v7.json')?'0.18.2-china-references':url.pathname.includes('/wartime-occupation-')?'0.15.0-wartime-1':'0.23.0-biographies-stories');const response=await fetch(url);if(!response.ok)throw new Error(`A local atlas file could not load: ${file}`);return response.json();}
 let chineseSourceNotesPromise;
 async function ensureChineseSourceNotes(){
  if(!chineseSourceNotesPromise)chineseSourceNotesPromise=(async()=>{try{const manifest=await loadJSON('./data/source-notes-zh-manifest.json');const chunks=await Promise.all(manifest.files.map(file=>loadJSON('./data/'+file.path)));installSourceNoteTranslations(chunks);return true;}catch(error){console.warn('Chinese source descriptions could not load:',error);chineseSourceNotesPromise=null;return false;}})();
@@ -1200,11 +1269,13 @@ async function init(){try{
  const countryLayers=contemporaryData.layers.filter(layer=>layer.role==='countries'||layer.file.startsWith('contemporary-world'));
  const countryCollections=await Promise.all(countryLayers.map(layer=>loadJSON('./data/'+layer.file)));
  territories={type:'FeatureCollection',features:[]};
- historicalLoader=createHistoricalLayerLoader(historicalLayerIndex,snapshotData.snapshots,async file=>normalizeMapCollection(await loadJSON('./data/'+file),d3.geoArea));
+ historicalLoader=createHistoricalLayerLoader(historicalLayerIndex,snapshotData.snapshots,async file=>normalizeMapCollection(await loadJSON('./data/'+file),d3.geoArea),{display:true,onLayer:refreshAvailableLayer});
  contemporary={type:'FeatureCollection',features:countryCollections.flatMap(collection=>normalizeMapCollection(collection,d3.geoArea).features)};
  const palette=['#b6c5a6','#b6c8bd','#c5ba96','#a7bdbe','#d0b6a3','#b9b4c2','#bac09e','#a6beb1','#c5b99f'];
  contemporary={type:'FeatureCollection',features:contemporary.features.map(f=>({...f,properties:{...f.properties,contemporary:true,sourceYear:contemporaryData.geometryVintage,year:contemporaryData.reviewedYear,color:f.properties.category==='disputed'?'#b6ada1':palette[Array.from(f.properties.code).reduce((n,c)=>n+c.charCodeAt(0),0)%palette.length]}}))};
  land=normalizeMapCollection(land,d3.geoArea);disputedAreas=normalizeMapCollection(disputedAreas,d3.geoArea);countries=contemporary;
+ referencePlate=referenceAreas(countries.features,contemporaryData.geometryVintage);
+ referencePalette=mapDisplayPalette(referencePlate,{scheme:'mineral'});
  const placeLabels=expansionManifest.placeLabelsFile?await loadJSON('./data/'+expansionManifest.placeLabelsFile):{items:[]};
  const summaryEdits=expansionManifest.summaryEditsFile?await loadJSON('./data/'+expansionManifest.summaryEditsFile):{items:[]};
  const chronologyEdits=expansionManifest.chronologyEditsFile?await loadJSON('./data/'+expansionManifest.chronologyEditsFile):{items:[]};
@@ -1229,6 +1300,7 @@ async function init(){try{
  if(territorySelection?.properties.contemporary)layers=selectMapView(layers,'history');
  applyLanguage();regionalExplorer=createRegionalExplorer({historyAdditionFile:expansionManifest.regionalHistoryFile,records,getState:()=>state,getRoot:()=>root,getProjection:()=>projection,getTransform:()=>transform,getViewport:()=>({width,height}),getLabelObstacles:()=>markerObstacles,labelsEnabled:()=>layers.labels,getHistoricalDivisions:()=>layers.view==='history'&&layers.territories?americasLoader.peek(state.year):[],excludeModernCountries:()=>layers.view==='history'&&layers.territories?americasLoader.covered(state.year):new Set(),isChallenge:()=>!!challenge,enabled:()=>layers.regions&&!warFocusActive,setEnabled:value=>{layers.regions=value;try{localStorage.setItem('world-history-atlas-layers-v2',JSON.stringify(layers));}catch{}renderLayerMenu();},loadJSON,openDialog,closeDialog,focusLocation:(location,scale)=>focusLocation(location,scale,true),prepareMap:()=>{stopPlayback();clearPaths();clearSelection();state.region='all';state.query='';state.theme='all';state.savedOnly=false;kind='all';render();},onNavigate:updateURL,cachedPath,esc,sourceLink,formatPeriod,showTooltip,hideTooltip});
  initializeMap();wireEvents();render();
+ document.fonts?.ready.then(()=>{if(markerLayer?.node()?.isConnected)renderMarkers();});
  for(const element of document.querySelectorAll('body > [inert], .masthead > [inert]'))element.inert=false;
  $('#atlas-load-status').hidden=true;
  exposeAPI();if(selected||route||territorySelection||placeSelection)focusCurrentSelection();restoreViewContext(initialNavigationContext);updateURL();lastRestorationKey=navigationKey();

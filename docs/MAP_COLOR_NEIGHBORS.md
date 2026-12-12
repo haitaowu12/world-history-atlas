@@ -1,5 +1,7 @@
 # Neighboring political colors · 0.15 display patch
 
+> The [December update](MAP_CONTINUITY_2026_12_12.md) replaces the per-view assignment described here with stable colours across dates. The original proximity rule and explicit groupings still apply.
+
 26 October 2026. Requested behavior: nearby countries and political regions should have distinguishable fills unless a shared shade has a specific display meaning.
 
 ## Correction

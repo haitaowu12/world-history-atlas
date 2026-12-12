@@ -2,6 +2,8 @@
 
 **World History Atlas · 12 December 2026 · Development review**
 
+For the subsequent map changes, see [territory colours, coverage and phone layouts](MAP_CONTINUITY_2026_12_12.md).
+
 A family opens the map at 1200 CE. In the [starting version](https://github.com/haitaowu12/world-history-atlas/tree/5654bf391fc576d70aea123888627ca3a4cf2bd9), all five suggestions cover states. There are 44 other entries on the map that year. This version starts with a question about getting food into a city. A scroll and a landscape give the reader two different kinds of evidence to investigate.
 
 ![The revised opening view with Song markets and Cahokia pinned on the map](images/atlas-pairs.png)

@@ -7,9 +7,9 @@
   "license": "MIT",
   "scripts": {
     "build:content": "node scripts/build-content-expansion-v19.mjs",
-    "test": "node --test --experimental-test-isolation=none tests/*.test.mjs",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
     "validate": "node scripts/validate.mjs",
-    "check": "node scripts/validate.mjs && node scripts/build-historical-layer-index.mjs --check && node --test --experimental-test-isolation=none tests/*.test.mjs",
+    "check": "node scripts/validate.mjs && node scripts/build-historical-layer-index.mjs --check && node scripts/build-map-palette.mjs --check && npm test",
     "serve": "python3 scripts/serve.py",
     "build:regions": "node scripts/build-regional-reference.mjs",
     "publish:pages": "npm run check && python3 scripts/publish-pages.py",
@@ -17,6 +17,8 @@
     "check:visual-target": "node scripts/build-content-expansion-v19.mjs --require-target",
     "build:map-index": "node scripts/build-historical-layer-index.mjs",
     "check:map-index": "node scripts/build-historical-layer-index.mjs --check",
+    "build:palette": "node scripts/build-map-palette.mjs",
+    "check:cartography": "node scripts/browser-cartography.mjs",
     "check:runtime": "node scripts/runtime-smoke.mjs"
   },
   "engines": {

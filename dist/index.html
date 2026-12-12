@@ -16,13 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/favicon.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=33"><link rel="stylesheet" href="./period-tracks.css?v=3">
   <link rel="stylesheet" href="./refinements.css?v=20">
-  <script defer src="./assets/d3.v7.9.0.min.js"></script><script type="module" src="./app.mjs?v=131"></script>
+  <script defer src="./assets/d3.v7.9.0.min.js"></script><script type="module" src="./app.mjs?v=132"></script>
   <link rel="stylesheet" href="./reading.css?v=1">
   <link rel="stylesheet" href="./polish.css?v=1"><link rel="stylesheet" href="./theme.css?v=32">
   <link rel="stylesheet" href="./history-media.css?v=5">
   <link rel="stylesheet" href="./timeline-playback.css?v=1">
   <link rel="stylesheet" href="./era-challenge.css?v=1">
-  <link rel="stylesheet" href="./atlas.css?v=1">
+  <link rel="stylesheet" href="./atlas.css?v=2">
 </head>
 <body>
 <a class="skip" href="#stories" inert>Skip to historical entries</a>
@@ -36,7 +36,8 @@
 <main id="app" class="workspace" inert>
 
   <section class="map-stage" aria-label="World history map">
-    <div class="map-header"><form id="year-form" class="year-form"><label class="sr-only" for="year-input" data-i18n="travelTo">Travel to year</label><input id="year-input" type="number" min="1" max="2026" value="1200" aria-label="Year"><select id="era" aria-label="Era"><option value="ce">CE</option><option value="bce">BCE</option></select><button type="submit" aria-label="Go to year">→</button></form><div class="map-heading"><div class="eyebrow" id="era-title">AN AGE OF CONNECTIONS</div><div class="map-date" id="map-date">1200 <span>CE</span></div><p id="era-question">Many histories. One moment.</p></div><div class="map-heading-actions"><button id="map-dates-button" class="map-pill" data-action="map-dates" data-i18n="mapDates">Map dates</button><button id="regions-map-button" class="map-pill" data-action="regions-browse" data-i18n="regionsMapButton" aria-label="Browse states, provinces and regional units">Regions</button><button id="world-reset" class="map-pill" data-i18n="worldView">◎ World view</button><button id="layer-menu-button" class="map-pill" aria-expanded="false" aria-controls="layer-menu" data-i18n="layers">▧ Map layers</button></div></div>
+    <div class="map-header"><form id="year-form" class="year-form"><label class="sr-only" for="year-input" data-i18n="travelTo">Travel to year</label><input id="year-input" type="number" min="1" max="2026" value="1200" aria-label="Year"><select id="era" aria-label="Era"><option value="ce">CE</option><option value="bce">BCE</option></select><button type="submit" aria-label="Go to year">→</button></form><div class="map-heading"><div class="eyebrow" id="era-title">AN AGE OF CONNECTIONS</div><div class="map-date" id="map-date">1200 <span>CE</span></div><p id="era-question">Many histories. One moment.</p></div><div class="boundary-view" role="group" aria-label="Boundary source"><button data-action="map-view" data-id="history">History</button><button data-action="map-view" data-id="reference">2022 map</button></div>
+    <div class="map-heading-actions"><button id="map-pins" class="map-pill" data-action="map-pins"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Pins</span></button><button id="map-dates-button" class="map-pill" data-action="map-dates" data-i18n="mapDates">Map dates</button><button id="regions-map-button" class="map-pill" data-action="regions-browse" data-i18n="regionsMapButton" aria-label="Browse states, provinces and regional units">Regions</button><button id="world-reset" class="map-pill" data-i18n="worldView">◎ World view</button><button id="layer-menu-button" class="map-pill" aria-expanded="false" aria-controls="layer-menu" data-i18n="layers">▧ Map layers</button></div></div>
     <div id="map-wrap" class="map-wrap"><svg id="world-map" role="group" aria-label="Interactive world history map" tabindex="0"></svg><div id="map-tooltip" role="tooltip" hidden></div></div>
     <div id="map-load-status" class="map-load-status" role="status" aria-live="polite" hidden><span></span><button id="retry-map" class="secondary-button" type="button" hidden>Retry map · 重试地图</button></div>
     <section id="layer-menu" class="layer-menu floating-card" aria-label="Map layers" hidden></section>
