@@ -1,3 +1,4 @@
+import {chronicleFiles,applyChronicle} from '../../dist/chronicle.mjs';
 // Node-side assembly for audits and release builders; mirrors the reader's reviews.
 import {collections,connectedFiles,depthFile,applyDepth} from '../../dist/connected-edition.mjs';
 import fs from 'node:fs';
@@ -13,7 +14,11 @@ export const readAtlasData=file=>JSON.parse(fs.readFileSync(new URL('dist/data/'
 // Named releases replay exactly. Use loadReaderRecords for the current app,
 // which also applies the post-release historical corrections.
 export const loadFieldRecords=()=>loadAtlasRecords(CONTENT_MANIFEST,{readerCorrections:true});
-export const loadReaderRecords=()=>loadAtlasRecords(CONTENT_MANIFEST,{readerCorrections:true,connected:true});
+export const loadConnectedRecords=()=>loadAtlasRecords(CONTENT_MANIFEST,{readerCorrections:true,connected:true});
+export function loadReaderRecords(){
+ const edition=loadConnectedRecords();
+ return {...edition,records:applyChronicle(edition.records,chronicleFiles.map(readAtlasData))};
+}
 export const loadReaderMedia=()=>addFieldMedia(readAtlasData(readAtlasData(CONTENT_MANIFEST).mediaFile),readAtlasData(fieldMediaFile));
 export function loadAtlasRecords(manifestFile=CONTENT_MANIFEST,{chinaReviewsFile,readerCorrections=false,connected=false}={}){
  const manifest=typeof manifestFile==='string'?readAtlasData(manifestFile):manifestFile,chinaManifest=readAtlasData('china-import-manifest.json');

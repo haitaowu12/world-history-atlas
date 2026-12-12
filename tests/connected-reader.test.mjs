@@ -126,7 +126,7 @@ test('museum links attach to the specified object and comparison bars share one 
    }
   }
  }
- assert.equal(photos.size,34);
+ assert.equal(photos.size,35);
 });
 
 test('reader URLs and restored state contain no answers, object pairs or arbitrary fields',()=>{

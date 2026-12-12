@@ -314,7 +314,16 @@ try{
  await reader.waitFor({state:'hidden'});
  await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('investigation'));
  await page.goto(base+'#year=1600&lang=en');
+ const extent=page.locator('path.territory[data-id="extra-herrmann-1580-ming"]');
+ await extent.waitFor({state:'attached'});
+ assert.equal(await extent.getAttribute('data-year'),'1580');
  await page.locator('#map-snapshot [data-action=ming-places]').click();
+ const key=page.locator('#ming-study .ms-key');
+ await key.waitFor();
+ assert.equal(await key.locator('li').count(),3);
+ await key.locator('label').click();
+ assert.equal(await page.locator('#ming-study .ms-extent').isVisible(),false);
+ await key.locator('label').click();
  const pins=page.locator('#ming-study [data-place]');
  assert.equal(await pins.count(),7);
  await pins.first().focus();

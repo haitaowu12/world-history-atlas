@@ -68,3 +68,10 @@
   #ming-study .ms-copy { animation:ming-place-in .21s ease-out; }
 }
 @keyframes ming-place-in { from { opacity:.35; transform:translateY(4px); } }
+.ming-context { display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:#f6f9fcf2; width:fit-content; border-left:3px solid #5287a5; padding:5px 8px; margin-top:4px; color:#21435a; font:600 11px/1.3 var(--sans); }
+.ming-context button { padding:3px; }
+#ming-study .ms-extent { fill:#669ccc; fill-opacity:.35; stroke:#38688c; stroke-dasharray:4 2; stroke-width:1; }
+#ming-study .ms-key:not([hidden]) { display:flex; flex-wrap:wrap; gap:6px 20px; margin:0 0 12px; align-items:baseline; color:#234c70; font:600 14px/1.5 var(--sans); }
+#ming-study .ms-key :is(label,summary) { cursor:pointer; padding:6px 0; }
+#ming-study .ms-key input { width:18px; height:18px; vertical-align:middle; margin:0 4px 0 0; accent-color:#38688c; }
+#ming-study .ms-key li { font-weight:400; overflow-wrap:anywhere; margin:0 0 9px; }

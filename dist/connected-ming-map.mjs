@@ -12,7 +12,7 @@ const labels = {
   'ming-macao':       [-20,  14]
 };
 
-export function showMing({ land, d3, lang, openDialog, sourceLink, esc }) {
+export function showMing({ land, d3, lang, openDialog, sourceLink, esc, getOutline }) {
   const zh = lang === 'zh';
   const t = (en, cn) => zh ? cn : en;
   const width = 420, height = 430;
@@ -41,11 +41,16 @@ export function showMing({ land, d3, lang, openDialog, sourceLink, esc }) {
   openDialog(`<section id="ming-study">
     <div class="ms-kicker">${t('Map study', '地图专题')} · 1600</div>
     <h2>${t('Seven places in Ming China', '明代中国的七处地标')}</h2>
-    <p class="ms-lead">${t('Select a place to explore court life, workshops and trade. Dots mark approximate locations. The map shows a modern coastline and omits Ming borders.', '点选一处，了解宫廷生活、手工作坊和海上贸易。小圆点标出大致位置。图中海岸线采用现代地理资料，明代疆界暂未绘出。')}</p>
+    <p class="ms-lead">${t('Choose a dot to explore the court, workshops and ports. The dots locate places approximately. The coastline is modern.', '点选一处，了解宫廷生活、手工作坊和海上贸易。小圆点标出大致位置，海岸线为现代参照。')}</p>
+    <div class="ms-key" hidden>
+      <label><input type="checkbox" checked> ${t('Ming · 1580 reference', '明朝 · 1580 年参考图')}</label>
+      <details><summary>${t('Why 1580?', '为什么用 1580 年？')}</summary><ol></ol></details>
+    </div>
     <div class="ms-layout">
       <div class="ms-map" role="group" aria-label="${t('Select a place on the map', '在地图上选择地点')}">
         <svg viewBox="0 0 420 430" aria-hidden="true" focusable="false">
           <path class="ms-land" d="${path(land) || ''}"/>
+          <path class="ms-extent" />
           <path class="ms-grid" d="${path(grid())}"/>
           ${[25, 30, 35, 40].map(lat => `<text class="ms-lat" x="9" y="${project([116, lat])[1] - 5}">${lat}°N</text>`).join('')}
           <text class="ms-sea" x="339" y="282">${t('East China Sea', '东海')}</text>
@@ -69,6 +74,19 @@ export function showMing({ land, d3, lang, openDialog, sourceLink, esc }) {
     </div>
   </section>`);
   const root = document.getElementById('ming-study');
+  // Open the seven places immediately, even when the optional plate fails.
+  if (getOutline) Promise.resolve().then(getOutline).then(collection => {
+    if (!root.isConnected) return;
+    const outline = collection.features[0];
+    const key = root.querySelector('.ms-key');
+    const area = root.querySelector('.ms-extent');
+    area.setAttribute('d', path(outline));
+    key.querySelector('ol').innerHTML = outline.properties.sources.map(s => `<li>${sourceLink(s)}</li>`).join('');
+    key.querySelector('input').onchange = e => area.style.display = e.target.checked ? '' : 'none';
+    key.hidden = false;
+  }).catch(() => {
+    root.querySelector('.ms-lead').append(t(' The 1580 reference is unavailable.', ' 暂时无法读取 1580 年参考图。'));
+  });
   const pins = [...root.querySelectorAll('[data-place]')];
   const dots = [...root.querySelectorAll('[data-dot]')];
   const panel = root.querySelector('#ms-place');

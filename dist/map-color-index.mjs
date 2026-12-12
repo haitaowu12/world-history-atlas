@@ -605,7 +605,7 @@ export const fillGroups=[
   ["maya-region","#b2b967",["early--323-maya-region","early-500-maya-region","early-800-maya-region"]],
   ["merina","#68b9d1",["1815-merina","1878-merina"]],
   ["mexico","#6ab4a0",["1878-mexico"]],
-  ["ming","#6b9dcd",["1500-ming","herrmann-1415-ming"]],
+  ["ming","#6b9dcd",["1500-ming","extra-herrmann-1580-ming","herrmann-1415-ming"]],
   ["minoan","#ae94cf",["-2000-minoan"]],
   ["moche-region","#c886aa",["extra-moche-region-200","extra-moche-region-400"]],
   ["monte-alban-region","#ae94cf",["extra-monte-alban-region-100","extra-monte-alban-region-300","extra-monte-alban-region-bc300"]],

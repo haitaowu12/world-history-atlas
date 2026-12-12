@@ -150,3 +150,26 @@
 #cw-reader .cw-piece summary{font-size:12px;padding:8px 0 0}
 #cw-reader .cw-photo{margin-left:14px;display:inline-block}
 #cw-reader .cw-archive .history-figure{max-width:100%;margin-inline:0}
+/* Keep the photograph intact. Only the measurement bars encode physical size. */
+#cw-reader .cw-thumbnail,.cw-symbol{position:relative;width:clamp(84px,25%,158px);aspect-ratio:1;flex:none;display:grid;place-content:center;justify-items:center;overflow:hidden}
+#cw-reader .cw-thumbnail{padding:0;background:#e4e0d7;display:block;box-shadow:0 0 0 1px #152e4114;cursor:zoom-in}
+#cw-reader .cw-thumbnail img{display:block;object-fit:contain;width:100%;height:100%}
+#cw-reader .cw-thumbnail span{position:absolute;bottom:4px;right:4px;border-radius:50%;background:#183047d9;color:white;width:24px;line-height:24px;font-size:17px}
+#cw-reader .cw-symbol{color:var(--navy);align-content:center}
+#cw-reader .cw-symbol small{margin:0}
+#cw-reader .cw-photo{margin:0 0 0 .5em}
+#cw-reader .cw-enlarge{width:min(96vw,1220px);max-width:100vw;height:94dvh;max-height:100dvh;background:#142635;color:white;border:0;border-radius:14px;overflow:hidden;box-shadow:0 12px 48px #10223380;padding:0;margin:auto}
+#cw-reader .cw-enlarge::backdrop{background:#081420bc}
+#cw-reader .cw-enlarge[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#cw-reader .cw-enlarge header{display:flex;gap:10px;align-items:center;padding:10px 14px;line-height:1.23}
+#cw-reader .cw-enlarge strong{flex:1}
+#cw-reader .cw-enlarge button{min-height:44px;white-space:nowrap}
+#cw-reader .cw-enlarge div{overflow:auto;overscroll-behavior:contain;background:#0c1922}
+#cw-reader .cw-enlarge img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;cursor:zoom-in}
+#cw-reader .cw-enlarge .expanded img{width:220%;height:220%;cursor:zoom-out}
+#cw-reader .cw-enlarge small{color:#e6edf0;padding:10px 14px;line-height:1.3}
+@media (max-width:700px),(max-height:480px){
+ #cw-reader .cw-enlarge{width:100vw;height:100dvh;border-radius:0;font-size:13px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ #cw-reader .cw-enlarge header{gap:6px;padding:6px 10px}
+ #cw-reader .cw-enlarge small{font-size:11px}
+}

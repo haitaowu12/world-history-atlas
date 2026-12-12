@@ -46,6 +46,7 @@ export function buildHistoricalLayerIndex(root=ROOT){
     }
     return {file,featureCount:collection.features.length,supplement:true};
   });
+  supplements.push({file:'china-open-ming-1580.geojson',featureCount:1,supplement:true,licenseFile:'china-open-ming-1580.LICENSE.md'});
   const layers=[...manifest.layers,...supplements].map(layer=>{
     const raw=fs.readFileSync(path.join(dataDir,layer.file)),digest=sha(raw),collection=JSON.parse(raw);
     if(layer.outputSha256&&layer.outputSha256!==digest)throw Error('Source layer hash differs from the existing map manifest: '+layer.file);
@@ -67,7 +68,7 @@ export function buildHistoricalLayerIndex(root=ROOT){
       for(const source of feature.properties.sources||[]){const url=new URL(source.url);url.hash='';sourceURLs.add(url.href);}
     }
     return {file:layer.file,bytes:raw.length,sha256:digest,featureCount:collection.features.length,
-      ...(layer.supplement?{supplement:true,sourceCommit:manifest.sourceCommit,licenseFile:"territories.LICENSE"}:{}),
+      ...(layer.supplement&&layer.licenseFile?{supplement:true,sourceSha256:collection.sourceSha256,licenseFile:layer.licenseFile}:layer.supplement?{supplement:true,sourceCommit:manifest.sourceCommit,licenseFile:"territories.LICENSE"}:{}),
       annualSupplements:mergeIntervals(annualSupplements),intervals:mergeIntervals(intervals),snapshotYears:[...snapshotYears].sort((a,b)=>a-b),
       featureIds:collection.features.map(feature=>feature.properties.id)};
   });

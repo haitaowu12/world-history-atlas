@@ -1,3 +1,5 @@
+import {showChronicle,chronicleLink,chronicleRows} from './chronicle-reader.mjs';
+import {chronicleFiles,applyChronicle} from './chronicle.mjs';
 import {collections,connectedFiles,applyDepth,depthFile,investigationContext} from './connected-edition.mjs';
 import {createConnectedReader,invitation,connectedIndex} from './connected-reader.mjs';
 import {showMing} from './connected-ming-map.mjs';
@@ -103,9 +105,13 @@ const milestoneDate=m=>localized(m.dateLabel)||(m.approximate?(state.lang==='zh'
 const shortTitle=r=>localized(r.name||r.title).split(/[:：]/)[0];
 function evidenceHTML(record){
  const p=record.provenance;if(p?.dataset!=='jiangshan')return '';
- return `<details class="entry-provenance"><summary>${t('sourceProvenance')}</summary><strong class="evidence-badge inherited">${t('imported')}</strong><p>${p.status==='reviewed'?(state.lang==='zh'?'已对所述要点作独立来源核对；保留原始出处。':'The stated points have been checked against independent sources; original provenance is retained.') :t('importedReview')}</p>${p.note?`<p>${esc(localized(p.note))}</p>`:''}${(p.reviewIssues||[]).map(issue=>`<p class="review-issue">${esc(localized(issue.note||issue.reason||issue))}</p>`).join('')}${p.originalText?`<details><summary>${state.lang==='zh'?'原资料措辞':'Original source wording'}</summary><p>${esc(localized(p.originalText.title||p.originalText))}</p>${p.originalText.summary?`<p>${esc(localized(p.originalText.summary))}</p>`:''}</details>`:''}<button class="text-button" data-action="reference-sources">${state.lang==='zh'?'资料来源与核查记录':'Sources and review record'} ↗</button></details>`;
+ return `<details class="entry-provenance"><summary>${t('sourceProvenance')}</summary><strong class="evidence-badge inherited">${t('imported')}</strong><p>${p.status==='contextualized'?esc(sourceReviewLabel(record)):p.status==='reviewed'?(state.lang==='zh'?'已对所述要点作独立来源核对；保留原始出处。':'The stated points have been checked against independent sources; original provenance is retained.') :t('importedReview')}</p>${p.note?`<p>${esc(localized(p.note))}</p>`:''}${(p.reviewIssues||[]).map(issue=>`<p class="review-issue">${esc(localized(issue.note||issue.reason||issue))}</p>`).join('')}${p.originalText?`<details><summary>${state.lang==='zh'?'原资料措辞':'Original source wording'}</summary><p>${esc(localized(p.originalText.title||p.originalText))}</p>${p.originalText.summary&&localized(p.originalText.summary)!==localized(p.originalText.title)?`<p>${esc(localized(p.originalText.summary))}</p>`:''}</details>`:''}<button class="text-button" data-action="reference-sources">${state.lang==='zh'?'资料来源与核查记录':'Sources and review record'} ↗</button></details>`;
 }
 function sourceReviewLabel(record){
+ if(record.provenance?.status==='contextualized'){
+  const zh=state.lang==='zh';
+  return zh?'新增解读的依据见各条来源说明。地图点位与时间轴年份沿用原记录。':'The source notes explain what supports this reading. The timeline year and map point come from the earlier record.';
+ }
  if(record.provenance?.dataset==='jiangshan')return record.provenance.status==='reviewed'?(state.lang==='zh'?'所述要点已核对；范围见来源说明':'Stated points reviewed; see source notes for scope'):t('importedReview');
  const dates=(record.sources||[]).map(s=>s.checkedAt).filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date||'')).sort();
  return dates.length?(state.lang==='zh'?'最近记录的来源查阅日期 · ':'Latest documented source check · ')+dates.at(-1):(state.lang==='zh'?'请参阅各条来源与年代说明。':'See the individual sources and dating notes.');
@@ -135,7 +141,7 @@ function currentViewContext(){
 function beginNavigation(){restoreSerial++;activeRestorationKey='';lastRestorationKey='';regionalExplorer?.cancelRestore?.();viewHistory.begin(currentViewContext());}
 function captureNavigationClick(event){
  const target=event.target.closest?.('[data-action],button,[role="button"],#brand-home');if(!target||target.disabled)return;
- const actions=new Set(['open-investigation','connected-map','ming-places','field-scene','review-comparison','leave-comparison','visit-pair','compare-pair','pair-library','compare-year','select','open-dialog-story','compact-story','discovery-person','discovery-place','discovery-locate','discovery-people','discovery-places','discovery-back','browse-people','browse-places','start-journey','course-chapter','start-reading-chapter','open-route','open-person-milestones','open-course','reading-library','map-territory','territory','territory-story','trace','trace-coordinates','close-detail','close-dialog']);
+ const actions=new Set(['open-investigation','chronicle','connected-map','ming-places','field-scene','review-comparison','leave-comparison','visit-pair','compare-pair','pair-library','compare-year','select','open-dialog-story','compact-story','discovery-person','discovery-place','discovery-locate','discovery-people','discovery-places','discovery-back','browse-people','browse-places','start-journey','course-chapter','start-reading-chapter','open-route','open-person-milestones','open-course','reading-library','map-territory','territory','territory-story','trace','trace-coordinates','close-detail','close-dialog']);
  const navs=new Set(['compare-button','explore-nav','people-nav','places-nav','journeys-nav','chronology-nav','chronology-open','brand-home']);
  if(actions.has(target.dataset?.action)||navs.has(target.id)||target.matches('.marker,.territory,.map-pair-pin'))beginNavigation();
 }
@@ -387,7 +393,7 @@ function renderReadingStart(){
  const feature=featuredPair?.custom?comparisonMap({sides:featuredPair.sides,locator:id=>readingMapPreview({stops:[id]}),lang:state.lang,year:state.year,esc,historyMedia,markers:layers.markers}):showPairs?pairedReading({pair:featuredPair,pairs:WORLD_PAIRS,locator:id=>readingMapPreview({stops:[id]}),year:state.year,lang:state.lang,esc,historyMedia,compare:state.compare}):'';
  const intro=featuredPair?`<h2 class="more-stories">${state.lang==='zh'?'同一时期的更多故事':'More from this time'}</h2>`:
     `<div class="reading-intro"><h1 tabindex="-1">${heading}</h1>${queryChip}</div>`;
- const featureLink=showPairs&&!compareOnMap?invitation(state.lang)+fieldTeaser(state.lang):'';
+ const featureLink=showPairs&&!compareOnMap?invitation(state.lang)+chronicleLink(state.lang)+fieldTeaser(state.lang):'';
  start.innerHTML=feature+pausedReading()+featureLink+intro+origins+choices.map(storyCard).join('')+
    (!choices.length&&!featuredPair?`<p class="empty-state">${t('empty')}</p>`:'')+
    `<button class="text-button" data-action="open-story-browser">${t('browseStories')} · ${visible.length} →</button>`;
@@ -652,9 +658,14 @@ function renderTerritories(){
  if(layers.view==='history'&&layers.territories&&historicalLoader.ready(state.year)&&!challenge&&state.year>=-403&&state.year<1886&&([400,500].includes(state.year)||!features.some(f=>['warring-regional','qin-warring','han-warring','zhao-warring','yan-warring','wei-warring','chu-warring','qi-warring','han','western-jin','sixteen-kingdoms-region','northern-wei','sui','tang','song','liao','southern-song','jin-jurchen','yuan','ming','qing'].includes(f.properties.polityId)))){
   $('#map-snapshot').insertAdjacentHTML('beforeend',`<div class="map-load-notice">${state.lang==='zh'?'此年中国边界资料尚不完整。':'China boundary coverage is incomplete for this year.'} <button class="map-status-link" data-action="map-evidence">${state.lang==='zh'?'来源与说明':'Sources & context'} ↗</button></div>`);
  }
- if(state.year===1600&&layers.view==='history'&&!challenge){
-  const host=$('#map-snapshot .map-load-notice')||$('#map-snapshot .map-evidence-readout');
-  host.insertAdjacentHTML('beforeend',` <button class="map-status-link" data-action="ming-places">${state.lang==='zh'?'明代七城 · 1600':'Seven Ming cities · 1600'} ↗</button>`);
+ if(layers.view==='history'&&!challenge){
+  const hasReference=layers.territories&&features.some(f=>f.properties.id==='extra-herrmann-1580-ming');
+  const zh=state.lang==='zh';
+  if(hasReference||state.year===1600){
+   const date=hasReference?(zh?'明朝 · 1580 年参考图':'Ming · 1580 reference'):'';
+   const visit=state.year===1600?`<button class="map-status-link" data-action="ming-places">${zh?'明代七城 · 1600':'Seven places · 1600'} ↗</button>`:'';
+   $('#map-snapshot').insertAdjacentHTML('beforeend',`<div class="ming-context">${date} ${visit}</div>`);
+  }
  }
  $('#map-snapshot').classList.toggle('coverage-gap',coverage.mode==='gap'&&layers.territories);
  $('#territory-legend').hidden=!features.length||!!challenge;
@@ -848,7 +859,7 @@ function routeTypeLabel(r){if(r.narrativeType==='person-events')return state.lan
 function showJourneys(tab='routes'){
  const real=tab==='routes';
  const tabs=`<div class="dialog-tabs"><button class="${real?'active':''}" ${real?'aria-current="page"':''} data-action="route-library">${t('routesTab')} · ${routes.length}</button><button class="${!real?'active':''}" ${!real?'aria-current="page"':''} data-action="reading-library">${t('readingTab')} · ${readingPaths().length}</button><button data-action="reference-corridors">${t('corridors')}</button></div>`;
- if(!real){readingBrowser.show(tabs+connectedIndex(state.lang)+fieldTeaser(state.lang,'','reading'));return;}
+ if(!real){readingBrowser.show(tabs+connectedIndex(state.lang)+chronicleLink(state.lang)+fieldTeaser(state.lang,'','reading'));return;}
  const cards=[...routes].sort((a,b)=>a.start-b.start||localized(a.title).localeCompare(localized(b.title))).map(r=>`<button class="route-card" data-action="open-route" data-id="${r.id}">${routeMini(r)}<span class="eyebrow">${routeTypeLabel(r)}</span><strong>${esc(localized(r.title))}</strong><p>${esc(localized(r.summary||r.description)).slice(0,220)}${localized(r.summary||r.description).length>220?'…':''}</p><small>${formatPeriod(r,state.lang)} · ${r.stops.length} ${t('stops')} · ${t('open')}</small></button>`).join('');
  openDialog(`<p class="eyebrow">${t('journeys')}</p><h2>${t('routeTitle')}</h2><p>${t('routeIntro')}</p>${tabs}<div class="route-grid">${cards}</div>`,{nav:'journeys-nav'});
 }
@@ -1051,9 +1062,10 @@ function wireEvents(){
  document.addEventListener('change',event=>{const key=event.target.dataset.layer;if(key&&Object.hasOwn(layers,key)){layers[key]=event.target.checked;if(key==='regions')warFocusActive=false;persistLayers();render();}});
  document.addEventListener('error',handleHistoryImageError,true);
  document.addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(!button)return;const id=button.dataset.id,index=Number(button.dataset.index);if(eraChallenge?.handle(button.dataset.action,id)||visualLibrary?.handle(button.dataset.action,id)||regionalExplorer?.handle(button.dataset.action,id)||discovery?.handle(button.dataset.action,id)||historyReferences?.handle(button.dataset.action,id))return;switch(button.dataset.action){
+ case 'chronicle':showChronicle({rows:chronicleRows(records),lang:state.lang,openDialog,sourceLink,esc,onMap:true});break;
  case 'open-investigation':connectedReader.resume(id,index);break;
  case 'connected-map':startJourney(id,index);break;
- case 'ming-places':showMing({land,d3,lang:state.lang,openDialog,sourceLink,esc});break;
+ case 'ming-places':showMing({land,d3,lang:state.lang,openDialog,sourceLink,esc,getOutline:()=>loadJSON('./data/china-open-ming-1580.geojson')});break;
  case 'field-scene':fieldGuide.show(id);break;
  case 'open-story-browser':openStoryBrowser();break;
  case 'regional-jump':$('#regional-panel').scrollIntoView({block:'start',behavior:'instant'});$('#regional-heading').focus({preventScroll:true});break;
@@ -1286,7 +1298,7 @@ function contentCoverageHTML(){
  const rows=expansionCoverage(expansionRecords,expansionManifest.workstreams||[]);
  return `<h3>${state.lang==='zh'?'历史水系与通道':'Historical waterways and corridors'}</h3><p>${esc(localized(chinaWaterways.note))}</p><p><a href="${esc(chinaWaterways.source.url)}" target="_blank" rel="noopener noreferrer">${t('viewSource')}</a></p><h3>${t('expansionCoverage')}</h3><p>${t('expansionCoverageNote')}</p><div class="content-coverage">${rows.map(r=>`<button class="elsewhere-card" data-action="open-course" data-id="course-expansion-${r.id.toLowerCase()}"><span><strong>${esc(localized(r.title))}</strong><small>${r.records} ${t('records')} · ${r.biographies} ${t('people')}</small></span>↗</button>`).join('')}</div>`;
 }
-async function loadJSON(file){const url=new URL(file,location.href);url.searchParams.set('atlas',url.pathname.endsWith('/historical-layer-index.json')?'2026-12-map':url.pathname.includes('/source-notes-zh-')?'0.18.2-source-zh':url.pathname.endsWith('/map-snapshots.json')||url.pathname.endsWith('/china-context-index-v7.json')?'0.18.2-china-references':url.pathname.includes('/wartime-occupation-')?'0.15.0-wartime-1':'0.23.0-biographies-stories');const response=await fetch(url);if(!response.ok)throw new Error(`A local atlas file could not load: ${file}`);return response.json();}
+async function loadJSON(file){const url=new URL(file,location.href);url.searchParams.set('atlas',url.pathname.endsWith('/historical-layer-index.json')?'2026-12-chronicle':url.pathname.includes('/source-notes-zh-')?'0.18.2-source-zh':url.pathname.endsWith('/map-snapshots.json')||url.pathname.endsWith('/china-context-index-v7.json')?'0.18.2-china-references':url.pathname.includes('/wartime-occupation-')?'0.15.0-wartime-1':'0.23.0-biographies-stories');const response=await fetch(url);if(!response.ok)throw new Error(`A local atlas file could not load: ${file}`);return response.json();}
 let chineseSourceNotesPromise;
 async function ensureChineseSourceNotes(){
  if(!chineseSourceNotesPromise)chineseSourceNotesPromise=(async()=>{try{const manifest=await loadJSON('./data/source-notes-zh-manifest.json');const chunks=await Promise.all(manifest.files.map(file=>loadJSON('./data/'+file.path)));installSourceNoteTranslations(chunks);return true;}catch(error){console.warn('Chinese source descriptions could not load:',error);chineseSourceNotesPromise=null;return false;}})();
@@ -1302,9 +1314,10 @@ async function init(){try{
  histories.push(...(await Promise.all(['china-depth-v7.json','china-donor-stories.json','civilization-stories.json','world-depth-v7.json','modern-continuity-v7.json'].map(file=>loadJSON('./data/'+file)))).flat());
  [expansionManifest,chinaWaterways]=await Promise.all([loadJSON('./data/'+CONTENT_MANIFEST),loadJSON('./data/china-waterways-v9.json')]);
  earlyChinaGuide=await loadJSON('./data/'+expansionManifest.earlyChinaGuideFile);
- const [extraRows,extraCourses]=await Promise.all([
+ const [extraRows,extraCourses,chronicles]=await Promise.all([
    Promise.all([...expansionManifest.files.map(f=>f.file),...fieldFiles,...connectedFiles].map(f=>loadJSON('./data/'+f))),
-   loadJSON('./data/'+expansionManifest.coursesFile)
+   loadJSON('./data/'+expansionManifest.coursesFile),
+   Promise.all(chronicleFiles.map(file=>loadJSON('./data/'+file)))
  ]);
  expansionRecords=extraRows.flat();const additions=partitionExpansion(expansionRecords);histories.push(...additions.histories);people.push(...additions.people);courses.push(...extraCourses,...fieldCourses,...collections);
  const evidenceReviews=expansionManifest.evidenceReviewsFile?await loadJSON('./data/'+expansionManifest.evidenceReviewsFile):[];
@@ -1329,7 +1342,7 @@ async function init(){try{
  const placeLabels=expansionManifest.placeLabelsFile?await loadJSON('./data/'+expansionManifest.placeLabelsFile):{items:[]};
  const summaryEdits=expansionManifest.summaryEditsFile?await loadJSON('./data/'+expansionManifest.summaryEditsFile):{items:[]};
  const chronologyEdits=expansionManifest.chronologyEditsFile?await loadJSON('./data/'+expansionManifest.chronologyEditsFile):{items:[]};
- records=applyChronologyEdits(applySummaryEdits(applyPlaceLabelTranslations([...histories,...people,...chinaEvents],placeLabels),summaryEdits),chronologyEdits);recordIndex=new Map(records.map(r=>[r.id,r]));people=people.map(person=>recordIndex.get(person.id));const errors=validateRecords(records);if(errors.length)throw new Error(errors.slice(0,3).join('; '));if(!window.d3||land.type!=='FeatureCollection')throw new Error('The map renderer or land geometry is unavailable.');
+ records=applyChronicle(applyChronologyEdits(applySummaryEdits(applyPlaceLabelTranslations([...histories,...people,...chinaEvents],placeLabels),summaryEdits),chronologyEdits),chronicles);recordIndex=new Map(records.map(r=>[r.id,r]));people=people.map(person=>recordIndex.get(person.id));const errors=validateRecords(records);if(errors.length)throw new Error(errors.slice(0,3).join('; '));if(!window.d3||land.type!=='FeatureCollection')throw new Error('The map renderer or land geometry is unavailable.');
 
  try{
    mediaCatalog=await loadJSON('./data/'+(expansionManifest.mediaFile||'history-media.json'));

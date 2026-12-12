@@ -126,6 +126,11 @@ const nodes=[...vertices.values()];
 const anchors=['USA','CAN','MEX','RUS','GBR','CHN','FRA','ESP'];
 const pinned=new Map(anchors.map(key=>[key,{color:displayColor({code:key})}]));
 const palette=assign(nodes,pinned);
+// Adding the Ming plate changes the colouring order in East Asia. Preserve
+// these existing hues together, then verify every edge against the result.
+for(const [key,hue] of Object.entries({ming:'#6b9dcd','cshapes-730':'#b2b967',JPN:'#6ab4a0',KOR:'#d78375',tokugawa:'#d78375','cshapes-7351':'#deaa59'})){
+  palette.set(canonical(key),hue);
+}
 let edges=0;
 for(const n of nodes)for(const other of n.neighbors){
   edges++;

@@ -18,7 +18,7 @@ const field=new Map(scenes.map(s=>[s.id,{...s,steps:s.steps.map(t=>({label:t.tit
 const artFor=id=>plates[id]||field.get(id);
 const storageKey='atlas-connected-history-v1',covers=new Map();
 const coverIds=['pacific-porcelain-fragments','silver-mountain','cotton-pattern','china-song-urban-markets','china-landmark-058','jikji-metal-type','british-factory-act-1833','aral-water-diversion'];
-const defaults={pacific:[0,3],silver:[7,11],cotton:[0,6]};
+const defaults={pacific:[0,3],silver:[2,11],cotton:[0,6]};
 function memory(){
  try{return JSON.parse(localStorage.getItem(storageKey))||{};}catch{return {};}
 }
@@ -50,7 +50,7 @@ export function connectedIndex(lang){
 const icons={right:'M4 12H20M14 5L21 12L14 19',left:'M20 12H4M10 5L3 12L10 19',play:'M6 4L20 12L6 20Z',pause:'M8 5V19M16 5V19',rotate:'M3 9A9 9 0 1 1 4 17M3 3V9H9',plus:'M4 12H20M12 4V20',minus:'M4 12H20',reset:'M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15'};
 const icon=k=>`<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`;
 
-export function createConnectedReader({byId,getLand,getMedia,getLanguage,setLanguage,openDialog,sourceLink,escape:esc,updateURL,beginNavigation}){
+export function createConnectedReader({byId,getLand,getMedia,getPhotoURL,getLanguage,setLanguage,openDialog,sourceLink,escape:esc,updateURL,beginNavigation}){
  let guard,session;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  function stop(){
@@ -173,8 +173,34 @@ export function createConnectedReader({byId,getLand,getMedia,getLanguage,setLang
    q('[data-cw=out]').disabled=scale<=1;
    q('[data-cw=in]').disabled=scale>=3;
   }
+  function inspectPhoto(trigger,side){
+   const item=objects[key][pair[side]];
+   const viewer=document.createElement('dialog');
+   viewer.className='cw-enlarge';
+   viewer.setAttribute('aria-labelledby','cw-object-name');
+   viewer.innerHTML=`<header><strong id="cw-object-name">${loc(item.title)} · ${esc(item.code)}</strong>
+    <button type="button" aria-pressed="false">${T('Zoom in','放大')}</button>
+    <button type="button" autofocus>${T('Close','关闭')}</button></header>
+    <div tabindex="0"><img src="${esc(trigger.querySelector('img').src)}" alt="${loc(item.title)} · ${loc(item.place)} · ${loc(item.date)}"></div>
+    <small>The Metropolitan Museum of Art · ${esc(item.credit)} · ${T('Public domain','公有领域')}</small>`;
+   const [zoom,close]=viewer.querySelectorAll('button');
+   const area=viewer.querySelector('div');
+   function magnify(){
+    const expanded=area.classList.toggle('expanded');
+    zoom.textContent=expanded?T('Fit','适应屏幕'):T('Zoom in','放大');
+    zoom.setAttribute('aria-pressed',String(expanded));
+    area.scrollLeft=(area.scrollWidth-area.clientWidth)/2;
+    area.scrollTop=(area.scrollHeight-area.clientHeight)/2;
+   }
+   zoom.onclick=magnify;
+   area.querySelector('img').onclick=magnify;
+   close.onclick=()=>viewer.close();
+   viewer.onclose=()=>{viewer.remove();trigger.focus({preventScroll:true});};
+   viewer.onclick=e=>e.stopPropagation();
+   root.append(viewer);viewer.showModal();
+  }
   function stageHTML(){
-   return view==='evidence'?lab():view==='objects'?gallery(key,pair,lang,esc):view==='map'?map():plate();
+   return view==='evidence'?lab():view==='objects'?gallery(key,pair,lang,esc,getPhotoURL):view==='map'?map():plate();
   }
   function present(selector,play=false){
    q('.cw-scene').innerHTML=stageHTML();transform();playback(play);
@@ -266,6 +292,7 @@ export function createConnectedReader({byId,getLand,getMedia,getLanguage,setLang
    if(pin){q('.cw-pins button[data-k="'+pin.dataset.networkPin+'"]')?.click();return;}
    const el=e.target.closest('[data-cw]');if(!el)return;
    const action=el.dataset.cw,k=Number(el.dataset.k);
+   if(action==='photo'){inspectPhoto(el,k);return;}
    if(action==='language'){
     playback();el.disabled=true;
     await setLanguage(lang==='zh'?'en':'zh');

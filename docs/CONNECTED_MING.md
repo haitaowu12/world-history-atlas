@@ -18,10 +18,18 @@ The [place data](../dist/connected-ming.mjs) add seven city-scale references for
 
 The two exact matches among active reader records are Beijing (`ming-dynasty`) and Jingdezhen (`china-ming-porcelain-workshops`). Jingdezhen also includes the nearby `pacific-kiln` in its `recordIds`. Group these records at their shared places. A comparison within 0.033° in each axis found no other matches. That tolerance is a display check only.
 
-## Why the outline remains open
+## A dated reference for the 1600 view
+
+The shaded area and seven dots come from separate sources. Select **Ming · 1580 reference** in the study to compare the regional shape with the same cities on a plain coastline. Open **Why 1580?** for evidence. The seven places belong to the 1600 study. The global map dates the outline to 1580 throughout its display window of 1580–1617.
+
+[Herrmann’s 1935 atlas](https://commons.wikimedia.org/wiki/File:The_Ming_Dynasty_1368-1644_AD_--_Boundaries_of_1580_AD.jpg) distinguishes the provincial area and the Liaodong corridor from outlying guard districts. The drawing follows the first two. The limits in the southwest and northeast run into the edge of the printed map. At those edges the shaded area stops short. Leaving a site outside this drawing says nothing conclusive about its political ties.
+
+[Adam Bohnet, chapter 3](https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/81/67/2020718167/2020718167.pdf#page=89) describes the regional commission in Liaodong, the differing ties of Jurchen groups and the consolidation of the Later Jin. The capture of Fushun in 1618 supplies a cut-off. A fixed 1580 reference cannot locate every change in authority before then. A reader looking for a surveyed line for 1600 should treat this as regional context only.
+
+The [drawing script](../scripts/build-ming-1580.mjs) uses printed meridians and parallels, a generalized mainland coast and Hainan. It preserves the earlier Ming display colour. [Source details](../dist/data/china-open-ming-1580.LICENSE.md) include the scan digest and credit. The [checks](../tests/atlas-continuation.test.mjs) cover the handoff, all seven place markers, inland cities, offshore islands and frontier exclusions.
+
+## Other sources considered
 
 - The downloadable historical-basemaps [1600 feature](https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1600.geojson) has 443 coordinate pairs including ring closures. Its separate northern and eastern extrema are 56.87° N and 141.26° E. The [1500 feature](https://github.com/aourednik/historical-basemaps/blob/da7a4b735ecef70aebdc9c73e409d8a2500d50f3/geojson/world_1500.geojson) reaches 43.29° N and 131.87° E. The difference calls for investigation. The 1600 feature supplies no citation or distinction between administration and frontier claims that would explain the change.
 - [China Dynastic Atlas](https://github.com/EagleBear2002/china-dynastic-atlas) identifies CHGIS V6 as its source for prefectures in 1600. The [CHGIS V6 terms](https://chgis.fas.harvard.edu/data/chgis/v6/) prohibit redistribution. The project also describes combining historical county seats with modern county outlines. Neither layer was imported.
-- [Herrmann’s atlas plate](https://commons.wikimedia.org/wiki/File:Ming_China_1580_AD.jpg) identifies the depicted year as 1580. Its publication history is traceable, but carrying those limits forward twenty years would require further evidence. The [Jiangshan audit](JIANGSHAN_BOUNDARY_RIGHTS_AUDIT_2026_10_28.json) also leaves the donor geometry’s derivation and reuse unresolved.
-
-A future fill needs dated, redistributable geometry with a documented definition of the area shown. Until then the places give readers local context while preserving the visible boundary gap.
+- The [Jiangshan assessment](JIANGSHAN_BOUNDARY_RIGHTS_AUDIT_2026_10_28.json) leaves the derivation and reuse of the donor geometry unresolved. None of that geometry was used.

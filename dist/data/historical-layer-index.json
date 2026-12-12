@@ -1578,6 +1578,28 @@
         "extra-1279-golden-horde",
         "extra-1300-golden-horde"
       ]
+    },
+    {
+      "file": "china-open-ming-1580.geojson",
+      "bytes": 6236,
+      "sha256": "2eb1114495fa3b88d75a47f39877819bec58e6bb178032f80ad6c978037b89fe",
+      "featureCount": 1,
+      "supplement": true,
+      "sourceSha256": "aae3f76a6740f2ecfdba3ec33a2bc4f22fa5e6370a7a3f66bdc86d099ca1199b",
+      "licenseFile": "china-open-ming-1580.LICENSE.md",
+      "annualSupplements": [],
+      "intervals": [
+        [
+          1580,
+          1617
+        ]
+      ],
+      "snapshotYears": [
+        1580
+      ],
+      "featureIds": [
+        "extra-herrmann-1580-ming"
+      ]
     }
   ],
   "snapshots": [
@@ -1715,7 +1737,7 @@
     },
     {
       "year": 1580,
-      "featureCount": 1
+      "featureCount": 2
     },
     {
       "year": 1600,
@@ -1823,6 +1845,7 @@
     "https://commons.wikimedia.org/wiki/File:South_Asia_historical_AD450_EN.svg",
     "https://commons.wikimedia.org/wiki/File:South_Asia_historical_AD550_EN.svg",
     "https://commons.wikimedia.org/wiki/File:South_Asia_historical_AD590_EN.svg",
+    "https://commons.wikimedia.org/wiki/File:The_Ming_Dynasty_1368-1644_AD_--_Boundaries_of_1580_AD.jpg",
     "https://commons.wikimedia.org/wiki/File:Warring_States_c._250_BC.svg",
     "https://commonslibrary.parliament.uk/research-briefings/cbp-9260/",
     "https://courses.lumenlearning.com/suny-worldhistory/chapter/bornu-empire/",
@@ -1901,6 +1924,7 @@
     "https://thesiamsociety.org/wp-content/uploads/2005/03/JSS_093_0c_PamareeSurakiat_ThaiBurmeseWarfareDuring16thCentu.pdf",
     "https://tile.loc.gov/storage-services/master/frd/frdcstdy/do/dominicanrepubli00metz/dominicanrepubli00metz.pdf",
     "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ru/russiacountrystu00curt/russiacountrystu00curt.pdf",
+    "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/81/67/2020718167/2020718167.pdf",
     "https://timelinesouthasianhistory.hsites.harvard.edu/ghaznavids-cahamanas-later-calukyas-and-colas-c-975-%E2%80%93-1200-ce",
     "https://timelinesouthasianhistory.hsites.harvard.edu/gupta-v%C4%81k%C4%81%E1%B9%ADaka-age-c-300-%E2%80%93-550-ce",
     "https://timelinesouthasianhistory.hsites.harvard.edu/gurjara-pratiharas-palas-and-rashtrakutas-c-700-%E2%80%93-975-ce",
@@ -2045,6 +2069,7 @@
     "https://www.nam.ac.uk/explore/abyssinia",
     "https://www.nationalarchives.gov.uk/education/teaching-resources/independence-of-bangladesh/",
     "https://www.nationalarchives.gov.uk/education/teaching-resources/indian-independence-part-two/",
+    "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
     "https://www.nps.gov/features/shen/2019/hoover/lesson-1/timeline/1917-2.html",
     "https://www.ohiohistory.org/wp-content/uploads/2022/03/Timeline-2012-Adena-Pipe-Brad-Lepper.pdf",
     "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/key-dates/",

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadFieldRecords,loadReaderRecords,readAtlasData} from '../scripts/lib/atlas-records.mjs';
+import {loadFieldRecords,loadConnectedRecords,loadReaderRecords,readAtlasData} from '../scripts/lib/atlas-records.mjs';
 import {activeAt,filterRecords,validateRecords} from '../dist/core.mjs';
 import {collections,connectedFiles,depthFile,applyDepth,byKey} from '../dist/connected-edition.mjs';
 import {objects} from '../dist/connected-objects.mjs';
@@ -46,7 +46,8 @@ test('the connected edition adds 30 histories without losing earlier identities 
 test('30 reviewed entries retain their original wording, dates, map points, sources and links',()=>{
  const titleOnly=rows=>rows.filter(r=>languages.every(lang=>r.title[lang]===r.summary[lang]));
  assert.equal(titleOnly(previous.records).length,867);
- assert.equal(titleOnly(records).length,837);
+ assert.equal(titleOnly(loadConnectedRecords().records).length,837);
+ assert.equal(titleOnly(records).length,0);
  assert.equal(reviews.length,30);
  for(const entry of reviews){
   const old=before.get(entry.id),row=now.get(entry.id),p=row.provenance;

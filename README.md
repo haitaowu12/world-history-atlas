@@ -12,6 +12,8 @@ An English–Chinese atlas for exploring what was happening in different parts o
 
 ## In development · December 2026
 
+**[China in 837 entries](docs/CHRONICLE.md)** · Search across 18 periods in Chinese or English. Switch between a short reading, its original heading and the sources behind it. The [offline reader](docs/Connected-World.html) also includes 35 zoomable museum photographs and the [Ming study](docs/CONNECTED_MING.md) with a dated 1580 outline.
+
 **[The connected world](docs/CONNECTED_WORLD.md)** · Turn a porcelain fragment from a California dig, trace water through the mills of Potosí or follow a thread across a loom. Open **Readings → The connected world** for eight investigations, 17 new illustrations, ten route diagrams and 42 museum objects. [Download the reader](docs/Connected-World.html) · [Watch the 30-second preview](docs/images/connected-world.mp4).
 
 **[History in motion](docs/HISTORY_IN_MOTION.md)** · Try the seven pitches of a Jiahu bone flute, follow water through a mountain or see the size groups in the Calvert Island footprints. Open **Readings → History in motion** for nine interactive illustrations and six guided readings. The collection adds 15 archaeology stories, 12 biographies and 43 credited images. [Watch the 25-second preview](docs/images/history-in-motion.mp4).

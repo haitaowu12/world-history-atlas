@@ -29,7 +29,7 @@ The first three readings each have three additional entries under **Alongside th
 
 - **Illustration** has three steps. Press Play, select a numbered step, enlarge the view or drag it. A focused enlarged illustration also accepts the arrow keys. With reduced motion enabled, the control advances one step at a time. The labels and captions remain available in the still view.
 - **Routes** compares ten diagrams. The Pacific views centre the ocean so an eastbound journey stays continuous at the date line. Arrows express direction. The curves omit intermediate stops and their speed carries no duration. The two lines reaching the China coast compare sources of supply. The separate Jiangxi dot marks a tax record.
-- **Objects** compares two selected measurements on the same scale. A fabric’s length and a vessel’s diameter cannot tell you their relative bulk. The icons identify types and the bars show the recorded lengths. Each of the [42 catalogue entries](../dist/connected-objects.mjs) links to The Metropolitan Museum of Art and gives its credit. **Open photograph** links to a verified public-domain view for 34 of them. Opening these links requires a connection. The reader does not request external images on load.
+- **Objects** puts two museum measurements on one scale. Tap a photograph to enlarge it, choose **Zoom in**, then pan. The comparison bars represent the stated physical lengths. The [42 catalogue records](../dist/connected-objects.mjs) retain the museum link, accession number and credit. [35 photographs](../dist/connected-photos.mjs) work offline. The other seven entries use a labelled symbol.
 - **Investigate** asks 14 questions across the eight readings. Choose the record you would cite, check its wording and open the supporting material. The wrong choice can be a sound source for a different question.
 - **Open on the atlas** starts the reading at this stop and its chosen map year. A chapter’s date range and date note explain the choice. Return through the card in the story. When reading another series, opening an illustration and returning to the same story also retains the current stop.
 - **Dates and sources** distinguishes evidence for the text from references used to draw the scenes. The drawings use invented details to explain processes. For instance, the decorated rim is an illustration of one possible fit. Photographs, scans and later depictions retain individual credits and captions.
@@ -40,20 +40,20 @@ The first three readings each have three additional entries under **Alongside th
 | --- | ---: | ---: |
 | Records, including 290 biographies | 2,118 | 2,148 |
 | Guided readings | 111 | 119 |
-| Summaries identical to their titles in both languages | 867 | 837 |
-| Locally stored, credited image files | 612 | 612 |
+| Summaries identical to their titles in both languages | 867 | 0 |
+| Local image files, including the 35 comparison photographs | 612 | 647 |
 
-The collection adds 30 bilingual histories and expands [30 inherited entries](CONNECTED_DEPTH.md). The revision preserves the old text, dates, locations and credit. The [source notes](../dist/data/connected-depth.json) describe matters of interpretation and disagreement. Title-only entries remain searchable. A low count of those entries would not establish the quality of the rest of the collection.
+The collection adds 30 bilingual histories and expands [30 inherited entries](CONNECTED_DEPTH.md). [China in 837 entries](CHRONICLE.md) covers the remaining inherited headings, keeping the earlier text, date and map point. A new reading does not independently establish all details of its original source.
 
-The 17 new illustrations each have three states. Two earlier illustrations also appear in these readings. [Museum measurements](../dist/connected-gallery.mjs), links to external photos and the original drawings are counted separately from local image files.
+The 17 new illustrations each have three states. Two earlier illustrations also appear in these readings. The museum images are original JPEG files from the Metropolitan Museum of Art. The [object register](../dist/assets/objects/README.md) explains the reuse choices.
 
-The [1600 study](CONNECTED_MING.md) identifies seven places. Open the link alongside the China coverage notice in History view, or compare China from a chapter set in 1600. A court, workshop or customs office establishes a place. These points do not supply a Ming frontier. The study leaves that boundary open. The modern coastlines in the illustrations provide geographic orientation and carry no claim about historical sovereignty.
+The [1600 study](CONNECTED_MING.md) identifies seven places. Use **Seven places · 1600** in History view, or compare China from a chapter set in 1600. Toggle the 1580 reference to distinguish a regional historical outline from the modern coastline.
 
 Progress uses local browser storage. A reader link preserves the investigation, chapter, view and step alongside the map state. Answers and selected object pairs stay on the device. Progress does not sync across browsers. A reader link still works if local saving is unavailable.
 
 ## Portable reader
 
-Download [Connected-World.html](Connected-World.html) and open it in a current browser. It includes all eight investigations, 62 underlying records, the route diagrams, object measurements and the Ming study. The place button opens a local reference map. The full atlas supplies the global timeline, notebook and local image archive. External catalogue photographs and original source documents require a connection.
+Download [Connected-World.html](Connected-World.html) and open it in a current browser. All eight investigations, their 62 records, 837 chronicle entries, 35 photographs, the route diagrams and the Ming study work offline. The full atlas adds the global timeline, notebook and larger historical image archive. External catalogues and original source documents require a connection. **Check this device** at the foot of the reader tests image decoding and reports the current display, touch input and motion preference locally.
 
 Rebuild with `node scripts/build-connected-preview.mjs` after editing the reader or records. Run `node scripts/browser-portable.mjs` to check that it works offline. The script uses the same modules and local evidence files as the app. It embeds a compressed selection of the data and the Natural Earth reference layers, plus the local D3 distribution and its licence.
 

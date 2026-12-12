@@ -43,8 +43,13 @@ async function inspect(page,year,reference=false){
     const fills={},missing=[];
     for(const el of nodes){
       const p=el.__data__.properties,css=getComputedStyle(el),color=css.fill;
+      // A tributary sphere is an open, dashed line. Filling the polygon
+      // would wrongly present a sphere of influence as direct administration.
+      const painted=p.visualTreatment==='influence-sphere'
+        ? color==='none'&&css.stroke!=='none'&&+css.strokeOpacity>0&&parseFloat(css.strokeWidth)>0&&css.strokeDasharray!=='none'
+        : color&&color!=='none'&&+css.fillOpacity>0;
       if(!el.getAttribute('d')||!el.checkVisibility({opacityProperty:true,visibilityProperty:true})||
-        !color||color==='none'||+css.fillOpacity===0||+el.dataset.selectedYear!==year)missing.push(p.id);
+        !painted||+el.dataset.selectedYear!==year)missing.push(p.id);
       if(!p.claim&&p.role!=='division')fills[p.polityId||p.code||p.id]=color;
     }
     return {count:nodes.length,missing,fills};
@@ -116,6 +121,22 @@ try{
   await switchMap(page,-8000,'history');
   assert.match(await page.locator('#map-snapshot summary').first().innerText(),/No dated outlines/);
   console.log('PASS islands, 2019–2020 handoff, fixed geography, keyboard, source links, empty view');
+  await go(page,1579);
+  const hue=(await inspect(page,1579)).fills.ming;
+  assert.ok(hue);
+  for(let year=1580;year<=1617;year++){
+    await go(page,year);
+    const outline=page.locator('path.territory[data-id="extra-herrmann-1580-ming"]');
+    await outline.waitFor({state:'attached'});
+    assert.equal(await outline.getAttribute('data-year'),'1580');
+    assert.equal((await inspect(page,year)).fills.ming,hue,String(year));
+    assert.match(await page.locator('.ming-context').innerText(),/1580/);
+    assert.equal(await page.locator('.ming-context [data-action=ming-places]').count(),Number(year===1600));
+  }
+  await go(page,1618);
+  assert.equal(await page.locator('.ming-context').count(),0);
+  assert.equal(await page.locator('path.territory[data-id="extra-herrmann-1580-ming"]').count(),0);
+  console.log('PASS all 38 Ming context years retain their source year and colour, ending at 1617');
   await go(page,1200);
   assert.equal((await inspect(page,1200)).count,28);
   assert.ok(await page.locator('g.marker').count()>0);
